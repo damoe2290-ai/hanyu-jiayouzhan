@@ -79,6 +79,8 @@ def make(n):
     used={x for tp in ckt.T[n] for x in tp['defs']}
     miss=[d['zh'] for d in C['defs'] if d['zh'] not in used]
     if miss: print('UNUSED defs',n,miss)
+    if n==5:
+        import cl5;cl5.setup()
     data,nz,na=B.build(L)
     data['gram']='';data['minc']=L.get('minc',40);data['nt']=len(ckt.T[n])
     data['h']={'hub':hub(n,L,C),'topics':[topic_html(n,i,tp,C,L) for i,tp in enumerate(ckt.T[n])],'compare':cmp_html(n,L,C),'lesson':lesson_html(L,C)}

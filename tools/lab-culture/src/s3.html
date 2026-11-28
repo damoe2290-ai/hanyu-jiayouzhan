@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>任务 · 汉语加油站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Structure 3 — missions: you are a guide (or a reporter) and finish five tasks, in any order. Moss green and brass. */
+:root{--bg:#edf0e4;--card:#f9faf3;--card2:#dfe5d0;--ink:#17231a;--mut:#53624f;--line:#c9d3b8;--acc:#1f5a3b;--acc2:#b57a0c;--acc-soft:rgba(31,90,59,.11);--on-acc:#fff;--ok:#1f7a48;--ok-soft:rgba(31,122,72,.13);--bad:#b4481c;
+  --font-zh:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;--font-ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-py:system-ui,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1710;--card:#152119;--card2:#1c2c20;--ink:#e6f0e5;--mut:#9db59f;--line:#29402d;--acc:#6fd09a;--acc2:#f0be5c;--acc-soft:rgba(111,208,154,.13);--on-acc:#07210f;--ok:#6fd09a;--ok-soft:rgba(111,208,154,.14);--bad:#ff9d6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1710;--card:#152119;--card2:#1c2c20;--ink:#e6f0e5;--mut:#9db59f;--line:#29402d;--acc:#6fd09a;--acc2:#f0be5c;--acc-soft:rgba(111,208,154,.13);--on-acc:#07210f;--ok:#6fd09a;--ok-soft:rgba(111,208,154,.14);--bad:#ff9d6b;color-scheme:dark}
+/*BASECSS*/
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font-zh)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+.top{display:flex;align-items:center;gap:8px;padding:8px 0;position:sticky;top:0;z-index:20;background:var(--bg)}
+.top h1{margin:0;font:900 20px/1.2 var(--font-zh);flex:1;min-width:0}
+.top .tools{display:flex;gap:6px;align-items:center}.top .tb{padding:0 8px;font-size:14px}
+.role{display:flex;gap:6px;align-items:center;margin:2px 0 8px;font-size:14px;color:var(--mut)}
+.role button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font:700 15px var(--font-zh)}
+.role button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px;direction:ltr}
+.stg{position:relative;min-height:84px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.stg .no{font:900 22px var(--font-zh);color:var(--acc2);line-height:1}
+.stg .nm{font:700 12.5px/1.25 var(--font-zh)}
+.stg .st{font:700 12px var(--font-py);color:var(--mut);letter-spacing:1px}
+.stg[aria-current="true"]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.stg.ok{background:var(--ok-soft);border-color:var(--ok)}
+.stg.ok .no::after{content:" ✓";color:var(--ok);font-size:16px}
+.card{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:10px 0}
+.card h2{margin:0;font:900 24px/1.25 var(--font-zh)}.card h3{margin:0 0 6px;font:700 19px var(--font-zh)}
+.brief{margin:2px 0 10px;color:var(--mut);font-size:15px}
+.badge{display:inline-block;padding:0 10px;border-radius:12px;background:var(--acc2);color:#1b1100;font:700 13px var(--font-zh)}
+.gchips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.gchips button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:700 18px var(--font-zh)}
+.gchips button.ok{border-color:var(--ok);background:var(--ok-soft)}.gchips button.bad{border-color:var(--bad);opacity:.7}
+.gchips button[disabled]{cursor:default}
+.clue{display:flex;gap:6px;align-items:center;font:700 13px var(--font-ui);color:var(--acc2);margin:8px 0 2px}
+.dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin-inline-end:4px}.dots i.on{background:var(--acc2)}
+.im.big img{max-height:300px;object-fit:cover}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row .btn{flex:1}
+.sum{margin:10px 0;padding:14px;border-radius:14px;border:2px solid var(--ok);background:var(--ok-soft);font-weight:700}
+.chk{margin:0;padding:0}
+.lst{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;direction:ltr}.lst button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--acc);background:var(--card);cursor:pointer;font:500 16px var(--font-zh);color:var(--acc)}
+.lst button.used{opacity:.4}
+.ta{width:100%;min-height:150px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:20px/1.8 var(--font-zh);direction:ltr;text-align:left;resize:vertical}
+.chklist{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.chklist li{display:flex;align-items:center;gap:8px;min-height:36px}
+.chklist li::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}.chklist li.on::before{background:var(--ok);border-color:var(--ok)}
+.model{margin-top:8px}.model summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--acc)}
+.cert{margin:12px 0;padding:18px;border-radius:16px;border:3px double var(--acc2);background:var(--card);text-align:center}
+.cert .big{font:900 34px var(--font-zh);color:var(--acc2)}
+.sheetwrap{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.42);display:none}.sheetwrap.open{display:block}
+.drawer{position:absolute;inset:auto 0 0 0;max-height:86vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;border-top:3px solid var(--acc)}
+.drawer h3{margin:0 0 8px;font:700 22px var(--font-zh);display:flex;justify-content:space-between;align-items:center}.drawer .x{min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font:600 14px var(--font-zh)}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font:12px var(--font-ui);text-align:center}
+@media (min-width:900px){.wrap{max-width:900px}.drawer{max-width:900px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>民族任务</h1><div class="tools" id="tools"></div></header>
+<div class="role" role="group" aria-label="你的身份"><span>你的身份：</span><button data-r="guide" aria-pressed="true">导游</button><button data-r="reporter" aria-pressed="false">记者</button></div>
+<nav class="path" id="path" aria-label="任务"></nav>
+<main id="stage" dir="ltr"></main>
+<footer><span dir="ltr">© 2026 Mahmod Alsideig · <span lang="zh">大漠老师</span> · All rights reserved. Content is for personal learning only and may not be copied or republished without permission.</span></footer>
+</div>
+<div class="sheetwrap" id="vsheet"><div class="drawer" role="dialog" aria-label="词汇"><h3><span>词汇 · 55</span><button class="x" data-close>关闭</button></h3><div id="vbody" dir="ltr"></div></div></div>
+<script>var PAGE_KEY='labc-s3';</script>
+<script>/*COMMON*/</script>
+<script>
+(function(){
+'use strict';
+var D=LC.D,S=LC.S,$=LC.$,$$=LC.$$,esc=LC.esc,G=D.groups,DIMS=D.dims;
+LC.toolbar($('#tools'));
+var DL={};DIMS.forEach(function(d){DL[d.id]=d.zh});
+S.role=S.role||'guide';S.stage=S.stage||0;S.st=S.st||{};
+var ROLE={guide:{n:'导游',guest:'外宾',t:'向外宾介绍'},reporter:{n:'记者',guest:'读者',t:'为读者介绍'}};
+var STAGES=[{n:'我是谁？',s:'猜民族'},{n:'看图识民族',s:'图片'},{n:'接待外宾',s:'介绍节日'},{n:'礼仪快问',s:'规矩'},{n:'口头报告',s:'最终任务'}];
+var NAMES=['朝鲜族','满族','蒙古族','藏族'];
+function gname(gi){return G[gi].zh}
+function shuffle(a){return LC.shuffle(a)}
+/* ----- path + role ----- */
+function path(){$('#path').innerHTML=STAGES.map(function(s,i){var st=S.st[i]||0;return'<button class="stg'+(S.done['stage'+i]?' ok':'')+'" data-i="'+i+'" aria-current="'+(i===S.stage)+'" aria-label="任务'+(i+1)+'：'+s.n+'"><span class="no">'+(i+1)+'</span><span class="nm">'+s.n+'</span><span class="st">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span></button>'}).join('');
+  $$('#path .stg').forEach(function(b){b.onclick=function(){S.stage=+b.dataset.i;LC.save();stage()}});
+  $$('.role button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.r===S.role))})}
+$$('.role button').forEach(function(b){b.onclick=function(){S.role=b.dataset.r;LC.save();stage()}});
+function stars(i,n){S.st[i]=Math.max(S.st[i]||0,n);LC.save();path()}
+function finish(i,el){if(!S.done['stage'+i]){LC.mark('stage'+i);LC.xp(30,el);stars(i,3);if(STAGES.every(function(_,k){return S.done['stage'+k]})){LC.toast('五个任务都完成了！')}}path();certCheck()}
+function certCheck(){var all=STAGES.every(function(_,k){return S.done['stage'+k]});var c=$('#cert');if(all&&!c){var d=document.createElement('div');d.id='cert';d.className='cert';d.dataset.complete='1';d.innerHTML='<div class="big">'+ROLE[S.role].n+'证 ✓</div><p style="margin:4px 0">五个任务全部完成。你现在可以向别人介绍中国的四个民族了。</p>';$('#stage').appendChild(d)}}
+/* ----- stage dispatcher ----- */
+function stage(){var i=S.stage,m=$('#stage');m.innerHTML='';[s1,s2,s3,s4,s5][i](m);path();certCheck();window.scrollTo(0,0)}
+/* ===== 1. which group am I: clue by clue ===== */
+var BAN=['朝鲜','满','蒙古','藏','汉族'];
+function clues(gi){var g=G[gi],pool=[];['bg','food','dress','fest','rite','region'].forEach(function(d){g.cells[d].forEach(function(c){if(!BAN.some(function(b){return c.zh.indexOf(b)>=0}))pool.push({c:Object.assign({},c,{l:DL[d]}),d:d})})});
+  var pick=[],seen={};shuffle(pool).forEach(function(x){if(pick.length<3&&!seen[x.d]){seen[x.d]=1;pick.push(x)}});shuffle(pool).forEach(function(x){if(pick.length<3&&pick.indexOf(x)<0)pick.push(x)});return pick.map(function(x){return x.c})}
+var cur1=-1;
+function s1(m){var order=shuffle([0,1,2,3]),ri=0,score=0;
+  function head(){var h=document.createElement('div');h.className='card';h.innerHTML='<span class="badge">任务 1</span><h2>我是谁？</h2><p class="brief" style="margin:4px 0 0">看线索，猜民族。线索来自课文。点任何一个词可以看词义，点“عربي”看阿拉伯语。</p>';return h}
+  function round(){var gi=order[ri],cl=clues(gi),k=1,solved=false,wrong={},box=document.createElement('div');box.className='card';cur1=gi;
+    function paint(){var h='<h3>第 '+(ri+1)+' 题 · 我是哪个民族？</h3><p class="brief">'+ROLE[S.role].n+'的线索：一条一条看，越早猜对分越高。</p><div class="clue"><span class="dots">'+[1,2,3].map(function(i){return'<i class="'+(i<=k?'on':'')+'"></i>'}).join('')+'</span>线索 '+k+' / 3</div>';
+      for(var i=0;i<k;i++)h+=LC.chunk(cl[i]);h+='<div class="gchips" id="gc">'+G.map(function(g,j){return'<button data-g="'+j+'"'+(wrong[j]?' class="bad" disabled':'')+'>'+g.zh+'</button>'}).join('')+'</div><div class="row"><button class="btn ghost" id="more"'+(k>=3?' hidden':'')+'>再来一条线索</button></div>';box.innerHTML=h;
+      $('#more',box).onclick=function(){k++;paint()};
+      $$('#gc button',box).forEach(function(b){b.onclick=function(){if(solved)return;var j=+b.dataset.g;
+        if(j===gi){solved=true;b.classList.add('ok');$$('#gc button',box).forEach(function(x){x.disabled=true});var pts=[0,30,20,10][k];LC.xp(pts,b);score+=pts;
+          var nx=document.createElement('div');nx.className='row';nx.innerHTML='<button class="btn pri" id="nx">'+(ri<3?'下一题':'完成')+'</button>';box.appendChild(nx);$('#nx',box).onclick=function(){ri++;if(ri<4){m.innerHTML='';m.appendChild(head());round()}else{done()}}}
+        else{wrong[j]=1;if(k<3){k++;LC.toast('不对。再看一条线索。')}else LC.toast('不对，再想想。');paint()}}})}
+    paint();m.appendChild(box)}
+  function done(){m.innerHTML='';var c=head();var s=document.createElement('div');s.className='sum';s.textContent='四个民族都猜出来了！本任务得分：'+score;c.appendChild(s);var r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn" id="again">再玩一遍</button>';c.appendChild(r);m.appendChild(c);$('#again',c).onclick=function(){s1($('#stage'))};finish(0,s)}
+  m.appendChild(head());round()}
+/* ===== 2. image round: which group, which aspect ===== */
+function s2(m){var ims=D.images.filter(function(x){return x.group!=='all'}),pool=shuffle(ims).slice(0,8),i=0,pts=0;
+  var IMD={'服饰':'dress','饮食':'food','节日':'fest','历史':'bg'},ASP=['服饰','饮食','节日','历史'];
+  function head(){return'<div class="card"><span class="badge">任务 2</span><h2>看图识民族</h2><p class="brief" style="margin:4px 0 0">先猜这张图是哪个民族，再猜是哪方面。共 8 张，来自课件。</p></div>'}
+  function show(){var im=pool[i];m.innerHTML=head();var c=document.createElement('div');c.className='card';c.innerHTML='<h3>第 '+(i+1)+' 张 / 8</h3><div id="imh">'+LC.img(im.id,{cap:false,src:false,cls:'big',nocap:true})+'</div><div id="stepA"><p class="brief">① 这是哪个民族？</p><div class="gchips" id="ga">'+G.map(function(g,j){return'<button data-g="'+j+'">'+g.zh+'</button>'}).join('')+'</div></div><div id="stepB" hidden><p class="brief">② 这是哪方面？</p><div class="gchips" id="gb">'+ASP.map(function(a){return'<button data-a="'+a+'">'+a+'</button>'}).join('')+'</div></div><div id="res"></div>';m.appendChild(c);
+    var gi=NAMES.indexOf(im.group);
+    $$('#ga button',c).forEach(function(b){b.onclick=function(){if(b.disabled)return;if(+b.dataset.g===gi){b.classList.add('ok');$$('#ga button',c).forEach(function(x){x.disabled=true});LC.xp(10,b);pts+=10;$('#stepB',c).hidden=false}else{b.classList.add('bad');b.disabled=true;LC.toast('不对，再想想。')}}});
+    $$('#gb button',c).forEach(function(b){b.onclick=function(){if(b.disabled)return;if(b.dataset.a===im.dim){b.classList.add('ok');$$('#gb button',c).forEach(function(x){x.disabled=true});LC.xp(5,b);pts+=5;reveal()}else{b.classList.add('bad');b.disabled=true;LC.toast('不对，再想想。')}}});
+    function reveal(){var r=$('#res',c);r.innerHTML='<div class="sum" style="font-weight:500">'+esc(im.cap)+' · '+im.group+' · '+im.dim+'<br><small style="color:var(--mut)">'+esc(im.note)+'</small></div><div class="row"><button class="btn pri" id="nx">'+(i<7?'下一张':'完成')+'</button></div>';$('#nx',r).onclick=function(){i++;if(i<8)show();else end()}}}
+  function end(){m.innerHTML=head();var c=document.createElement('div');c.className='sum';c.textContent='8 张图都认出来了。本任务得分：'+pts;m.appendChild(c);var r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn" id="again">再来一轮</button>';m.appendChild(r);$('#again',m).onclick=function(){s2($('#stage'))};finish(1,c)}
+  show()}
+/* ===== 3. receive a guest: the guest points at a photo, then you introduce the festival ===== */
+var FIMG={0:'kor-grain',1:'man-sport',2:'mon-nadam',3:'tib-thangka'};
+function sents(zh){return zh.split('。').filter(Boolean).map(function(x){return x+'。'})}
+function s3(m){var r=ROLE[S.role];S.sc=S.sc||{};
+  m.innerHTML='<div class="card"><span class="badge">任务 3</span><h2>接待'+r.guest+'</h2><p class="brief" style="margin:4px 0 0">'+r.guest+'指着一张节日图片问你。先回答“这是什么”，再把介绍词排成正确的顺序，最后大声练习。四个节日，任选，不分先后。</p><div class="gchips" id="gp">'+G.map(function(g,j){return'<button data-g="'+j+'"'+(S.sc[j]?' class="ok"':'')+'>'+g.zh+'的节日'+(S.sc[j]?' ✓':'')+'</button>'}).join('')+'</div></div><div id="sc"></div>';
+  $$('#gp button',m).forEach(function(b){b.onclick=function(){scene(+b.dataset.g)}});
+  function scene(gi){var g=G[gi],im=LC.IM[FIMG[gi]],box=$('#sc',m),ch=g.cells.fest[0],ss=sents(ch.zh),step=0;
+    var others=D.images.filter(function(x){return x.id!==im.id&&Object.keys(FIMG).some(function(k){return FIMG[k]===x.id})});
+    box.innerHTML='<div class="card"><h3>'+g.zh+'的节日</h3><div id="q1"><p class="brief">'+r.guest+'：“这是什么？”</p>'+LC.img(im.id,{nocap:true,cls:'big'})+'<div id="mq"></div></div><div id="q2" hidden><p class="brief">'+r.t+'：把介绍词排成正确的顺序。</p><div id="oq"></div></div><div id="q3" hidden><p class="brief">最后：大声读一遍。</p><div class="lst" style="direction:rtl"></div><div id="intro"></div><div class="row"><button class="btn" id="play">听一遍</button><button class="btn pri" id="said">我读完了</button></div></div></div>';
+    box.scrollIntoView({block:'start'});
+    var q=LC.exercise({t:'mcq',q:'这是什么？',o:[im.cap].concat(shuffle(others).slice(0,3).map(function(x){return x.cap})),a:0},function(ok){$('#q2',box).hidden=false;$('#oq',box).appendChild(LC.exercise({t:'order',q:'排顺序',items:ss},function(){$('#q3',box).hidden=false;$('#intro',box).innerHTML=LC.chunk(ch);}))});
+    $('#mq',box).appendChild(q);
+    $('#play',box).onclick=function(){LC.say(ch.zh)};
+    $('#said',box).onclick=function(){if(!S.sc[gi]){S.sc[gi]=1;LC.save();LC.xp(15,this);S.st[2]=Math.max(S.st[2]||0,Math.min(3,Object.keys(S.sc).length));LC.save();if(Object.keys(S.sc).length>=2)finish(2,this)}this.textContent='已完成 ✓';scene3done();path()}}
+  function scene3done(){$$('#gp button',m).forEach(function(b,j){if(S.sc[j]){b.classList.add('ok');b.textContent=G[j].zh+'的节日 ✓'}})}}
+/* ===== 4. etiquette quick-fire: which group keeps this rule ===== */
+function s4(m){var rules=[];G.forEach(function(g,gi){g.cells.rite.forEach(function(c){rules.push({gi:gi,c:c})})});var pool=shuffle(rules).slice(0,8),i=0,ok=0;
+  function head(){return'<div class="card"><span class="badge">任务 4</span><h2>礼仪快问</h2><p class="brief" style="margin:4px 0 0">'+ROLE[S.role].n+'要懂规矩。读一条规矩，说出是哪个民族的。共 8 条，最后还有一道分类题。</p></div>'}
+  function show(){m.innerHTML=head();var c=document.createElement('div');c.className='card';c.innerHTML='<h3>第 '+(i+1)+' 条 / 8</h3>'+LC.chunk(pool[i].c)+'<div id="x"></div>';m.appendChild(c);
+    $('#x',c).appendChild(LC.exercise({t:'mcq',q:'这是哪个民族的规矩？',o:NAMES,a:pool[i].gi,fixed:1},function(good){if(good)ok++;var r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn pri" id="nx">'+(i<7?'下一条':'最后一题')+'</button>';c.appendChild(r);$('#nx',c).onclick=function(){i++;if(i<8)show();else last()}}))}
+  function last(){m.innerHTML=head();var c=document.createElement('div');c.className='card';c.innerHTML='<h3>分类题</h3><div id="x"></div>';m.appendChild(c);$('#x',c).appendChild(LC.exercise(D.practice[2],function(){var s=document.createElement('div');s.className='sum';s.textContent='规矩题答对 '+ok+' / 8。';c.appendChild(s);S.st[3]=ok>=7?3:ok>=5?2:1;LC.save();finish(3,s)}))}
+  show()}
+/* ===== 5. final task: an oral presentation with sentence frames ===== */
+function s5(m){var P=D.discuss[0],r=ROLE[S.role],gi=-1;
+  m.innerHTML='<div class="card"><span class="badge">最终任务</span><h2>口头报告</h2><p class="brief" style="margin:4px 0 0">'+r.t+'一个民族：服饰、饮食、节日。先看课文里的范文，再用句型写出你的报告，然后大声读出来。</p>'+
+    '<details class="model" open><summary>范文（课文）</summary>'+LC.chunk(P.model)+'</details>'+
+    '<h3 style="margin-top:12px">1. 选一个民族</h3><div class="gchips" id="gp">'+G.map(function(g,j){return'<button data-g="'+j+'">'+g.zh+'</button>'}).join('')+'<button data-g="9" style="grid-column:1/-1">我们国家的民族</button></div>'+
+    '<div id="work" hidden><h3>2. 用句型写</h3><div class="lst" id="fr"></div><h3>3. 可以用的词</h3><div class="lst" id="wd"></div><textarea class="ta" id="ta" lang="zh-CN" placeholder="用中文写你的报告…"></textarea>'+
+    '<ul class="chklist" id="cl"><li data-k="dress">说到了服饰</li><li data-k="food">说到了饮食</li><li data-k="fest">说到了节日</li></ul><div class="row"><button class="btn" id="sayb">朗读我的报告</button><button class="btn pri" id="fin">我报告完了</button></div></div></div>';
+  var TW=[{dress:['则高利','契码','白衣民族'],food:['辣白菜','打糕','冷面'],fest:['岁首节','五谷饭','开耳酒']},{dress:['旗袍','马褂'],food:['煮饽饽','萨其玛'],fest:['春节','二月二','珍珠球']},{dress:['蒙古袍','长袍'],food:['手抓羊肉','马奶酒','红食','白食'],fest:['那达慕','敖包']},{dress:['藏帽','长袖','长裙'],food:['糌粑','酥油','藏餐'],fest:['雪顿节','哈达']}];
+  var DW={dress:['长袍','白色'],food:['椰枣','咖啡'],fest:['开斋节','宰牲节']};
+  function pickG(j){gi=j;$$('#gp button',m).forEach(function(b){b.classList.toggle('ok',+b.dataset.g===j)});$('#work',m).hidden=false;var nm=j===9?'……':G[j].zh;
+    $('#fr',m).innerHTML=P.frames.map(function(f){return'<button data-f="'+esc(f)+'">'+esc(f)+'</button>'}).join('');
+    var ws=j===9?[].concat(DW.dress,DW.food,DW.fest):[].concat(TW[j].dress,TW[j].food,TW[j].fest);$('#wd',m).innerHTML=ws.map(function(w){return'<button data-w="'+esc(w)+'">'+esc(w)+'</button>'}).join('');
+    var ta=$('#ta',m);if(!ta.value&&j!==9)ta.value=nm+'是……的一个民族。';chk()}
+  $$('#gp button',m).forEach(function(b){b.onclick=function(){pickG(+b.dataset.g)}});
+  function chk(){var t=$('#ta',m).value,hit={dress:/服饰|穿|袍|衣|服装/.test(t),food:/吃|喝|饮食|饭/.test(t),fest:/节/.test(t)};$$('#cl li',m).forEach(function(li){li.classList.toggle('on',!!hit[li.dataset.k])});return hit}
+  m.addEventListener('input',function(e){if(e.target.id==='ta')chk()});
+  m.addEventListener('click',function(e){var f=e.target.closest('[data-f]');if(f&&f.closest('#fr')){var ta=$('#ta',m),nm=gi===9?'':G[gi].zh;var s=f.dataset.f;if(s.indexOf('……是……的一个民族')===0)s=nm+'是……的一个民族。';ta.value+=(ta.value&&!/[。\n]$/.test(ta.value)?'\n':'')+s;ta.focus();chk();return}
+    var w=e.target.closest('[data-w]');if(w){var ta2=$('#ta',m),pos=ta2.value.indexOf('……');if(pos>=0)ta2.value=ta2.value.slice(0,pos)+w.dataset.w+ta2.value.slice(pos+2);else ta2.value+=w.dataset.w;w.classList.add('used');chk();LC.say(w.dataset.w,true);return}
+    if(e.target.id==='sayb'){var t=$('#ta',m).value;t?LC.say(t):LC.toast('先写几句再朗读。')}
+    if(e.target.id==='fin'){var h=chk(),n=($('#ta',m).value.match(/[一-鿿]/g)||[]).length;if(n<25||!(h.dress&&h.food&&h.fest)){LC.toast('报告里要有服饰、饮食、节日，至少25个汉字。');return}
+      S.st[4]=3;LC.save();finish(4,e.target);e.target.textContent='已完成 ✓'}})}
+$$('[data-close]').forEach(function(b){b.onclick=function(){$('#vsheet').classList.remove('open')}});
+var vb=null,vt=document.createElement('button');vt.className='tb';vt.textContent='词汇';vt.setAttribute('aria-label','词汇');vt.onclick=function(){if(!vb){vb=LC.vocab();$('#vbody').appendChild(vb)}$('#vsheet').classList.add('open')};$('#tools').insertBefore(vt,$('#tools').firstChild);
+$('#vsheet').addEventListener('click',function(e){if(e.target.id==='vsheet')$('#vsheet').classList.remove('open')});
+window.__s3={go:function(i){S.stage=i;stage()},stage:function(){return S.stage},done:function(){return STAGES.map(function(_,k){return!!S.done['stage'+k]})},clue:function(){return cur1}};
+stage();
+})();
+</script>
+</body>
+</html>
