@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>比一比 · 汉语加油站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Structure 2 — compare lab: a matrix of four groups × six dimensions. Cards (sentences and photos) are sorted into it. Graph-paper teal. */
+:root{--bg:#e8eef0;--card:#f8fbfb;--card2:#dde7ea;--ink:#13242a;--mut:#506268;--line:#c4d3d8;--acc:#0e6a75;--acc2:#b4720f;--acc-soft:rgba(14,106,117,.11);--on-acc:#fff;--ok:#1b7a4a;--ok-soft:rgba(27,122,74,.13);--bad:#b6451a;
+  --font-zh:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;--font-ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-py:system-ui,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d171b;--card:#14222a;--card2:#1b2e37;--ink:#e2eef1;--mut:#97adb4;--line:#27404a;--acc:#4cc3cf;--acc2:#f0b45c;--acc-soft:rgba(76,195,207,.13);--on-acc:#06222a;--ok:#5fd39b;--ok-soft:rgba(95,211,155,.14);--bad:#ff9a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d171b;--card:#14222a;--card2:#1b2e37;--ink:#e2eef1;--mut:#97adb4;--line:#27404a;--acc:#4cc3cf;--acc2:#f0b45c;--acc-soft:rgba(76,195,207,.13);--on-acc:#06222a;--ok:#5fd39b;--ok-soft:rgba(95,211,155,.14);--bad:#ff9a6b;color-scheme:dark}
+/*BASECSS*/
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font-zh);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.86;z-index:-1}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.top{display:flex;align-items:center;gap:8px;padding:8px 0;position:sticky;top:0;z-index:20;background:var(--bg)}
+.top h1{margin:0;font:700 20px/1.2 var(--font-zh);flex:1;min-width:0}
+.top h1 small{display:block;font:400 12px var(--font-ui);color:var(--mut)}
+.top .tools{display:flex;gap:6px;align-items:center}.top .tb{padding:0 8px;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chips button{min-height:44px;padding:0 10px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font:600 14px var(--font-zh)}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.hint{font:13.5px var(--font-ui);color:var(--mut);margin:0 0 8px}
+.mx{display:grid;gap:4px;direction:ltr;margin:6px 0 12px}
+.mx>*{min-width:0}
+.mh{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:10px;background:var(--card2);font:700 14px var(--font-zh);text-align:center;padding:2px}
+.mh .s{font:700 20px var(--font-zh);color:var(--acc)}
+.mh.hint1{outline:3px solid var(--acc2)}
+.rh{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:10px;background:var(--card2);font:700 13px/1.3 var(--font-zh);text-align:center;border:0;cursor:pointer;padding:2px}
+.rh svg{width:14px;height:14px;margin-inline-start:2px;opacity:.7}
+.mc{position:relative;min-height:56px;border-radius:10px;border:2px dashed var(--line);background:var(--card);cursor:pointer;padding:3px;font:500 13px/1.35 var(--font-zh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.mc .n{font:700 13px var(--font-py);color:var(--mut)}
+.mc.done{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.mc.some{border-style:solid;border-color:var(--acc)}
+.mc.hot{border-color:var(--acc2);background:var(--acc-soft)}
+.mc.bad{border-color:var(--bad);animation:shake .4s}
+.mc .th{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.mc .th img{width:22px;height:22px;object-fit:cover;border-radius:4px}
+.mx.two .mc{align-items:flex-start;text-align:left;justify-content:flex-start;min-height:72px}
+.mx.two .mc .sn{font:500 12.5px/1.4 var(--font-zh);display:block;overflow:hidden;max-height:3.9em;direction:ltr}
+.deck{margin:8px 0;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.deck h2{margin:0 0 6px;font:700 17px var(--font-zh);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.deck h2 span{font:600 13px var(--font-ui);color:var(--mut)}
+.prog{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin:2px 0 10px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.dcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
+.dc{position:relative;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;padding:22px 6px 6px;text-align:left;overflow:hidden;touch-action:none;font:500 14px/1.4 var(--font-zh)}
+.dc.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.dc.dragging{opacity:.35}
+.dc img{display:block;width:100%;height:66px;object-fit:cover;border-radius:6px;margin-top:-16px}
+.dc .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dc .kd{position:absolute;top:3px;inset-inline-start:3px;font:700 11px var(--font-ui);background:var(--ink);color:var(--bg);border-radius:6px;padding:0 5px}
+.pv{margin-top:10px;padding:10px;border-radius:12px;border:2px solid var(--acc);background:var(--card)}
+.pv .row{display:flex;gap:8px;margin-top:8px}.pv .row .btn{flex:1;min-height:44px;font-size:15px}
+.pv .back{padding:14px;text-align:center;font:700 20px var(--font-zh);color:var(--acc)}
+.pv .im img{max-height:240px;object-fit:cover}
+.empty{padding:16px;text-align:center;color:var(--mut)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.acts button{min-height:48px;border-radius:12px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;font:700 15px var(--font-zh)}
+.wrap-s{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.42);display:none}
+.wrap-s.open{display:block}
+.drw{position:absolute;inset:auto 0 0 0;max-height:88vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;border-top:3px solid var(--acc)}
+.drw h3{margin:0 0 8px;font:700 21px var(--font-zh);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.drw .x{min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font:600 14px var(--font-zh)}
+.ta{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:19px/1.7 var(--font-zh);direction:ltr;text-align:left;resize:vertical}
+.frames{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;direction:ltr}
+.frames button{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--acc);background:var(--card);cursor:pointer;font:500 15px var(--font-zh);color:var(--acc)}
+.sel2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.sel2 select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:600 16px var(--font-zh);flex:1}
+.ref{margin-top:8px}.ref summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--acc);font-weight:700}
+table.tot{width:100%;border-collapse:collapse;direction:ltr;font-size:14px}table.tot th,table.tot td{border:1px solid var(--line);padding:6px 4px;text-align:center}table.tot th{background:var(--card2)}
+.exnav{display:flex;gap:8px;align-items:center;margin:8px 0}.exnav .btn{flex:1;min-height:48px}.exnav span{font:600 13px var(--font-ui);color:var(--mut)}
+.fin{margin:10px 0;padding:14px;border-radius:14px;border:2px solid var(--ok);background:var(--ok-soft);text-align:center;font-weight:700}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font:12px var(--font-ui);text-align:center}
+@media (min-width:900px){.wrap{max-width:960px}.dcs{grid-template-columns:repeat(6,1fr)}.drw{max-width:900px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>比一比实验室<small id="pg"></small></h1><div class="tools" id="tools"></div></header>
+<p class="hint" id="hint" dir="ltr"></p>
+<div class="chips" id="chips" role="group" aria-label="选择民族"></div>
+<div class="mx" id="mx"></div>
+<section class="deck" aria-live="polite" dir="ltr"><h2><span style="font:700 17px var(--font-zh);color:var(--ink)">待分类的卡片</span><span id="dn" dir="ltr"></span></h2><div class="prog"><i id="pb"></i></div><div class="dcs" id="dcs"></div><div id="pv"></div></section>
+<div class="acts"><button id="aW">写一写</button><button id="aT">总表</button><button id="aV">词汇</button><button id="aE">练习</button></div>
+<footer><span dir="ltr">© 2026 Mahmod Alsideig · <span lang="zh">大漠老师</span> · All rights reserved. Content is for personal learning only and may not be copied or republished without permission.</span></footer>
+</div>
+<div class="wrap-s" id="ws"><div class="drw" role="dialog" aria-label="详情"><h3><span id="wt"></span><button class="x" data-close>关闭</button></h3><div id="wb" dir="ltr"></div></div></div>
+<script>var PAGE_KEY='labc-s2';</script>
+<script>/*COMMON*/</script>
+<script>
+(function(){
+'use strict';
+var D=LC.D,S=LC.S,$=LC.$,$$=LC.$$,esc=LC.esc,G=D.groups,DIMS=D.dims;
+LC.toolbar($('#tools'));
+var DL={};DIMS.forEach(function(d){DL[d.id]=d.zh});
+var IMD={'服饰':'dress','饮食':'food','节日':'fest','历史':'bg','总览':null};
+/* ----- the cards: every sentence block of the lesson + every usable PPTX image ----- */
+var CARDS=[],n=0;
+G.forEach(function(g,gi){DIMS.forEach(function(d){g.cells[d.id].forEach(function(c){CARDS.push({id:'t'+(n++),k:'text',gi:gi,d:d.id,c:c})})})});
+D.images.forEach(function(im){if(im.group==='all')return;var gi=G.map(function(g){return g.zh}).indexOf(im.group);CARDS.push({id:'i'+im.id,k:'img',gi:gi,d:IMD[im.dim],im:im})});
+var byId={};CARDS.forEach(function(c){byId[c.id]=c});
+S.placed=S.placed||{};S.sel=S.sel||[];
+var sel=null,flipped=false,misses={},hintCol=-1;
+function cols(){return S.sel.length?S.sel:[0,1,2,3]}
+function inScope(c){return cols().indexOf(c.gi)>=0}
+function remaining(){return CARDS.filter(function(c){return inScope(c)&&!S.placed[c.id]})}
+/* ----- chips: choose one or two groups ----- */
+function chips(){$('#chips').innerHTML='<button data-g="all" aria-pressed="'+(S.sel.length===0)+'">全部民族</button>'+G.map(function(g,i){return'<button data-g="'+i+'" aria-pressed="'+(S.sel.indexOf(i)>=0)+'">'+g.zh+'</button>'}).join('');
+  $('#hint').textContent=S.sel.length===2?'对比两个民族：只显示这两个民族的卡片，格子里会出现句子。':'选一张卡片，再点它该去的格子（也可以拖过去）。最多选两个民族做“对比”。';
+  $$('#chips button').forEach(function(b){b.onclick=function(){var v=b.dataset.g;if(v==='all')S.sel=[];else{v=+v;var k=S.sel.indexOf(v);if(k>=0)S.sel.splice(k,1);else{S.sel.push(v);if(S.sel.length>2)S.sel.shift()}}
+    sel=null;flipped=false;LC.save();render()}})}
+/* ----- matrix ----- */
+function cellCards(gi,d){return CARDS.filter(function(c){return c.gi===gi&&c.d===d})}
+function matrix(){var cs=cols(),two=cs.length<=2,mx=$('#mx');mx.className='mx'+(two?' two':'');mx.style.gridTemplateColumns='62px '+cs.map(function(){return'1fr'}).join(' ');
+  var h='<div></div>'+cs.map(function(gi,ci){return'<div class="mh'+(hintCol===gi?' hint1':'')+'" data-gh="'+gi+'"><span class="s">'+G[gi].seal+'</span>'+G[gi].zh+'</div>'}).join('');
+  DIMS.forEach(function(d){h+='<button class="rh" data-w="'+d.id+'" aria-label="写一写：'+d.zh+'">'+d.zh+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4l11-11-4-4L4 16z"/></svg></button>';
+    cs.forEach(function(gi){var all=cellCards(gi,d.id),got=all.filter(function(c){return S.placed[c.id]});var cls='mc'+(got.length===all.length&&all.length?' done':got.length?' some':'');
+      var body=two?got.map(function(c){return c.k==='text'?'<span class="sn han" lang="zh-CN">'+esc(c.c.zh.slice(0,40))+(c.c.zh.length>40?'…':'')+'</span>':'<span class="th"><img src="'+c.im.file+'" alt="'+esc(c.im.alt)+'" loading="lazy" width="22" height="22"></span>'}).join(''):'<span class="th">'+got.filter(function(c){return c.k==='img'}).map(function(c){return'<img src="'+c.im.file+'" alt="'+esc(c.im.alt)+'" loading="lazy" width="22" height="22">'}).join('')+'</span>';
+      h+='<button class="'+cls+'" data-gi="'+gi+'" data-d="'+d.id+'" aria-label="'+G[gi].zh+'·'+d.zh+'：'+got.length+'/'+all.length+'">'+(two?'':'')+body+'<span class="n">'+got.length+'/'+all.length+'</span></button>'})});
+  mx.innerHTML=h}
+$('#mx').addEventListener('click',function(e){var rh=e.target.closest('.rh');if(rh){writer(rh.dataset.w);return}var mc=e.target.closest('.mc');if(!mc)return;
+  if(e.target.closest('[data-noclick]'))return;var gi=+mc.dataset.gi,d=mc.dataset.d;if(sel){tryPlace(sel,gi,d,mc)}else detail(gi,d)});
+/* ----- deck ----- */
+function deck(){var rem=remaining(),total=CARDS.filter(inScope).length,done=total-rem.length;$('#dn').textContent=done+' / '+total;$('#pb').style.width=(total?done/total*100:0)+'%';
+  var show=rem.slice(0,6);var box=$('#dcs');
+  box.innerHTML=show.map(function(c){var inner=c.k==='img'?'<img src="'+c.im.file+'" alt="'+esc(c.im.alt)+'" loading="lazy" width="'+c.im.w+'" height="'+c.im.h+'">':'<span class="tx han" lang="zh-CN">'+esc(c.c.zh)+'</span>';
+    return'<button class="dc'+(sel===c.id?' sel':'')+'" data-id="'+c.id+'" aria-label="'+(c.k==='img'?'图片卡片':'句子卡片')+'"><span class="kd">'+(c.k==='img'?'图':'文')+'</span>'+inner+'</button>'}).join('');
+  if(!rem.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">这一组的卡片都分好了。</div>';if(!S.done['all'+cols().join('')]){LC.mark('all'+cols().join(''));LC.xp(30,$('#dn'))}}
+  if(sel&&!byId[sel]||sel&&S.placed[sel])sel=null;preview()}
+$('#dcs').addEventListener('click',function(e){var b=e.target.closest('.dc');if(!b)return;sel=sel===b.dataset.id?null:b.dataset.id;flipped=false;hintCol=-1;deck();matrix()});
+LC.dnd($('#dcs'),'.dc',$('#mx'),'.mc',function(item,cell){sel=item.dataset.id;tryPlace(sel,+cell.dataset.gi,cell.dataset.d,cell)});
+function preview(){var pv=$('#pv');if(!sel){pv.innerHTML=remaining().length?'<p class="hint" style="margin:10px 0 0">点一张卡片，在这里读它；读完再放进表格。</p>':'';return}
+  var c=byId[sel];var body=flipped?'<div class="back">答案：'+G[c.gi].zh+' · '+DL[c.d]+'</div>':(c.k==='img'?LC.img(c.im.id,{cap:'图片：'+c.im.cap,open:0}):LC.chunk(c.c));
+  pv.innerHTML='<div class="pv">'+body+'<div class="row"><button class="btn" id="flip">'+(flipped?'翻回去':'翻面核对')+'</button><button class="btn ghost" id="drop">放回去</button></div></div>';
+  $('#flip').onclick=function(){flipped=!flipped;if(flipped)byId[sel].peek=1;preview()};$('#drop').onclick=function(){sel=null;flipped=false;deck();matrix()}}
+function tryPlace(id,gi,d,cell){var c=byId[id];if(!c)return;
+  if(c.gi===gi&&c.d===d){S.placed[id]=1;LC.save();LC.xp(c.peek?3:10,cell);sel=null;flipped=false;hintCol=-1;render()}
+  else{misses[id]=(misses[id]||0)+1;if(cell){cell.classList.add('bad');setTimeout(function(){cell.classList.remove('bad')},450)}
+    if(misses[id]>=2){hintCol=c.gi;LC.toast('提示：这张卡片属于“'+G[c.gi].zh+'”这一列。');matrix()}else LC.toast('不是这个格子，再想想。')}}
+/* ----- detail of a cell: the full lesson text of that group × dimension ----- */
+function detail(gi,d){var all=cellCards(gi,d),got=all.filter(function(c){return S.placed[c.id]}),h='';
+  got.forEach(function(c){h+=c.k==='text'?LC.chunk(c.c):'<div style="margin:10px 0">'+LC.img(c.im.id,{})+'</div>'});
+  if(got.length<all.length)h+='<p class="hint">还有 '+(all.length-got.length)+' 张卡片没放进来。把卡片分好，这里就会出现完整的内容。</p>';
+  if(!got.length)h='<p class="hint">这个格子还是空的。</p>';
+  open(G[gi].zh+' · '+DL[d],h)}
+/* ----- drawers ----- */
+function open(t,h){$('#wt').textContent=t;var b=$('#wb');b.innerHTML='';if(typeof h==='string')b.innerHTML=h;else b.appendChild(h);$('#ws').classList.add('open')}
+function close(){$('#ws').classList.remove('open')}
+$$('[data-close]').forEach(function(b){b.onclick=close});$('#ws').addEventListener('click',function(e){if(e.target.id==='ws')close()});
+$('#aV').onclick=function(){open('词汇 · 55',LC.vocab())};
+$('#aT').onclick=function(){var T=D.compare;open('总表：四个民族比一比','<table class="tot"><thead><tr>'+T.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+T.rows.map(function(r){return'<tr>'+r.map(function(x,i){return(i?'<td>':'<th>')+esc(x)+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</tbody></table><p class="hint">这是课本里的原表，可以用来核对。</p>')};
+var ex=0;$('#aE').onclick=function(){var w=document.createElement('div'),holder=document.createElement('div');
+  function show(){holder.innerHTML='';holder.appendChild(LC.exercise(D.practice[ex],function(){LC.mark('ex'+ex)}));$('#exn').textContent=(ex+1)+' / '+D.practice.length}
+  w.innerHTML='<div class="exnav"><button class="btn ghost" id="exp">上一题</button><span id="exn" dir="ltr"></span><button class="btn pri" id="exx">下一题</button></div>';w.appendChild(holder);
+  open('练习',w);$('#exp').onclick=function(){ex=(ex+D.practice.length-1)%D.practice.length;show()};$('#exx').onclick=function(){ex=(ex+1)%D.practice.length;show()};show()};
+function writer(dim){var w=document.createElement('div');var pair=S.sel.length===2?S.sel.slice():[0,1];
+  function opts(v){return G.map(function(g,i){return'<option value="'+i+'"'+(i===v?' selected':'')+'>'+g.zh+'</option>'}).join('')}
+  w.innerHTML='<div class="sel2"><select id="ga" aria-label="第一个民族">'+opts(pair[0])+'</select><select id="gb" aria-label="第二个民族">'+opts(pair[1])+'</select></div><p id="wp" style="font:700 18px var(--font-zh);margin:6px 0"></p>'+
+   '<div class="frames">'+D.discuss[1].frames.map(function(f){return'<button data-f="'+esc(f)+'">'+esc(f)+'</button>'}).join('')+'</div><textarea class="ta" id="wta" lang="zh-CN" placeholder="用中文写几句话…"></textarea>'+
+   '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="wd" style="flex:1">写好了</button><button class="btn ghost" id="wsay" style="flex:1">朗读</button></div><details class="ref" open><summary>参考：课文原句</summary><div id="wref"></div></details>';
+  open('写一写 · '+DL[dim],w);
+  function upd(){var a=+$('#ga',w).value,b=+$('#gb',w).value;$('#wp',w).textContent='比较'+G[a].zh+'和'+G[b].zh+'的'+DL[dim]+'。';
+    $('#wref',w).innerHTML=[a,b].map(function(g){return G[g].cells[dim].map(function(c){return LC.chunk(Object.assign({},c,{l:G[g].zh}))}).join('')}).join('')}
+  $('#ga',w).onchange=upd;$('#gb',w).onchange=upd;upd();
+  w.addEventListener('click',function(e){var f=e.target.closest('[data-f]');if(f){var ta=$('#wta',w);var a=G[+$('#ga',w).value].zh,b=G[+$('#gb',w).value].zh;ta.value+=f.dataset.f.replace('……和……都……',a+'和'+b+'都').replace('不同的是，……','不同的是，');ta.focus();return}
+    if(e.target.id==='wd'){var t=$('#wta',w).value,n=(t.match(/[一-鿿]/g)||[]).length;if(n<12){LC.toast('再多写几句吧（至少12个汉字）。');return}
+      if(t.indexOf('不同')<0)LC.toast('可以加上“不同的是，……”，把两个民族的区别写出来。');if(!S.done['w'+dim]){LC.mark('w'+dim);LC.xp(15,e.target)}e.target.textContent='已完成 ✓'}
+    if(e.target.id==='wsay'){var tx=$('#wta',w).value;tx?LC.say(tx):LC.toast('先写几句再朗读。')}})}
+function render(){chips();matrix();deck();$('#pg').textContent='中国民族概述 · 第五课'}
+window.__s2={cards:function(){return CARDS.map(function(c){return{id:c.id,gi:c.gi,d:c.d,k:c.k}})},place:function(id){var c=byId[id];tryPlace(id,c.gi,c.d,null)},remaining:function(){return remaining().length},state:function(){return{sel:S.sel.slice(),placed:Object.keys(S.placed).length}}};
+render();
+})();
+</script>
+</body>
+</html>

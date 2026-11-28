@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>导读 · 汉语加油站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Structure 1 — guided reading: the text arrives in short chunks, each followed by a quick check. Rice paper, ink, vermilion. */
+:root{--bg:#f1efe9;--card:#fbfaf6;--card2:#e8e5dc;--ink:#1a1816;--mut:#5a554d;--line:#d6d1c4;--acc:#a8221a;--acc2:#3d5a80;--acc-soft:rgba(168,34,26,.10);--on-acc:#fff;--ok:#1d6b46;--ok-soft:rgba(29,107,70,.12);--bad:#b4491c;
+  --font-zh:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;--font-ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-py:system-ui,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--card:#1c1916;--card2:#26221e;--ink:#ece8df;--mut:#a69f93;--line:#34302a;--acc:#ec6a5e;--acc2:#8fb2e0;--acc-soft:rgba(236,106,94,.14);--on-acc:#1a0b09;--ok:#5fcf9a;--ok-soft:rgba(95,207,154,.14);--bad:#ff9a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141210;--card:#1c1916;--card2:#26221e;--ink:#ece8df;--mut:#a69f93;--line:#34302a;--acc:#ec6a5e;--acc2:#8fb2e0;--acc-soft:rgba(236,106,94,.14);--on-acc:#1a0b09;--ok:#5fcf9a;--ok-soft:rgba(95,207,154,.14);--bad:#ff9a6b;color-scheme:dark}
+/*BASECSS*/
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font-zh)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
+.top{display:flex;align-items:center;gap:8px;padding:8px 0;position:sticky;top:0;z-index:20;background:var(--bg)}
+.top h1{margin:0;font:700 20px/1.2 var(--font-zh);flex:1;min-width:0}
+.top .tools{display:flex;gap:6px;align-items:center}
+.top .tb{padding:0 8px;font-size:14px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.steps button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font:600 15px var(--font-zh)}
+.steps button[aria-current="true"]{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.steps button.ok::after{content:" ✓";color:var(--ok)}
+.phead{display:flex;gap:12px;align-items:center;margin:14px 0 10px}
+.seal{flex:none;width:56px;height:56px;border-radius:8px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font:700 30px var(--font-zh);transform:rotate(-4deg)}
+.phead h2{margin:0;font:700 28px/1.2 var(--font-zh)}.phead p{margin:0;color:var(--mut);font-size:15px}
+.thread>*{animation:in .35s ease both}
+.beat{margin:12px 0}
+.beat .tag{font:600 13px var(--font-ui);color:var(--mut);margin-bottom:4px}
+.im.big img{max-height:340px;object-fit:cover}
+.chk{margin-top:10px;padding:2px 0}
+.chk .hdr{font:700 15px var(--font-zh);color:var(--acc);margin:0 0 -4px}
+.dock{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.dock .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.dock .cnt{flex:none;font:600 12px/1.3 var(--font-ui);color:var(--mut);width:58px;text-align:center;overflow:hidden}.dock .cnt span{display:block}
+.dock .btn{flex:1;padding:0 8px;font-size:15px;min-width:44px}.dock .btn.pri{flex:1.6}
+.fl{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.panel{margin:14px 0;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.panel h3{margin:0 0 6px;font:700 20px var(--font-zh)}
+table.cmp{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;direction:ltr}
+table.cmp th{background:var(--card2);padding:6px 2px;font:700 14px var(--font-zh);border-radius:8px}
+table.cmp td{padding:0}
+.cell{width:100%;min-height:56px;padding:4px 4px;border-radius:8px;border:2px dashed var(--line);background:var(--bg);cursor:pointer;font:500 13.5px/1.35 var(--font-zh);text-align:center;word-break:break-all}
+.cell.hot{border-color:var(--acc);background:var(--acc-soft)}.cell.ok{border-color:var(--ok);background:var(--ok-soft);border-style:solid}.cell.bad{border-color:var(--bad);border-style:solid}
+.cell.fill{border-style:solid;border-color:var(--acc2)}
+.rowh{font:700 13.5px var(--font-zh);text-align:center;background:var(--card2);border-radius:8px;padding:4px 2px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;direction:ltr}
+.bank .qi{font-size:15px;min-height:44px}
+.ta{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:19px/1.7 var(--font-zh);direction:ltr;text-align:left;resize:vertical}
+.frames{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;direction:ltr}
+.frames button{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--acc2);background:var(--card);cursor:pointer;font:500 15px var(--font-zh);color:var(--acc2)}
+details.model{margin-top:8px}details.model summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--acc);font-weight:700}
+.sheetwrap{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4);display:none}
+.sheetwrap.open{display:block}
+.drawer{position:absolute;inset:auto 0 0 0;max-height:86vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;border-top:3px solid var(--acc)}
+.drawer h3{margin:0 0 8px;font:700 22px var(--font-zh);display:flex;justify-content:space-between;align-items:center}
+.drawer .x{min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font:600 14px var(--font-zh)}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font:12px var(--font-ui);text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:900px){.wrap{max-width:900px}.dock .in{max-width:900px}.drawer{max-width:900px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>民族导读</h1><div class="tools" id="tools"></div></header>
+<nav class="steps" id="steps" aria-label="学习步骤"></nav>
+<main id="main" dir="ltr"></main>
+<footer><span dir="ltr">© 2026 Mahmod Alsideig · <span lang="zh">大漠老师</span> · All rights reserved. Content is for personal learning only and may not be copied or republished without permission.</span></footer>
+</div>
+<div class="dock"><div class="in"><button class="btn ghost" id="bPrev">上一步</button><span class="cnt"><span id="cnt" dir="ltr"></span><span id="xpd"></span></span><button class="btn ghost" id="bSkip">跳过</button><button class="btn pri" id="bNext">继续</button></div></div>
+<div class="sheetwrap" id="vsheet"><div class="drawer" role="dialog" aria-label="词汇"><h3><span>词汇 · 55</span><button class="x" data-close>关闭</button></h3><div id="vbody" dir="ltr"></div></div></div>
+<script>var PAGE_KEY='labc-s1';</script>
+<script>/*COMMON*/</script>
+<script>
+(function(){
+'use strict';
+var D=LC.D,S=LC.S,$=LC.$,$$=LC.$$,esc=LC.esc,G=D.groups,DIMS=D.dims;
+LC.toolbar($('#tools'),$('#xpd'));
+var PARTS=['总览'].concat(G.map(function(g){return g.zh}),['总结']);
+var TERMS={};D.terms.forEach(function(t){TERMS[t.zh]=t});
+var DL={};DIMS.forEach(function(d){DL[d.id]=d.zh});
+function firstSent(z){var i=z.indexOf('。');return i>0?z.slice(0,i+1):z}
+/* ----- automatic quick checks from the lesson's own sentences ----- */
+function distract(target,gi,dim){var pool=[];G.forEach(function(g,k){if(k===gi)return;[dim].concat(Object.keys(g.cells)).forEach(function(d){g.cells[d].forEach(function(c){c.t.forEach(function(t){if(t.length>1&&TERMS[t[0]]&&t[0]!==target&&t[0].length>=2&&pool.indexOf(t[0])<0)pool.push(t[0])})})})});
+  return LC.shuffle(pool).filter(function(w){return Math.abs(w.length-target.length)<=1}).slice(0,3)}
+function clozeCheck(c,gi,dim){var tok=null;for(var i=0;i<c.t.length;i++){var t=c.t[i];if(t.length>1&&TERMS[t[0]]&&t[0].length>=2&&!/^(民族|少数民族|汉族)$/.test(t[0])){tok=t[0];break}}
+  if(!tok)return null;var sents=c.zh.split('。').filter(Boolean),s=null;sents.forEach(function(x){if(!s&&x.indexOf(tok)>=0)s=x+'。'});if(!s)return null;
+  var ds=distract(tok,gi,dim);if(ds.length<3)return null;
+  return{t:'mcq',q:s.replace(tok,'＿＿'),o:[tok].concat(ds),a:0,h:'选一个词放进空格'}}
+function whoCheck(c,gi){return{t:'mcq',q:'这一条说的是哪个民族？',o:G.map(function(g){return g.zh}),a:gi,fixed:1,h:'这一条说的是谁？'}}
+function dimCheck(c,dim){var all=['地区与人口','服饰','饮食','节日','礼仪与禁忌','历史与信仰'];return{t:'mcq',q:'这段话主要说的是哪方面？',o:all,a:all.indexOf(DL[dim]),fixed:1,h:'说的是哪方面？'}}
+function imgCheck(id){var im=LC.IM[id],others=LC.shuffle(D.images.filter(function(x){return x.id!==id&&x.group!==im.group&&x.id!=='m56'})).slice(0,2);
+  return{t:'mcq',q:'哪一句话描述了这张图？',o:[im.alt].concat(others.map(function(x){return x.alt})),a:0,h:'先看图，再选'}}
+var REAL={0:[3,4],1:[8,5],2:[6,12,13],3:[9,11],4:[7,10]};
+/* ----- build the beats of a part ----- */
+function beats(pi){var b=[];
+  if(pi===0){var o=D.overview;o.intro.forEach(function(c){b.push({k:'chunk',c:c})});b.push({k:'im',id:'m56',check:null,note:'中华民族：五十六个民族的人物组成的中国地图。看一看：你能认出几个民族的服装？'});
+    o.cards.forEach(function(c){b.push({k:'chunk',c:{t:c.t,zh:c.zh,ar:c.ar,l:c.zh}})});b.push({k:'chunk',c:o.key,key:1});o.places.forEach(function(c,i){b.push({k:'chunk',c:c,check:whoCheck(c,i)})});
+    REAL[0].forEach(function(i){b.push({k:'real',p:D.practice[i]})});return b}
+  if(pi===5)return[{k:'summary'}];
+  var gi=pi-1,g=G[gi];if(g.intro){b.push({k:'chunk',c:g.intro,check:whoCheck(g.intro,gi)});if(g.intro.more)b.push({k:'chunk',c:g.intro.more})}
+  g.tl.forEach(function(e){b.push({k:'chunk',c:{t:e.t,zh:e.zh,ar:e.ar,l:e.y}})});
+  ['region','dress','food','fest','rite','bg'].forEach(function(d){
+    var ims=D.images.filter(function(x){return x.group===g.zh&&((d==='bg'&&x.dim==='历史')||(DL[d]===x.dim))});
+    ims.forEach(function(x){b.push({k:'im',id:x.id,check:imgCheck(x.id),note:'先看图：这是'+DL[d]+'方面的图片。'})});
+    g.cells[d].forEach(function(c,i){var cc=Object.assign({},c);if(!cc.l)cc.l=DL[d];var chk=d==='region'?whoCheck(c,gi):d==='rite'?whoCheck(c,gi):(clozeCheck(c,gi,d)||dimCheck(c,d));b.push({k:'chunk',c:cc,check:chk})})});
+  if(g.key&&gi!==3)b.push({k:'chunk',c:g.key,key:1});
+  REAL[pi].forEach(function(i){b.push({k:'real',p:D.practice[i]})});return b}
+/* ----- state: which part, how many beats shown, answers ----- */
+S.rd=S.rd||{};var part=S.part||0,B=[],shown=0;
+var COUNT={};function count(i){return COUNT[i]||(COUNT[i]=beats(i).length)}
+function stepper(){$('#steps').innerHTML=PARTS.map(function(n,i){var full=S.rd[i]&&S.rd[i]>=count(i);return'<button data-p="'+i+'" aria-current="'+(i===part)+'" class="'+(full?'ok':'')+'">'+n+'</button>'}).join('');
+  $$('#steps button').forEach(function(b){b.onclick=function(){go(+b.dataset.p)}})}
+function head(){var pi=part,h;if(pi===0)h='<div class="phead"><div class="seal han">民</div><div><h2>中国有五十六个民族</h2><p>总览</p></div></div>';
+  else if(pi===5)h='<div class="phead"><div class="seal han">比</div><div><h2>四个民族比一比</h2><p>填表 · 练习 · 开口说</p></div></div>';
+  else{var g=G[pi-1];h='<div class="phead"><div class="seal han">'+g.seal+'</div><div><h2>'+g.zh+'</h2><p>'+g.nick+'</p></div></div>'}return h}
+function go(pi){part=pi;S.part=pi;LC.save();B=beats(pi);shown=Math.min(S.rd[pi]||1,B.length);if(pi===5)shown=1;
+  $('#main').innerHTML=head()+'<div class="thread" id="thread"></div>';for(var i=0;i<shown;i++)add(i,true);stepper();updateDock();window.scrollTo(0,0)}
+function add(i,quiet){var b=B[i],el=document.createElement('section');el.className='beat';el.dataset.i=i;b.answered=false;
+  if(b.k==='chunk'){el.innerHTML=LC.chunk(b.c,{cls:b.key?'key':''});if(b.check)el.appendChild(checkEl(b,el))}
+  else if(b.k==='im'){el.innerHTML='<div class="tag">'+esc(b.note)+'</div>'+LC.img(b.id,{cls:'big'});if(b.check)el.appendChild(checkEl(b,el))}
+  else if(b.k==='real'){var w=document.createElement('div');w.className='chk';var h=document.createElement('div');h.className='hdr';h.textContent='练习';w.appendChild(h);w.appendChild(LC.exercise(b.p,function(ok){b.answered=true;LC.mark('r'+part+'-'+i);updateDock()}));el.appendChild(w);b.gate=true}
+  else if(b.k==='summary'){summaryUI(el);b.answered=true}
+  $('#thread').appendChild(el);if(!quiet&&!LC.reduce)el.scrollIntoView({behavior:'smooth',block:'start'});else if(!quiet)el.scrollIntoView({block:'start'})}
+function checkEl(b,host){var w=document.createElement('div');w.className='chk';var h=document.createElement('div');h.className='hdr';h.textContent='快速检查 · '+(b.check.h||'');w.appendChild(h);
+  w.appendChild(LC.exercise(b.check,function(ok){b.answered=true;updateDock()}));b.gate=true;return w}
+function cur(){return B[shown-1]}
+function updateDock(){var b=cur()||{};var last=shown>=B.length;
+  $('#bPrev').disabled=shown<=1&&part===0;$('#bNext').disabled=!!(b.gate&&!b.answered)||last;$('#bSkip').disabled=last||!(b.gate&&!b.answered);
+  $('#cnt').textContent=shown+' / '+B.length;
+  $('#bNext').textContent=last?(part<5?'本节完成':'完成'):'继续';
+  S.rd[part]=Math.max(S.rd[part]||0,shown);LC.save();stepper();
+  var fin=last&&(!b.gate||b.answered);
+  if(fin&&part<5&&!LC.S.done['p'+part]){LC.mark('p'+part);LC.xp(20,$('#cnt'))}
+  if(fin&&part<5&&!$('#nextPart')){var n=document.createElement('div');n.id='nextPart';n.className='panel';n.innerHTML='<b>这一部分读完了。</b> <button class="btn pri" id="goNext" style="margin-top:8px;width:100%">下一部分：'+PARTS[part+1]+'</button>';$('#thread').appendChild(n);$('#goNext').onclick=function(){go(part+1)}}}
+$('#bNext').onclick=function(){if(shown<B.length){shown++;add(shown-1);updateDock()}};
+$('#bSkip').onclick=function(){var b=cur();if(b&&b.gate){b.answered=true;LC.toast('已跳过。以后可以回来再做。')}if(shown<B.length){shown++;add(shown-1)}updateDock()};
+$('#bPrev').onclick=function(){if(shown>1){var t=$('#thread');var last=t.querySelector('.beat[data-i="'+(shown-1)+'"]');last&&last.remove();var np=$('#nextPart');np&&np.remove();shown--;updateDock();var p=t.querySelector('.beat[data-i="'+(shown-1)+'"]');p&&p.scrollIntoView({block:'center'})}else if(part>0){go(part-1)}};
+/* ----- summary part: the real exercises, the real comparison table (fill it), the real discussion prompts ----- */
+function summaryUI(host){
+  var h='<div class="panel"><h3>① 先做三道练习</h3><div id="sx"></div></div>';
+  h+='<div class="panel"><h3>② 填表：四个民族比一比</h3><p class="mut" style="margin:0 0 4px">点一个词，再点表格里的空格；也可以拖过去。点已填的格子可以取回。</p><div id="tbl"></div><div class="bank" id="bank"></div><button class="btn pri" id="tchk">检查</button> <button class="btn ghost" id="tsolve" hidden>看答案</button><p id="tmsg" class="mut"></p></div>';
+  h+='<div class="panel"><h3>③ 开口说，动笔写</h3><div id="wr"></div></div>';
+  host.innerHTML=h;
+  var real=[D.practice[0],D.practice[1],D.practice[2]],n=0;real.forEach(function(p){$('#sx',host).appendChild(LC.exercise(p,function(){n++;if(n===3)LC.mark('sum-ex')}))});
+  /* table */
+  var T=D.compare,rows=T.rows;var html='<table class="cmp"><thead><tr><th></th>'+T.head.slice(1).map(function(x){return'<th class="han">'+x+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r,ri){html+='<tr><td class="rowh">'+r[0]+'</td>'+r.slice(1).map(function(v,ci){return'<td><button class="cell" data-r="'+ri+'" data-c="'+ci+'" aria-label="'+r[0]+'·'+T.head[ci+1]+'"></button></td>'}).join('')+'</tr>'});
+  $('#tbl',host).innerHTML=html+'</tbody></table>';
+  var vals=[];rows.forEach(function(r,ri){r.slice(1).forEach(function(v,ci){vals.push({v:v,r:ri,c:ci,id:ri+'-'+ci})})});
+  var bank=$('#bank',host);LC.shuffle(vals).forEach(function(x){var b=document.createElement('button');b.className='qi';b.dataset.id=x.id;b.dataset.v=x.v;b.textContent=x.v;bank.appendChild(b)});
+  var sel=null,tbl=$('#tbl',host);
+  function place(chip,cell){if(cell.dataset.chip){var old=bank.querySelector('[data-id="'+cell.dataset.chip+'"]');if(old)old.hidden=false}
+    cell.dataset.chip=chip.dataset.id;cell.textContent=chip.dataset.v;cell.classList.add('fill');cell.classList.remove('ok','bad');chip.hidden=true;if(sel){sel.classList.remove('sel');sel=null}}
+  bank.addEventListener('click',function(e){var c=e.target.closest('.qi');if(!c)return;if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')});
+  tbl.addEventListener('click',function(e){var cell=e.target.closest('.cell');if(!cell)return;if(sel){place(sel,cell)}else if(cell.dataset.chip){var old=bank.querySelector('[data-id="'+cell.dataset.chip+'"]');old.hidden=false;delete cell.dataset.chip;cell.textContent='';cell.classList.remove('fill','ok','bad')}});
+  LC.dnd(bank,'.qi',tbl,'.cell',function(chip,cell){place(chip,cell)});
+  function check(){var wrong=0,empty=0;$$('.cell',tbl).forEach(function(c){var want=c.dataset.r+'-'+c.dataset.c;if(!c.dataset.chip){empty++;return}if(c.dataset.chip===want||vals.filter(function(x){return x.id===c.dataset.chip})[0].v===rows[c.dataset.r][+c.dataset.c+1]){c.classList.add('ok');c.classList.remove('bad')}else{c.classList.add('bad');wrong++}});
+    if(empty){$('#tmsg',host).textContent='还有 '+empty+' 个空格没填。';return}
+    if(!wrong){$('#tmsg',host).textContent='全对！';if(!S.done.tbl){LC.mark('tbl');LC.xp(40,$('#tchk'))}}else{$('#tmsg',host).textContent='有 '+wrong+' 个不对，红框的再想想。';$('#tsolve').hidden=false}}
+  $('#tchk',host).onclick=check;
+  $('#tsolve',host).onclick=function(){$$('.cell',tbl).forEach(function(c){var chip=bank.querySelector('[data-id="'+c.dataset.r+'-'+c.dataset.c+'"]');if(chip)place(chip,c)});check()};
+  host.__solveTbl=function(){$('#tsolve',host).hidden=false;$('#tsolve',host).click()};
+  /* writing */
+  var wh='';D.discuss.forEach(function(d,i){wh+='<details'+(i===0?' open':'')+'><summary style="min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700">'+(i+1)+'. '+esc(d.q)+'</summary>'+
+    '<div class="frames">'+d.frames.map(function(f){return'<button data-f="'+esc(f)+'" data-i="'+i+'">'+esc(f)+'</button>'}).join('')+'</div><textarea class="ta" id="ta'+i+'" lang="zh-CN" placeholder="用中文写几句话…"></textarea>'+
+    '<div class="fl"><button class="btn pri" data-wdone="'+i+'">写好了</button><button class="btn ghost" data-say="'+i+'">朗读我写的</button></div><details class="model"><summary>看范文</summary>'+LC.chunk(d.model)+'</details></details>'});
+  var wr=$('#wr',host);wr.innerHTML=wh;
+  wr.addEventListener('click',function(e){var f=e.target.closest('[data-f]');if(f){var ta=$('#ta'+f.dataset.i,wr);ta.value+=(ta.value&&!/\s$/.test(ta.value)?'':'')+f.dataset.f.replace(/……/g,'');ta.focus();return}
+    var dn=e.target.closest('[data-wdone]');if(dn){var ta2=$('#ta'+dn.dataset.wdone,wr);var n=(ta2.value.match(/[一-鿿]/g)||[]).length;if(n<12){LC.toast('再多写几句吧（至少12个汉字）。');return}if(!S.done['w'+dn.dataset.wdone]){LC.mark('w'+dn.dataset.wdone);LC.xp(20,dn)}dn.textContent='已完成 ✓';return}
+    var sy=e.target.closest('[data-say]');if(sy){var t=$('#ta'+sy.dataset.say,wr).value;if(t)LC.say(t);else LC.toast('先写几句再朗读。')}})}
+$$('[data-close]').forEach(function(b){b.onclick=function(){$('#vsheet').classList.remove('open')}});
+var vb=null;
+var vt=document.createElement('button');vt.className='tb';vt.textContent='词汇';vt.setAttribute('aria-label','词汇');vt.onclick=function(){if(!vb){vb=LC.vocab();$('#vbody').appendChild(vb)}$('#vsheet').classList.add('open')};$('#tools').insertBefore(vt,$('#tools').firstChild);
+$('#vsheet').addEventListener('click',function(e){if(e.target.id==='vsheet')$('#vsheet').classList.remove('open')});
+window.__s1={go:go,parts:PARTS.length,beats:function(){return B.length},state:function(){return{part:part,shown:shown,total:B.length}},solveTbl:function(){var h=$('.beat');var s=$('#tsolve');s.hidden=false;s.click()}};
+go(part);
+})();
+</script>
+</body>
+</html>
