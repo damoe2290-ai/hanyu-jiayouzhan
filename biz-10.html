@@ -1,0 +1,1262 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0}img,svg{max-width:100%}</style>
+<title>الدرس العاشر 我想订一张飞机票</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* Layout concept: a study sheet on cool jade-grey paper. Hanzi are the large ink forms, coloured by tone;
+   one red seal (课) is the only loud mark. Single column, sticky tab bar, everything else stays quiet. */
+:root{
+  --bg:#FBF6EE; --surface:#FFFDF9; --surface2:#F3EBDD; --fg:#2B1D18; --muted:#7B6A5E; --line:#E8DCC8;
+  --accent:#B8322A; --accent-fg:#FFFFFF; --accent-soft:#F8E4DF;
+  --seal:#B8322A; --seal-fg:#FFFFFF; --star:#C98A0A;
+  --good:#2E7D4F; --good-soft:#DDF0E2; --bad:#B3261E; --bad-soft:#F7DBD8;
+  --t1:#C0392B; --t2:#A66A00; --t3:#1D7A45; --t4:#2759B8; --t5:#6A7B77;
+  --font-ui:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-han:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --font-py:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1A17; --surface:#152622; --surface2:#1C312C; --fg:#EEF3EF; --muted:#9DB3AB; --line:#2A413B;
+    --accent:#E0645B; --accent-fg:#2A0E0B; --accent-soft:#2B3A33;
+    --seal:#E0645B; --seal-fg:#2A0E0B; --star:#E8B64A;
+    --good:#5CCB8A; --good-soft:#173626; --bad:#F08A82; --bad-soft:#3E1D1A;
+    --t1:#F0847A; --t2:#E3B04B; --t3:#5CCB8A; --t4:#7FA8F5; --t5:#93A8A3;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1A17; --surface:#152622; --surface2:#1C312C; --fg:#EEF3EF; --muted:#9DB3AB; --line:#2A413B;
+  --accent:#E0645B; --accent-fg:#2A0E0B; --accent-soft:#2B3A33;
+  --seal:#E0645B; --seal-fg:#2A0E0B; --star:#E8B64A;
+  --good:#5CCB8A; --good-soft:#173626; --bad:#F08A82; --bad-soft:#3E1D1A;
+  --t1:#F0847A; --t2:#E3B04B; --t3:#5CCB8A; --t4:#7FA8F5; --t5:#93A8A3;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 64px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mut{color:var(--muted);font-size:14px}
+h1,h2,h3,p{margin:0}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);
+  box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.top{display:flex;align-items:center;gap:12px;padding-block:12px 4px}
+.seal{flex:none;width:40px;height:40px;border-radius:4px;background:var(--seal);color:var(--seal-fg);
+  display:grid;place-items:center;font:700 24px/1 var(--font-han);transform:rotate(-4deg);
+  outline:2px solid var(--seal);outline-offset:2px;white-space:nowrap}
+.seal[data-n="2"]{font-size:18px;letter-spacing:-1px}   /* 十一 … 十五 */
+.ttl{flex:1;min-width:0}
+.ttl h1{font-size:20px;font-weight:700;line-height:1.3}
+.ttl p{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.ibtn{appearance:none;flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font-size:15px;font-weight:600;
+  padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+
+/* shared */
+.panel{padding-block:20px 24px}
+.sec-h{margin-bottom:14px}
+.sec-h h2{font-size:21px;font-weight:700;line-height:1.35}
+.sec-h p{color:var(--muted);font-size:14px;margin-top:2px}
+.sub-h{font-size:17px;font-weight:700;margin:26px 0 10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:var(--surface2);color:var(--fg)}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 12px;
+  font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;min-height:40px;justify-content:center}
+.chip.tgl.on{background:var(--accent-soft);border-color:var(--accent)}
+.spk{appearance:none;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--accent-soft);
+  color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.spk.sm{width:34px;height:34px}
+.spk.big{width:84px;height:84px;background:var(--accent);color:var(--accent-fg)}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+.han{font-family:var(--font-han);font-weight:500}
+.py{font-family:var(--font-py)}
+.off{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+/* flashcard */
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:20px;cursor:pointer;display:grid;min-height:310px;position:relative}
+.face{grid-area:1/1;padding:48px 18px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;text-align:center;animation:pop .22s ease-out}
+.face .spk{position:absolute;top:12px;inset-inline-end:12px}
+.bigzh{font:500 clamp(64px,22vw,104px)/1.15 var(--font-han)}
+.hint{color:var(--muted);font-size:14px}
+.fc .pyl{font:500 30px/1.2 var(--font-py)}
+.fc .meaning{font-size:26px;font-weight:700;line-height:1.4}
+.fc .note{font-size:14px;color:var(--muted);max-width:30em}
+.ex{width:100%;border-top:1px dashed var(--line);padding-top:12px;margin-top:6px;display:grid;gap:2px;text-align:start}
+.exzh{font:500 22px/1.4 var(--font-han)}
+.expy{font:14px var(--font-py);color:var(--muted)}
+.exar{font-size:15px;direction:rtl;text-align:right}
+@keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.cnt{font:500 15px var(--font-py);color:var(--muted)}
+.actrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.row{display:grid;grid-template-columns:5.2em 1fr auto auto;gap:12px;align-items:center;padding:10px 4px;
+  border-bottom:1px solid var(--line);cursor:pointer}
+.row.cur{background:var(--accent-soft);border-radius:10px}
+.rz{font:500 26px/1.2 var(--font-han);text-align:start}
+.rpy{font:15px var(--font-py)}
+.rar{font-size:15px;color:var(--muted)}
+.kn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:transparent}
+.kn.on{background:var(--good);border-color:var(--good);color:var(--bg)}
+
+/* dialogue */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.lines{display:grid;gap:10px}
+.line{display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.line.S{background:var(--accent-soft);border-color:transparent}
+.line.playing{outline:2.5px solid var(--accent);outline-offset:1px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.who .spk{margin-inline-start:auto}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--font-han);background:var(--fg);color:var(--bg)}
+.S .av{background:var(--accent);color:var(--accent-fg)}
+.zhline{display:flex;flex-wrap:wrap;gap:4px 2px;direction:ltr;align-items:flex-end}
+.tok{appearance:none;background:none;border:0;border-radius:8px;padding:2px 4px;cursor:pointer;display:inline-flex;
+  flex-direction:column;align-items:center;color:inherit;font:inherit}
+.tok:hover,.tok:focus-visible{background:var(--surface2)}
+.tok .py{font-size:12px;line-height:1.5}
+.tok .zh{font:500 26px/1.25 var(--font-han)}
+.nopy .tok .py{display:none}
+.punc{font:500 26px/1.25 var(--font-han);align-self:flex-end;padding-bottom:0}
+.arline{color:var(--muted);font-size:15px}
+.noar .arline{display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.sheet-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.sh-main{display:grid;gap:0}
+.sh-zh{font:500 34px/1.2 var(--font-han)}
+.sh-py{font:16px var(--font-py)}
+.sh-ar{flex:1;font-size:19px;font-weight:700}
+.cq{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px}
+.cq b{font-weight:600}
+.cq .o{display:flex;gap:8px;flex-wrap:wrap}
+
+/* grammar */
+.tones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tn{display:grid;gap:4px;justify-items:center;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tn svg{width:56px;height:56px}
+.tn .pyl{font:500 24px var(--font-py)}
+.tn .nm{font-size:13px;color:var(--muted)}
+.tn .ex1{font:500 20px var(--font-han)}
+.formula{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 12px;font-size:15px}
+.fm{padding:4px 10px;border-radius:8px;background:var(--surface2);font-weight:600}
+.fm.k{background:var(--accent);color:var(--accent-fg);font-family:var(--font-han);font-size:18px}
+.sentbox{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-top:10px}
+.sentbox .zhline{align-items:flex-end}
+.qmark{background:var(--accent);color:var(--accent-fg);border-radius:6px;padding:0 4px}
+.qa{display:grid;gap:8px;margin-top:10px}
+.qa .m{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.qa .m .t{flex:1;display:grid}
+.qa .m .z{font:500 22px/1.35 var(--font-han)}
+
+/* writing */
+.cvwrap{width:100%;max-width:340px;margin:0 auto}
+#cv{width:100%;aspect-ratio:1;display:block;border-radius:14px;touch-action:none;border:1px solid var(--line);cursor:crosshair}
+.winfo{display:flex;align-items:center;gap:14px;margin:14px 0;flex-wrap:wrap}
+.winfo .big{font:500 44px/1 var(--font-han)}
+
+/* practice */
+.stats{display:grid;gap:12px}
+.xprow{display:flex;align-items:center;gap:12px}
+.xpbar{flex:1;height:10px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--accent)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;overflow-x:clip}   /* the new-badge stamp starts at scale(2.4): without this the edge badge pushes the page 24px wider while it plays */
+.badge{width:62px;text-align:center;font-size:12px;line-height:1.35;opacity:.38;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none}
+.badge span{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 4px;border-radius:50%;
+  border:2px solid var(--seal);color:var(--seal);font:700 22px var(--font-han);background:var(--surface)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.act{appearance:none;text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;
+  cursor:pointer;display:grid;gap:4px;align-content:start}
+.act strong{font-size:16px}
+.act small{color:var(--muted);font-size:13px;line-height:1.5}
+.act.feat{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.act.feat small{color:inherit;opacity:.85}
+.stars{display:flex;gap:2px;color:var(--line)}
+.stars .on{color:var(--star)}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qbar{flex:1;height:8px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.qprompt{display:grid;gap:8px;justify-items:center;text-align:center;margin-bottom:18px}
+.qprompt .ar-s{font-size:20px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;min-height:54px;padding:10px 14px;
+  font-size:18px;font-weight:600;cursor:pointer;text-align:center}
+.opt .pyopt{font:500 22px var(--font-py)}
+.opt.good{background:var(--good-soft);border-color:var(--good)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.slot,.pool{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;min-height:64px;align-items:center;padding:10px;border-radius:14px}
+.slot{border:2px dashed var(--line);margin-bottom:12px;background:var(--surface)}
+.slot .ph{direction:rtl;color:var(--muted);font-size:14px;margin:0 auto}
+.pool{margin-bottom:16px;justify-content:center}
+.chip .zh{font:500 24px/1.2 var(--font-han)}
+.chip .py{font-size:11px;color:var(--muted)}
+.chip.pick{background:var(--accent-soft);border-color:var(--accent)}
+.chip.good{background:var(--good-soft);border-color:var(--good)}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fillsent{font:500 30px/1.6 var(--font-han);direction:ltr}
+.blank{display:inline-block;min-width:1.6em;border-bottom:3px solid var(--accent);text-align:center;margin:0 4px}
+.blank.good{border-color:var(--good);color:var(--good)}
+.blank.bad{border-color:var(--bad);color:var(--bad)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mi{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;min-height:58px;padding:6px 8px;
+  cursor:pointer;display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1.35}
+.mi .zh{font:500 24px/1.2 var(--font-han)}
+.mi .py{font-size:12px;color:var(--muted)}
+.mi.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mi.ok{border-color:var(--good);background:var(--good-soft);opacity:.7}
+.mi.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin:16px 0;padding:14px;border-radius:14px;display:grid;gap:6px}
+.fb.good{background:var(--good-soft);border:1px solid var(--good)}
+.fb.bad{background:var(--bad-soft);border:1px solid var(--bad)}
+.fb .fw{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.res{display:grid;gap:14px;justify-items:center;text-align:center;padding:12px 0}
+.res .stars svg{width:44px;height:44px}
+.res h3{font-size:24px}
+.res .sc{font:700 44px var(--font-py)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;
+  background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;max-width:90vw;text-align:center}
+@media (min-width:560px){
+  .tones{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* lesson 8 additions */
+[hidden]{display:none!important}
+.tg{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.il{width:100%;height:100%;display:block;stroke:var(--fg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.il .a{fill:var(--accent-soft)}.il .b{fill:var(--surface2)}.il .r{fill:var(--seal)}.il .y{fill:var(--star)}.il .w{fill:var(--surface)}.il .k{fill:var(--fg);stroke:none}
+.pic{display:block;width:100%;height:100%}
+.pic.pb{width:92px;height:92px;margin-bottom:2px}
+.pic.pt{width:44px;height:44px}
+.picbig{width:140px;height:140px}
+.rp{width:44px;height:44px}
+.row{grid-template-columns:44px 5.6em 1fr auto auto}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:0 8px;margin-inline-start:6px;background:var(--surface2);color:var(--muted)}
+.scene{display:flex;gap:8px;justify-content:space-around;flex-wrap:wrap;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin:10px 0 6px}
+.scene figure{margin:0;display:grid;justify-items:center;gap:4px;width:84px;text-align:center}
+.scene .sci{width:68px;height:68px}
+.scene figcaption{font-size:12px;color:var(--muted);line-height:1.35}
+.line.N{background:var(--surface);border-style:dashed}
+.line.L{background:var(--accent-soft);border-color:transparent}
+.line.C{background:var(--surface2);border-color:transparent}
+.L .av{background:var(--accent);color:var(--accent-fg)}
+.C .av{background:var(--seal);color:var(--seal-fg)}
+.N .av{background:var(--muted);color:var(--bg)}
+.calcard{display:grid;justify-items:center;border:2px solid var(--fg);border-radius:14px;overflow:hidden;width:150px;background:var(--surface)}
+.calcard .cm{background:var(--seal);color:var(--seal-fg);width:100%;padding:2px 0;font-weight:700;text-align:center}
+.calcard .cd{font:700 56px/1.15 var(--font-py)}
+.calcard .cw{padding-bottom:6px;font-weight:600}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper b{font:700 28px var(--font-py);min-width:2ch;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tile{display:grid;justify-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:center}
+.tile .py{font-size:15px}
+.sdg{width:40px;height:40px;flex:none}
+.qa .m .t{min-width:0}
+
+.line.S,.line.A{background:var(--accent-soft);border-color:transparent}
+.line.X,.line.Y{background:var(--surface2);border-color:transparent}
+.S .av,.A .av{background:var(--accent);color:var(--accent-fg)}
+.X .av,.Y .av{background:var(--seal);color:var(--seal-fg)}
+.cqo{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;height:auto;padding-block:6px}
+.cqo .py{font-size:12px}
+.cq>b{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+
+table{border-collapse:collapse;width:100%;min-width:420px;background:var(--surface)}
+.tw.tl,.tw.tl table{direction:ltr}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--accent-soft)}td:first-child{background:var(--surface2);font-weight:600}tr:last-child td{border-bottom:0}
+.sh2{font-size:15px;font-weight:700;margin:18px 0 6px}
+.tiles .tile .han{font-size:24px}
+.pair{display:grid;gap:6px;margin-top:8px}.pair .tiles{grid-template-columns:1fr 1fr}
+textarea{width:100%;min-height:96px;margin-top:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:500 20px/1.6 var(--font-han);resize:vertical}
+.us{display:flex;gap:6px;flex-wrap:wrap}.us span{padding:2px 10px;border-radius:99px;border:1px solid var(--line);font:500 16px var(--font-han);color:var(--muted)}.us span.on{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+details.md{margin-top:10px}details.md summary{cursor:pointer;font-weight:600}
+.lvbar{display:flex;gap:6px;margin:0 0 14px}
+.lvbar span{flex:1;text-align:center;padding:6px 4px;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:13px;font-weight:600}
+.lvbar .done{background:var(--good-soft);color:var(--good)}
+.lvbar .cur{background:var(--accent);color:var(--accent-fg)}
+.act.lvfeat{grid-column:1/-1;background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.lvc{margin-top:12px}.lvc.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.lvc .lvh{display:flex;justify-content:space-between;align-items:center;gap:8px}.lvc .tag svg{vertical-align:-2px}
+.tin{width:100%;min-height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:500 24px var(--font-han);text-align:center}
+.tin:focus{outline:3px solid var(--accent);outline-offset:2px}
+.tin.good{border-color:var(--good);background:var(--good-soft)}.tin.close{border-color:var(--star)}.tin.bad{border-color:var(--bad);background:var(--bad-soft)}
+.thint{min-height:24px;margin-top:8px;text-align:center}
+.fb.close{background:color-mix(in srgb,var(--star) 14%,var(--surface));border:1px solid var(--star)}
+.tyl{font:500 30px var(--font-py)}
+.hwseg{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.hwbox{display:grid;gap:10px;justify-items:center;margin-top:12px}
+#hwt{width:min(100%,340px);aspect-ratio:1/1;background-color:var(--surface);border:1px solid var(--line);border-radius:16px;touch-action:none;
+  background-image:linear-gradient(to right,transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom,transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) calc(50% + 1px),transparent calc(50% + 1px))}
+#hwt svg{width:100%;height:100%;display:block}
+.hwmsg{min-height:24px;text-align:center}
+.chip.wdone{border-color:var(--good);background:var(--good-soft)}
+.hwbox .btn[aria-pressed=true]:not(.primary){border:1.5px solid var(--accent)}
+</style>
+<link rel="stylesheet" href="zh-ui.css">
+<script src="zh-ui.js" defer></script>
+</head><body>
+
+<div class="wrap" id="app" dir="rtl" lang="ar">
+  <header class="hdr">
+    <div class="top">
+      <a class="zh-ib zh-back" href="index.html#biz" aria-label="العودة إلى قائمة الدروس"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="seal" data-n="1" href="index.html" aria-label="الصفحة الرئيسية" lang="zh-CN">十</a>
+      <div class="ttl"><h1>الدرس العاشر</h1><p lang="zh-CN">我想订一张飞机票</p></div>
+      <button class="pill" id="slowbtn" data-act="slow" aria-pressed="false">صوت بطيء</button>
+      <button class="ibtn" data-act="theme" aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="أقسام الدرس">
+      <button class="tab" role="tab" data-act="tab" data-tab="vocab">المفردات</button>
+      <button class="tab" role="tab" data-act="tab" data-tab="dialogue">الحوار</button>
+      <button class="tab" role="tab" data-act="tab" data-tab="grammar">القواعد</button>
+      <button class="tab" role="tab" data-act="tab" data-tab="writing">الكتابة</button>
+      <button class="tab" role="tab" data-act="tab" data-tab="practice">التمارين</button>
+    </nav>
+    <div class="prog" aria-hidden="true"><i id="gprog"></i></div>
+  </header>
+  <main>
+    <section id="p-vocab" class="panel" hidden></section>
+    <section id="p-dialogue" class="panel" hidden></section>
+    <section id="p-grammar" class="panel" hidden></section>
+    <section id="p-writing" class="panel" hidden></section>
+    <section id="p-practice" class="panel" hidden></section>
+  </main>
+  <nav class="zh-lnav" aria-label="التنقل بين الدروس"><a class="zh-prev" href="biz-9.html"><small>الدرس السابق</small><b>الدرس التاسع · <bdi lang="zh-CN">我想租一套房子</bdi></b></a><a class="zh-next" href="index.html#biz"><small>أنهيت آخر درس متاح حالياً</small><b>العودة إلى قائمة الدروس</b></a></nav>
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
+var pick=function(a,n){return shuffle(a).slice(0,n)};
+
+/* ---------- state ---------- */
+var KEY='noor-biz10-v1',HUBK='zh-hub-v1',CRS='biz';
+var S={known:{},wrong:{},xp:0,best:{},badges:{},heard:{},py:true,ar:true,slow:false,card:0};
+try{var raw=localStorage.getItem(KEY);if(raw){Object.assign(S,JSON.parse(raw))}}catch(e){}
+S.flip=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{var th=localStorage.getItem(KEY+'-theme');if(th){document.documentElement.setAttribute('data-theme',th)}}catch(e){}
+
+/* ---------- icons ---------- */
+var IC={
+  spk:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  play:'<path d="M7 5l12 7-12 7z" fill="currentColor"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+  redo:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/>',
+  star:'<path fill="currentColor" stroke="none" d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17.3 6.6 20.2l1.1-6.1L3.2 9.9l6.1-.8z"/>',
+  chr:'<path d="M9 5l7 7-7 7"/>',
+  chl:'<path d="M15 5l-7 7 7 7"/>',
+  snd:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5v5M20 7.5v9"/>',
+  mute:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>'
+};
+function ic(n,s){s=s||20;return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
+function spkBtn(t,cls){return '<button class="spk '+(cls||'')+'" data-act="say" data-t="'+esc(t)+'" aria-label="استمع">'+ic('spk',cls==='big'?36:20)+'</button>'}
+
+/* ---------- speech ---------- */
+var TTS={ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),voice:null,warned:false};
+function pickVoice(){
+  if(!TTS.ok)return;
+  var vs=speechSynthesis.getVoices();
+  TTS.voice=vs.filter(function(v){return /^zh[-_]CN/i.test(v.lang)})[0]||vs.filter(function(v){return /^zh/i.test(v.lang)})[0]||null;
+}
+if(TTS.ok){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function speak(text,done,pitch){
+  if(!TTS.ok){toast('الصوت غير متاح في هذا المتصفح');if(done)done();return false}
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN';
+    if(TTS.voice)u.voice=TTS.voice;
+    else if(!TTS.warned&&speechSynthesis.getVoices().length){TTS.warned=true;toast('لا يوجد صوت صيني على جهازك، ثبّت صوتاً صينياً من إعدادات النظام')}
+    u.rate=S.slow?0.55:0.85;
+    u.pitch=pitch||1;
+    u.onend=function(){if(done)done()};
+    u.onerror=function(){if(done)done()};
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){if(done)done();return false}
+}
+function stopSpeech(){try{if(TTS.ok)speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- toast ---------- */
+var toastT=null;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2800)}
+
+/* ---------- pinyin helpers ---------- */
+function toneOf(s){var d=s.normalize('NFD');if(/̄/.test(d))return 1;if(/́/.test(d))return 2;if(/̌/.test(d))return 3;if(/̀/.test(d))return 4;return 5}
+var MARK={1:'̄',2:'́',3:'̌',4:'̀'};
+function setTone(s,n){
+  var b=s.normalize('NFD').replace(/[̀́̄̌]/g,'').normalize('NFC');
+  if(n===5)return b;
+  var low=b.toLowerCase(),idx=-1,i;
+  if(/[ae]/.test(low))idx=low.search(/[ae]/);
+  else if(low.indexOf('ou')>-1)idx=low.indexOf('o');
+  else{for(i=low.length-1;i>=0;i--){if('aeiou'.indexOf(low[i])>-1){idx=i;break}}}
+  if(idx<0)return b;
+  return (b.slice(0,idx+1)+MARK[n]+b.slice(idx+1)).normalize('NFC');
+}
+function toneVariants(py){
+  var syl=py.split(' '),out=[syl.join(' ')],guard=0;
+  while(out.length<4&&guard++<80){
+    var i=Math.floor(Math.random()*syl.length),cur=toneOf(syl[i]),n=1+Math.floor(Math.random()*5);
+    if(n===cur)continue;
+    var c=syl.slice();c[i]=setTone(syl[i],n);var j=c.join(' ');
+    if(out.indexOf(j)<0)out.push(j);
+  }
+  return out;
+}
+function han(zh,py){
+  var sy=py.split(' ');
+  return Array.from(zh).map(function(c,i){return '<span class="t'+(sy[i]?toneOf(sy[i]):5)+'">'+esc(c)+'</span>'}).join('');
+}
+function pyhtml(py){return py.split(' ').map(function(s){return '<span class="t'+toneOf(s)+'">'+esc(s)+'</span>'}).join('')}
+
+/* ---------- content ---------- */
+var D={"vocab":[{"zh":"售票","py":"shòu piào","ar":"يبيع التذاكر","ex":["售票窗口在那边。","Shòupiào chuāng kǒu zài nà biān.","شباك التذاكر هناك."]},{"zh":"卧铺","py":"wò pù","ar":"سرير نوم (في القطار)","ex":["我买了一张卧铺票。","Wǒ mǎi le yí Zhāng wòpù piào.","اشتريت تذكرة سرير نوم."]},{"zh":"硬座","py":"yìng zuò","ar":"مقعد صلب","ex":["我买了一张硬座。","Wǒ mǎi le yí Zhāng yìngzuò.","اشتريت مقعداً صلباً."]},{"zh":"趟","py":"tàng","ar":"رحلة (وحدة عدّ)","ex":["到长沙有三趟车。","Dào cháng shā yǒu sān tàng chē.","إلى تشانغشا ثلاث رحلات."]},{"zh":"特快","py":"tè kuài","ar":"قطار سريع (تِه كواي)","ex":["特快要15个小时。","Tèkuài yào 15 gè xiǎo shí.","السريع يستغرق ١٥ ساعة."]},{"zh":"普快","py":"pǔ kuài","ar":"قطار عادي (بو كواي)","ex":["普快要20多个小时。","Pǔkuài yào 20 duō gè xiǎo shí.","العادي أكثر من ٢٠ ساعة."]},{"zh":"发车","py":"fā chē","ar":"ينطلق (قطار/حافلة)","ex":["T145次15点发车。","T145 cì 15 diǎn fāchē.","القطار T145 ينطلق الساعة ١٥."]},{"zh":"上铺","py":"shàng pù","ar":"سرير علوي","ex":["我想要上铺。","Wǒ xiǎng yào shàngpù.","أريد السرير العلوي."]},{"zh":"出票","py":"chū piào","ar":"يصدر التذكرة","ex":["没问题就出票了。","Méi wèntí jiù chūpiào le.","إن لم توجد مشكلة أصدر التذكرة."]},{"zh":"始发站","py":"shǐ fā zhàn","ar":"محطة الانطلاق","ex":["这趟车的始发站是哪儿？","Zhè tàng chē de shǐfāzhàn shì nǎér?","ما محطة انطلاق هذا القطار؟"]},{"zh":"终点站","py":"zhōng diǎn zhàn","ar":"المحطة النهائية","ex":["终点站是长沙。","Zhōngdiǎnzhàn shì cháng shā.","المحطة النهائية تشانغشا."]},{"zh":"手续费","py":"shǒu xù fèi","ar":"رسوم الخدمة","ex":["加上10块钱手续费。","Jiā shàng 10 kuài qián shǒuxùfèi.","مع ١٠ يوانات رسوم خدمة."]},{"zh":"单程票","py":"dān chéng piào","ar":"تذكرة ذهاب فقط","ex":["我要一张单程票。","Wǒ yào yì Zhāng dānchéngpiào.","أريد تذكرة ذهاب فقط."]},{"zh":"往返票","py":"wǎng fǎn piào","ar":"تذكرة ذهاب وعودة","ex":["您要单程票还是往返票？","Nín yào dānchéngpiào hái shì wǎngfǎnpiào?","ذهاباً فقط أم ذهاباً وعودة؟"]},{"zh":"航班","py":"háng bān","ar":"رحلة جوية","ex":["上午有两趟航班。","Shàngwǔ yǒu liǎng tàng hángbān.","في الصباح رحلتان."]},{"zh":"起飞","py":"qǐ fēi","ar":"يقلع (طائرة)","ex":["航班11:00起飞。","Hángbān 11: 00 qǐfēi.","الرحلة تقلع الساعة ١١:٠٠."]},{"zh":"经济舱","py":"jīng jì cāng","ar":"الدرجة السياحية","ex":["我要经济舱。","Wǒ yào jīngjìcāng.","أريد الدرجة السياحية."]},{"zh":"头等舱","py":"tóu děng cāng","ar":"الدرجة الأولى","ex":["头等舱比较贵。","Tóuděngcāng bǐ jiào guì.","الدرجة الأولى أغلى."]},{"zh":"公务舱","py":"gōng wù cāng","ar":"درجة رجال الأعمال","ex":["您想要公务舱吗？","Nín xiǎng yào gōngwùcāng ma?","هل تريد درجة رجال الأعمال؟"]},{"zh":"留下","py":"liú xià","ar":"يترك","ex":["请留下联系方式。","Qǐng liúxià liánxìfāngshì.","اترك وسيلة تواصل."]},{"zh":"护照","py":"hù zhào","ar":"جواز سفر","ex":["请出示护照。","Qǐng chū shì hùzhào.","أبرز جواز السفر من فضلك."]},{"zh":"飞行时间","py":"fēi xíng shí jiān","ar":"مدة الطيران","ex":["飞行时间是三个小时。","Fēixíngshíjiān shì sān gè xiǎo shí.","مدة الطيران ثلاث ساعات."]},{"zh":"眨眼","py":"zhǎ yǎn","ar":"يرمش / لمح البصر","ex":["一眨眼您就要回国了。","Yì zhǎyǎn nín jiù yào huí guó le.","في لمح البصر ستعود."]},{"zh":"待","py":"dài","ar":"يمكث","ex":["我在北京待了一个星期。","Wǒ zài Běijīng dài le yí gè xīngqī.","مكثت في بكين أسبوعاً."]},{"zh":"深刻","py":"shēn kè","ar":"عميق","ex":["北京给我留下了深刻的印象。","Běijīng gěi wǒ liúxià le shēnkè de yìn xiàng.","تركت بكين فيّ انطباعاً عميقاً."]},{"zh":"登机","py":"dēng jī","ar":"يصعد إلى الطائرة","ex":["现在开始登机。","Xiànzài kāi shǐ dēngjī.","بدأ الصعود الآن."]},{"zh":"托运","py":"tuō yùn","ar":"يشحن (الأمتعة)","ex":["我托运了两件行李。","Wǒ tuōyùn le liǎng jiàn xínglǐ.","شحنت حقيبتين."]},{"zh":"行李","py":"xíng lǐ","ar":"أمتعة","ex":["我有三件行李。","Wǒ yǒu sān jiàn xínglǐ.","لدي ثلاث حقائب."]},{"zh":"纪念品","py":"jì niàn pǐn","ar":"تذكار","ex":["我买了很多纪念品。","Wǒ mǎi le hěn duō jìniànpǐn.","اشتريت تذكارات كثيرة."]},{"zh":"超重","py":"chāo zhòng","ar":"يزيد عن الوزن","ex":["行李差点儿超重。","Xínglǐ chà diǎn ér chāozhòng.","كادت الأمتعة تزيد عن الوزن."]},{"zh":"乘客","py":"chéng kè","ar":"راكب","ex":["前往纽约的乘客请注意。","Qián wǎng niǔ yuē de chéngkè qǐng zhù yì.","أيها المسافرون إلى نيويورك، انتبهوا."]},{"zh":"随身物品","py":"suí shēn wù pǐn","ar":"أغراض شخصية (محمولة)","ex":["请带好您的随身物品。","Qǐng dài hǎo nín de suíshēnwùpǐn.","خذوا أغراضكم الشخصية."]},{"zh":"登机牌","py":"dēng jī pái","ar":"بطاقة الصعود","ex":["请出示登机牌。","Qǐng chū shì dēngjīpái.","أبرز بطاقة الصعود."]},{"zh":"登机口","py":"dēng jī kǒu","ar":"بوابة الصعود","ex":["由12号登机口上飞机。","Yóu 12 hào dēngjīkǒu shàng fēijī.","اصعد من بوابة ١٢."]},{"zh":"旅途","py":"lǚ tú","ar":"رحلة / طريق السفر","ex":["祝您旅途愉快。","Zhù nín lǚtú yú kuài.","رحلة سعيدة."]},{"zh":"一路平安","py":"yí lù píng ān","ar":"سفراً آمناً","ex":["祝您一路平安！","Zhù nín yílùpíngān!","أتمنى لك سفراً آمناً!"]},{"zh":"推迟","py":"tuī chí","ar":"يؤجّل / يتأخر","ex":["起飞时间推迟到13点30分。","Qǐfēi shíjiān tuīchí dào 13 diǎn 30 fēn.","تأجّل الإقلاع إلى ١٣:٣٠."]},{"zh":"取消","py":"qǔ xiāo","ar":"يلغي","ex":["今天的航班取消了。","Jīntiān de hángbān qǔxiāo le.","أُلغيت رحلة اليوم."]},{"zh":"故障","py":"gù zhàng","ar":"عطل","ex":["飞机出现机械故障。","Fēijī chū xiàn jī xiè gùzhàng.","حدث عطل ميكانيكي في الطائرة."]},{"zh":"抱歉","py":"bào qiàn","ar":"يعتذر / آسف","ex":["我们很抱歉地通知您。","Wǒmen hěn bàoqiàn dì tōngzhī nín.","نأسف لإبلاغكم."]}],"tokpy":{"场":"chǎng","景":"jǐng","在":"zài","火车":"huǒ chē","票":"piào","售票":"shòu piào","窗":"chuāng","口":"kǒu","你":"nǐ","好":"hǎo","买":"mǎi","两":"liǎng","张":"zhāng","号":"hào","去":"qù","长":"cháng","沙":"shā","的":"de","车":"chē","一":"yì","卧铺":"wò pù","和":"hé","硬座":"yìng zuò","到":"dào","有":"yǒu","三":"sān","趟":"tàng","特快":"tè kuài","普快":"pǔ kuài","您":"nín","想":"xiǎng","坐":"zuò","哪":"nǎ","这":"zhè","几":"jǐ","要":"yào","多":"duō","时间":"shí jiān","个":"gè","小":"xiǎo","时":"shí","什么":"shén me","时候":"shí hou","发车":"fā chē","是":"shì","次":"cì","点":"diǎn","另":"lìng","嗯":"ń","我":"wǒ","就":"jiù","比":"bǐ","较":"jiào","合适":"hé shì","上铺":"shàng pù","中":"zhōng","铺":"pù","还":"hái","下":"xià","重":"zhòng","复":"fù","遍":"biàn","硬":"yìng","卧":"wò","没":"méi","问题":"wèn tí","话":"huà","出票":"chū piào","了":"le","吧":"ba","一共":"yí gòng","多少":"duō shǎo","钱":"qián","元":"yuán","加":"jiā","上":"shàng","块":"kuài","手续费":"shǒu xù fèi","给":"gěi","新":"xīn","代":"dài","务":"wù","心":"xīn","打电话":"dǎ diàn huà","订":"dìng","机":"jī","月":"yuè","从":"cóng","北京":"Běi jīng","东":"dōng","京":"jīng","飞机":"fēi jī","单程票":"dān chéng piào","往返票":"wǎng fǎn piào","最":"zuì","上午":"shàng wǔ","航班":"háng bān","飞":"fēi","往":"wǎng","中国":"Zhōng guó","国":"guó","际":"jì","航":"háng","空":"kōng","公":"gōng","司":"sī","日本":"Rì běn","全":"quán","日":"rì","起飞":"qǐ fēi","经济舱":"jīng jì cāng","头等舱":"tóu děng cāng","现在":"xiàn zài","以后":"yǐ hòu","请":"qǐng","留下":"liú xià","姓":"xìng","名":"míng","护照":"hù zhào","码":"mǎ","联系方式":"lián xì fāng shì","史":"shǐ","密":"mì","斯":"sī","先生":"xiān sheng","回":"huí","李":"lǐ","建":"jiàn","明":"míng","机场":"jī chǎng","送":"sòng","他":"tā","主":"zhǔ","任":"rèn","非常":"fēi cháng","感":"gǎn","谢":"xiè","来":"lái","太":"tài","客":"kè","气":"qì","过":"guò","得":"dé","真":"zhēn","快":"kuài","眨眼":"zhǎ yǎn","啊":"a","很":"hěn","胜":"shèng","古":"gǔ","迹":"jì","及":"jí","参":"cān","观":"guān","呢":"ne","日程":"rì chéng","安排":"ān pái","紧":"jǐn","不":"bú","关":"guān","系":"xì","我们":"wǒ men","双方":"shuāng fāng","立":"lì","期":"qī","合作":"hé zuò","会":"huì","经常":"jīng cháng","出差":"chū chāi","希":"xī","望":"wàng","样":"yàng","虽":"suī","然":"rán","只":"zhǐ","待":"dài","星期":"xīng qī","但":"dàn","深刻":"shēn kè","印":"yìn","象":"xiàng","同":"tóng","帮":"bāng","助":"zhù","忙":"máng","都":"dōu","应":"yīng","该":"gāi","做":"zuò","登机":"dēng jī","手续":"shǒu xù","办":"bàn","完":"wán","吗":"ma","件":"jiàn","行李":"xíng lǐ","托运":"tuō yùn","箱":"xiāng","子":"zi","带":"dài","纪念品":"jì niàn pǐn","礼":"lǐ","物":"wù","差":"chà","儿":"ér","超重":"chāo zhòng","广":"guǎng","播":"bō","前":"qián","纽":"niǔ","约":"yuē","乘客":"chéng kè","注":"zhù","意":"yì","乘":"chéng","开":"kāi","始":"shǐ","随身物品":"suí shēn wù pǐn","出":"chū","示":"shì","登机牌":"dēng jī pái","由":"yóu","登机口":"dēng jī kǒu","祝":"zhù","旅途":"lǚ tú","愉":"yú","一路平安":"yí lù píng ān","谢谢":"xiè xie","再见":"zài jiàn","始发站":"shǐ fā zhàn","终点站":"zhōng diǎn zhàn","公务舱":"gōng wù cāng","飞行时间":"fēi xíng shí jiān","推迟":"tuī chí","取消":"qǔ xiāo","故障":"gù zhàng","抱歉":"bào qiàn"},"dlg":[{"text":1,"who":"N","zh":"场景：在火车票售票窗口。","ar":"المشهد: عند شباك بيع تذاكر القطار.","tok":[["场","chǎng",""],["景","jǐng",""],["："],["在","zài","في / عند"],["火车","huǒ chē",""],["票","piào",""],["售票","shòu piào",""],["窗","chuāng",""],["口","kǒu","كلمة عدّ لأفراد الأسرة"],["。"]]},{"text":1,"who":"S","zh":"你好！买两张14号去长沙的车票，一张卧铺和一张硬座。","ar":"مرحباً! أريد تذكرتين إلى تشانغشا بتاريخ ١٤، واحدة نوم وواحدة مقعد صلب.","tok":[["你","nǐ","أنتَ/أنتِ"],["好","hǎo","جيد"],["！"],["买","mǎi","يشتري"],["两","liǎng","اثنان (مع كلمة عدّ)"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["14"],["号","hào","يوم من الشهر"],["去","qù","يذهب"],["长","cháng",""],["沙","shā",""],["的","de","أداة الإضافة"],["车","chē",""],["票","piào",""],["，"],["一","yì","واحد"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["卧铺","wò pù",""],["和","hé","و"],["一","yì","واحد"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["硬座","yìng zuò",""],["。"]]},{"text":1,"who":"X","zh":"到长沙有三趟车，两趟特快，一趟普快，您想坐哪趟？","ar":"إلى تشانغشا ثلاث رحلات: اثنتان سريعتان (تِه كوايْ) وواحدة عادية (بو كواي)، أيتها تريد؟","tok":[["到","dào","يصل"],["长","cháng",""],["沙","shā",""],["有","yǒu","يملك / يوجد"],["三","sān","ثلاثة"],["趟","tàng",""],["车","chē",""],["，"],["两","liǎng","اثنان (مع كلمة عدّ)"],["趟","tàng",""],["特快","tè kuài",""],["，"],["一","yí","واحد"],["趟","tàng",""],["普快","pǔ kuài",""],["，"],["您","nín","حضرتك (مهذب)"],["想","xiǎng","يريد / يفكر"],["坐","zuò",""],["哪","nǎ","أي"],["趟","tàng",""],["？"]]},{"text":1,"who":"S","zh":"这几趟车到长沙要多长时间？","ar":"كم تستغرق هذه الرحلات إلى تشانغشا؟","tok":[["这","zhè","هذا"],["几","jǐ","كم (للأعداد الصغيرة)"],["趟","tàng",""],["车","chē",""],["到","dào","يصل"],["长","cháng",""],["沙","shā",""],["要","yào","يريد"],["多","duō","كثير"],["长","cháng",""],["时间","shí jiān","الوقت"],["？"]]},{"text":1,"who":"X","zh":"特快要15个小时，普快20多个小时。","ar":"السريع ١٥ ساعة والعادي أكثر من ٢٠ ساعة.","tok":[["特快","tè kuài",""],["要","yào","يريد"],["15"],["个","gè","كلمة عدّ عامة"],["小","xiǎo","صغير"],["时","shí",""],["，"],["普快","pǔ kuài",""],["20"],["多","duō","كثير"],["个","gè","كلمة عدّ عامة"],["小","xiǎo","صغير"],["时","shí",""],["。"]]},{"text":1,"who":"S","zh":"两趟特快什么时候发车？","ar":"متى يقلع السريعان؟","tok":[["两","liǎng","اثنان (مع كلمة عدّ)"],["趟","tàng",""],["特快","tè kuài",""],["什么","shén me","ماذا / أي"],["时候","shí hou","وقت / لحظة"],["发车","fā chē",""],["？"]]},{"text":1,"who":"X","zh":"一趟是T1次，13点发车；另一趟是T145次，15点发车。","ar":"أحدهما T1 ينطلق الساعة ١٣ والآخر T145 ينطلق الساعة ١٥.","tok":[["一","yí","واحد"],["趟","tàng",""],["是","shì","يكون"],["T1"],["次","cì",""],["，"],["13"],["点","diǎn","ساعة (الوقت)"],["发车","fā chē",""],["；"],["另","lìng",""],["一","yí","واحد"],["趟","tàng",""],["是","shì","يكون"],["T145"],["次","cì",""],["，"],["15"],["点","diǎn","ساعة (الوقت)"],["发车","fā chē",""],["。"]]},{"text":1,"who":"S","zh":"嗯，我就买T145次，这趟车时间比较合适。","ar":"حسناً، سآخذ T145، فموعده مناسب أكثر.","tok":[["嗯","ń",""],["，"],["我","wǒ","أنا"],["就","jiù","بالضبط"],["买","mǎi","يشتري"],["T145"],["次","cì",""],["，"],["这","zhè","هذا"],["趟","tàng",""],["车","chē",""],["时间","shí jiān","الوقت"],["比","bǐ",""],["较","jiào",""],["合适","hé shì",""],["。"]]},{"text":1,"who":"X","zh":"卧铺您想要上铺、中铺还是下铺？","ar":"سرير النوم تريده علوياً أم أوسط أم سفلياً؟","tok":[["卧铺","wò pù",""],["您","nín","حضرتك (مهذب)"],["想","xiǎng","يريد / يفكر"],["要","yào","يريد"],["上铺","shàng pù",""],["、"],["中","zhōng",""],["铺","pù",""],["还","hái","أيضاً / بالإضافة"],["是","shì","يكون"],["下","xià","مساء/تحت"],["铺","pù",""],["？"]]},{"text":1,"who":"S","zh":"中铺。","ar":"الأوسط.","tok":[["中","zhōng",""],["铺","pù",""],["。"]]},{"text":1,"who":"X","zh":"我重复一遍：14号T145次到长沙的硬卧中铺一张、硬座一张。没有问题的话就出票了。","ar":"أكرّر: ١٤ من الشهر، القطار T145 إلى تشانغشا، سرير نوم صلب أوسط واحد ومقعد صلب واحد. إن لم توجد مشكلة أصدر التذاكر.","tok":[["我","wǒ","أنا"],["重","zhòng",""],["复","fù",""],["一","yí","واحد"],["遍","biàn","مرّة (للفعل كاملاً)"],["："],["14"],["号","hào","يوم من الشهر"],["T145"],["次","cì",""],["到","dào","يصل"],["长","cháng",""],["沙","shā",""],["的","de","أداة الإضافة"],["硬","yìng",""],["卧","wò",""],["中","zhōng",""],["铺","pù",""],["一","yì","واحد"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["、"],["硬座","yìng zuò",""],["一","yì","واحد"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["。"],["没","méi","لا / ليس (نفي 有)"],["有","yǒu","يملك / يوجد"],["问题","wèn tí","مشكلة / سؤال"],["的","de","أداة الإضافة"],["话","huà",""],["就","jiù","بالضبط"],["出票","chū piào",""],["了","le","أداة نغمية / ماضٍ"],["。"]]},{"text":1,"who":"S","zh":"没问题，出票吧。一共多少钱？","ar":"لا مشكلة، أصدرها. كم المجموع؟","tok":[["没","méi","لا / ليس (نفي 有)"],["问题","wèn tí","مشكلة / سؤال"],["，"],["出票","chū piào",""],["吧","ba","أداة اقتراح لطيف"],["。"],["一共","yí gòng","في المجموع"],["多少","duō shǎo","كم (للكميات)"],["钱","qián","مال / نقود"],["？"]]},{"text":1,"who":"X","zh":"卧铺票是346元，硬座191，加上10块钱手续费，一共是547。","ar":"تذكرة النوم ٣٤٦ يواناً، والمقعد الصلب ١٩١، ومع ١٠ يوانات رسوم خدمة المجموع ٥٤٧.","tok":[["卧铺","wò pù",""],["票","piào",""],["是","shì","يكون"],["346"],["元","yuán",""],["，"],["硬座","yìng zuò",""],["191"],["，"],["加","jiā",""],["上","shàng","صباح/فوق"],["10"],["块","kuài","يوان (كلاماً)"],["钱","qián","مال / نقود"],["手续费","shǒu xù fèi",""],["，"],["一共","yí gòng","في المجموع"],["是","shì","يكون"],["547"],["。"]]},{"text":2,"who":"N","zh":"场景：给新时代票务中心打电话订机票。","ar":"المشهد: اتصال بمركز «شين شي داي» لحجز التذاكر.","tok":[["场","chǎng",""],["景","jǐng",""],["："],["给","gěi","يعطي"],["新","xīn","جديد"],["时","shí",""],["代","dài",""],["票","piào",""],["务","wù",""],["中","zhōng",""],["心","xīn",""],["打电话","dǎ diàn huà",""],["订","dìng",""],["机","jī",""],["票","piào",""],["。"]]},{"text":2,"who":"X","zh":"你好！新时代票务中心。","ar":"مرحباً! مركز شين شي داي للتذاكر.","tok":[["你","nǐ","أنتَ/أنتِ"],["好","hǎo","جيد"],["！"],["新","xīn","جديد"],["时","shí",""],["代","dài",""],["票","piào",""],["务","wù",""],["中","zhōng",""],["心","xīn",""],["。"]]},{"text":2,"who":"S","zh":"你好！我想订一张7月14号从北京到东京的飞机票。","ar":"مرحباً! أريد حجز تذكرة طيران بتاريخ ١٤ يوليو من بكين إلى طوكيو.","tok":[["你","nǐ","أنتَ/أنتِ"],["好","hǎo","جيد"],["！"],["我","wǒ","أنا"],["想","xiǎng","يريد / يفكر"],["订","dìng",""],["一","yì","واحد"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["7"],["月","yuè","شهر"],["14"],["号","hào","يوم من الشهر"],["从","cóng",""],["北京","Běi jīng","بكين"],["到","dào","يصل"],["东","dōng",""],["京","jīng",""],["的","de","أداة الإضافة"],["飞机","fēi jī",""],["票","piào",""],["。"]]},{"text":2,"who":"X","zh":"您要单程票还是往返票？","ar":"تريد تذكرة ذهاب أم ذهاب وعودة؟","tok":[["您","nín","حضرتك (مهذب)"],["要","yào","يريد"],["单程票","dān chéng piào",""],["还","hái","أيضاً / بالإضافة"],["是","shì","يكون"],["往返票","wǎng fǎn piào",""],["？"]]},{"text":2,"who":"S","zh":"单程票，最好是上午的航班。","ar":"ذهاب فقط، ويفضّل رحلة صباحية.","tok":[["单程票","dān chéng piào",""],["，"],["最","zuì","الأكثر"],["好","hǎo","جيد"],["是","shì","يكون"],["上午","shàng wǔ","صباحاً"],["的","de","أداة الإضافة"],["航班","háng bān",""],["。"]]},{"text":2,"who":"X","zh":"14号上午有两趟航班飞往东京，一趟是中国国际航空公司的CA925次航班，一趟是日本全日空航空公司的NH906次航班。","ar":"صباح ١٤ رحلتان إلى طوكيو: الرحلة CA925 للخطوط الجوية الصينية الدولية، والرحلة NH906 لخطوط «آل نيبون» اليابانية.","tok":[["14"],["号","hào","يوم من الشهر"],["上午","shàng wǔ","صباحاً"],["有","yǒu","يملك / يوجد"],["两","liǎng","اثنان (مع كلمة عدّ)"],["趟","tàng",""],["航班","háng bān",""],["飞","fēi",""],["往","wǎng",""],["东","dōng",""],["京","jīng",""],["，"],["一","yí","واحد"],["趟","tàng",""],["是","shì","يكون"],["中国","Zhōng guó","الصين"],["国","guó",""],["际","jì",""],["航","háng",""],["空","kōng",""],["公","gōng",""],["司","sī",""],["的","de","أداة الإضافة"],["CA925"],["次","cì",""],["航班","háng bān",""],["，"],["一","yí","واحد"],["趟","tàng",""],["是","shì","يكون"],["日本","Rì běn",""],["全","quán",""],["日","rì",""],["空","kōng",""],["航","háng",""],["空","kōng",""],["公","gōng",""],["司","sī",""],["的","de","أداة الإضافة"],["NH906"],["次","cì",""],["航班","háng bān",""],["。"]]},{"text":2,"who":"S","zh":"这两趟航班什么时候起飞？","ar":"متى تقلع هاتان الرحلتان؟","tok":[["这","zhè","هذا"],["两","liǎng","اثنان (مع كلمة عدّ)"],["趟","tàng",""],["航班","háng bān",""],["什么","shén me","ماذا / أي"],["时候","shí hou","وقت / لحظة"],["起飞","qǐ fēi",""],["？"]]},{"text":2,"who":"X","zh":"CA925次航班9:20起飞，NH906次的起飞时间是11:00。","ar":"CA925 تقلع الساعة ٩:٢٠ وNH906 تقلع الساعة ١١:٠٠.","tok":[["CA925"],["次","cì",""],["航班","háng bān",""],["9"],[":"],["20"],["起飞","qǐ fēi",""],["，"],["NH906"],["次","cì",""],["的","de","أداة الإضافة"],["起飞","qǐ fēi",""],["时间","shí jiān","الوقت"],["是","shì","يكون"],["11"],[":"],["00"],["。"]]},{"text":2,"who":"S","zh":"我坐11:00起飞的吧。","ar":"سأركب التي تقلع الساعة ١١:٠٠.","tok":[["我","wǒ","أنا"],["坐","zuò",""],["11"],[":"],["00"],["起飞","qǐ fēi",""],["的","de","أداة الإضافة"],["吧","ba","أداة اقتراح لطيف"],["。"]]},{"text":2,"who":"X","zh":"您想要经济舱还是头等舱？","ar":"تريد الدرجة السياحية أم الأولى؟","tok":[["您","nín","حضرتك (مهذب)"],["想","xiǎng","يريد / يفكر"],["要","yào","يريد"],["经济舱","jīng jì cāng",""],["还","hái","أيضاً / بالإضافة"],["是","shì","يكون"],["头等舱","tóu děng cāng",""],["？"]]},{"text":2,"who":"S","zh":"经济舱。","ar":"السياحية.","tok":[["经济舱","jīng jì cāng",""],["。"]]},{"text":2,"who":"X","zh":"7月14号NH906次航班经济舱单程票一张，您想现在出票还是以后出票？","ar":"تذكرة ذهاب سياحية واحدة على الرحلة NH906 بتاريخ ١٤ يوليو، هل تريد إصدارها الآن أم لاحقاً؟","tok":[["7"],["月","yuè","شهر"],["14"],["号","hào","يوم من الشهر"],["NH906"],["次","cì",""],["航班","háng bān",""],["经济舱","jīng jì cāng",""],["单程票","dān chéng piào",""],["一","yì","واحد"],["张","zhāng","كلمة عدّ للأشياء المسطحة"],["，"],["您","nín","حضرتك (مهذب)"],["想","xiǎng","يريد / يفكر"],["现在","xiàn zài","الآن"],["出票","chū piào",""],["还","hái","أيضاً / بالإضافة"],["是","shì","يكون"],["以后","yǐ hòu","بعد / فيما بعد"],["出票","chū piào",""],["？"]]},{"text":2,"who":"S","zh":"以后出票。","ar":"لاحقاً.","tok":[["以后","yǐ hòu","بعد / فيما بعد"],["出票","chū piào",""],["。"]]},{"text":2,"who":"X","zh":"好的，请您留下姓名、护照号码和联系方式。","ar":"حسناً، اترك اسمك ورقم جواز سفرك ووسيلة تواصل.","tok":[["好","hǎo","جيد"],["的","de","أداة الإضافة"],["，"],["请","qǐng","من فضلك"],["您","nín","حضرتك (مهذب)"],["留下","liú xià",""],["姓","xìng","اسم العائلة"],["名","míng",""],["、"],["护照","hù zhào",""],["号","hào","يوم من الشهر"],["码","mǎ",""],["和","hé","و"],["联系方式","lián xì fāng shì",""],["。"]]},{"text":3,"who":"L","zh":"场景：史密斯先生要回国了，李建明到机场送他。","ar":"المشهد: السيد سميث سيعود إلى بلده، ولي جيان مينغ يودّعه في المطار.","tok":[["场","chǎng",""],["景","jǐng",""],["："],["史","shǐ",""],["密","mì",""],["斯","sī",""],["先生","xiān sheng","سيد / أستاذ"],["要","yào","يريد"],["回","huí","يعود"],["国","guó",""],["了","le","أداة نغمية / ماضٍ"],["，"],["李","lǐ",""],["建","jiàn",""],["明","míng",""],["到","dào","يصل"],["机场","jī chǎng",""],["送","sòng","يهدي"],["他","tā","هو"],["。"]]},{"text":4,"who":"C","zh":"李主任，非常感谢您来机场送我。","ar":"مدير لي، شكراً جزيلاً على مجيئك إلى المطار لتوديعي.","tok":[["李","lǐ",""],["主","zhǔ",""],["任","rèn",""],["，"],["非常","fēi cháng","جداً"],["感","gǎn",""],["谢","xiè",""],["您","nín","حضرتك (مهذب)"],["来","lái","يأتي"],["机场","jī chǎng",""],["送","sòng","يهدي"],["我","wǒ","أنا"],["。"]]},{"text":4,"who":"A","zh":"史密斯先生，您太客气了。时间过得真快，一眨眼您就要回国了。","ar":"سيد سميث، أنت مجامل جداً. الوقت يمرّ سريعاً، وفي لمح البصر ستعود إلى بلدك.","tok":[["史","shǐ",""],["密","mì",""],["斯","sī",""],["先生","xiān sheng","سيد / أستاذ"],["，"],["您","nín","حضرتك (مهذب)"],["太","tài","جداً / أكثر من اللازم"],["客","kè",""],["气","qì",""],["了","le","أداة نغمية / ماضٍ"],["。"],["时间","shí jiān","الوقت"],["过","guò",""],["得","dé","(أداة)"],["真","zhēn","حقاً"],["快","kuài",""],["，"],["一","yì","واحد"],["眨眼","zhǎ yǎn",""],["您","nín","حضرتك (مهذب)"],["就","jiù","بالضبط"],["要","yào","يريد"],["回","huí","يعود"],["国","guó",""],["了","le","أداة نغمية / ماضٍ"],["。"]]},{"text":4,"who":"C","zh":"是啊，时间过得太快了，还有很多名胜古迹我还没来得及参观呢。","ar":"صحيح، الوقت مرّ بسرعة، وما زالت أماكن تاريخية كثيرة لم أجد وقتاً لزيارتها.","tok":[["是","shì","يكون"],["啊","a","آه (فهم مفاجئ)"],["，"],["时间","shí jiān","الوقت"],["过","guò",""],["得","dé","(أداة)"],["太","tài","جداً / أكثر من اللازم"],["快","kuài",""],["了","le","أداة نغمية / ماضٍ"],["，"],["还","hái","أيضاً / بالإضافة"],["有","yǒu","يملك / يوجد"],["很","hěn","جداً"],["多","duō","كثير"],["名","míng",""],["胜","shèng",""],["古","gǔ",""],["迹","jì",""],["我","wǒ","أنا"],["还","hái","أيضاً / بالإضافة"],["没","méi","لا / ليس (نفي 有)"],["来","lái","يأتي"],["得","dé","(أداة)"],["及","jí",""],["参","cān",""],["观","guān",""],["呢","ne","(أداة سؤال: وأنت؟)"],["。"]]},{"text":4,"who":"A","zh":"这次您的日程安排得太紧了。不过没关系，我们双方建立了长期的合作关系，我想您以后会经常来北京出差的。","ar":"جدولك هذه المرة كان مزدحماً جداً. لكن لا بأس، فقد أقمنا علاقة تعاون طويلة الأمد، وأظنك ستأتي إلى بكين كثيراً في رحلات العمل.","tok":[["这","zhè","هذا"],["次","cì",""],["您","nín","حضرتك (مهذب)"],["的","de","أداة الإضافة"],["日程","rì chéng",""],["安排","ān pái",""],["得","dé","(أداة)"],["太","tài","جداً / أكثر من اللازم"],["紧","jǐn",""],["了","le","أداة نغمية / ماضٍ"],["。"],["不","bú","لا"],["过","guò",""],["没","méi","لا / ليس (نفي 有)"],["关","guān",""],["系","xì","قسم"],["，"],["我们","wǒ men","نحن"],["双方","shuāng fāng",""],["建","jiàn",""],["立","lì",""],["了","le","أداة نغمية / ماضٍ"],["长","cháng",""],["期","qī",""],["的","de","أداة الإضافة"],["合作","hé zuò",""],["关","guān",""],["系","xì","قسم"],["，"],["我","wǒ","أنا"],["想","xiǎng","يريد / يفكر"],["您","nín","حضرتك (مهذب)"],["以后","yǐ hòu","بعد / فيما بعد"],["会","huì","يعرف/سوف"],["经常","jīng cháng","باستمرار"],["来","lái","يأتي"],["北京","Běi jīng","بكين"],["出差","chū chāi",""],["的","de","أداة الإضافة"],["。"]]},{"text":4,"who":"C","zh":"希望是这样。虽然在北京只待了一个星期，但北京给我留下了深刻的印象；同时非常感谢您的帮助，帮了我很多忙。","ar":"أتمنى ذلك. مع أنني مكثت أسبوعاً واحداً فقط في بكين فقد تركت فيّ انطباعاً عميقاً؛ وأشكرك جزيلاً على مساعدتك، فقد ساعدتني كثيراً.","tok":[["希","xī",""],["望","wàng",""],["是","shì","يكون"],["这","zhè","هذا"],["样","yàng",""],["。"],["虽","suī",""],["然","rán",""],["在","zài","في / عند"],["北京","Běi jīng","بكين"],["只","zhǐ",""],["待","dài",""],["了","le","أداة نغمية / ماضٍ"],["一","yí","واحد"],["个","gè","كلمة عدّ عامة"],["星期","xīng qī","أسبوع / يوم الأسبوع"],["，"],["但","dàn","لكن"],["北京","Běi jīng","بكين"],["给","gěi","يعطي"],["我","wǒ","أنا"],["留下","liú xià",""],["了","le","أداة نغمية / ماضٍ"],["深刻","shēn kè",""],["的","de","أداة الإضافة"],["印","yìn",""],["象","xiàng",""],["；"],["同","tóng",""],["时","shí",""],["非常","fēi cháng","جداً"],["感","gǎn",""],["谢","xiè",""],["您","nín","حضرتك (مهذب)"],["的","de","أداة الإضافة"],["帮","bāng",""],["助","zhù",""],["，"],["帮","bāng",""],["了","le","أداة نغمية / ماضٍ"],["我","wǒ","أنا"],["很","hěn","جداً"],["多","duō","كثير"],["忙","máng","مشغول"],["。"]]},{"text":4,"who":"A","zh":"这都是我应该做的。您的登机手续都办完了吗？","ar":"هذا من واجبي. هل أنجزت إجراءات الصعود إلى الطائرة كلها؟","tok":[["这","zhè","هذا"],["都","dōu","جميعاً"],["是","shì","يكون"],["我","wǒ","أنا"],["应","yīng",""],["该","gāi",""],["做","zuò","يعمل / يفعل"],["的","de","أداة الإضافة"],["。"],["您","nín","حضرتك (مهذب)"],["的","de","أداة الإضافة"],["登机","dēng jī",""],["手续","shǒu xù",""],["都","dōu","جميعاً"],["办","bàn",""],["完","wán",""],["了","le","أداة نغمية / ماضٍ"],["吗","ma","(أداة سؤال)"],["？"]]},{"text":4,"who":"C","zh":"都办完了。我一共有三件行李，托运了两件，这个小箱子我带上飞机。我买了很多纪念品和礼物，行李差点儿超重。","ar":"أنجزتها كلها. لدي ثلاث حقائب، شحنت اثنتين وهذه الصغيرة آخذها معي إلى الطائرة. اشتريت هدايا وتذكارات كثيرة فكادت الأمتعة تزيد عن الوزن.","tok":[["都","dōu","جميعاً"],["办","bàn",""],["完","wán",""],["了","le","أداة نغمية / ماضٍ"],["。"],["我","wǒ","أنا"],["一共","yí gòng","في المجموع"],["有","yǒu","يملك / يوجد"],["三","sān","ثلاثة"],["件","jiàn",""],["行李","xíng lǐ",""],["，"],["托运","tuō yùn",""],["了","le","أداة نغمية / ماضٍ"],["两","liǎng","اثنان (مع كلمة عدّ)"],["件","jiàn",""],["，"],["这","zhè","هذا"],["个","gè","كلمة عدّ عامة"],["小","xiǎo","صغير"],["箱","xiāng",""],["子","zi",""],["我","wǒ","أنا"],["带","dài",""],["上","shàng","صباح/فوق"],["飞机","fēi jī",""],["。"],["我","wǒ","أنا"],["买","mǎi","يشتري"],["了","le","أداة نغمية / ماضٍ"],["很","hěn","جداً"],["多","duō","كثير"],["纪念品","jì niàn pǐn",""],["和","hé","و"],["礼","lǐ",""],["物","wù",""],["，"],["行李","xíng lǐ",""],["差","chà","ناقص / إلا"],["点","diǎn","ساعة (الوقت)"],["儿","ér",""],["超重","chāo zhòng",""],["。"]]},{"text":4,"who":"C","zh":"（广播）前往纽约的乘客请注意：您乘坐的CA981次航班现在开始登机。请带好您的随身物品，出示登机牌，由12号登机口上飞机。祝您旅途愉快。","ar":"(إعلان) أيها المسافرون إلى نيويورك: رحلتكم CA981 بدأت الآن الصعود. خذوا أمتعتكم الشخصية وأبرزوا بطاقة الصعود واصعدوا من بوابة ١٢. نتمنى لكم رحلة سعيدة.","tok":[["（"],["广","guǎng",""],["播","bō",""],["）"],["前","qián",""],["往","wǎng",""],["纽","niǔ",""],["约","yuē",""],["的","de","أداة الإضافة"],["乘客","chéng kè",""],["请","qǐng","من فضلك"],["注","zhù",""],["意","yì",""],["："],["您","nín","حضرتك (مهذب)"],["乘","chéng",""],["坐","zuò",""],["的","de","أداة الإضافة"],["CA981"],["次","cì",""],["航班","háng bān",""],["现在","xiàn zài","الآن"],["开","kāi",""],["始","shǐ",""],["登机","dēng jī",""],["。"],["请","qǐng","من فضلك"],["带","dài",""],["好","hǎo","جيد"],["您","nín","حضرتك (مهذب)"],["的","de","أداة الإضافة"],["随身物品","suí shēn wù pǐn",""],["，"],["出","chū",""],["示","shì",""],["登机牌","dēng jī pái",""],["，"],["由","yóu",""],["12"],["号","hào","يوم من الشهر"],["登机口","dēng jī kǒu",""],["上","shàng","صباح/فوق"],["飞机","fēi jī",""],["。"],["祝","zhù",""],["您","nín","حضرتك (مهذب)"],["旅途","lǚ tú",""],["愉","yú",""],["快","kuài",""],["。"]]},{"text":4,"who":"C","zh":"我该上飞机了。","ar":"حان وقت الصعود إلى الطائرة.","tok":[["我","wǒ","أنا"],["该","gāi",""],["上","shàng","صباح/فوق"],["飞机","fēi jī",""],["了","le","أداة نغمية / ماضٍ"],["。"]]},{"text":4,"who":"A","zh":"祝您一路平安！","ar":"أتمنى لك سفراً آمناً!","tok":[["祝","zhù",""],["您","nín","حضرتك (مهذب)"],["一路平安","yí lù píng ān",""],["！"]]},{"text":4,"who":"C","zh":"谢谢。再见！","ar":"شكراً. إلى اللقاء!","tok":[["谢谢","xiè xie","شكراً"],["。"],["再见","zài jiàn","إلى اللقاء"],["！"]]}],"txt":{"1":{"h":"النص ١: شباك تذاكر القطار","scene":""},"2":{"h":"النص ٢: حجز تذكرة طيران","scene":""},"3":{"h":"النص ٣: في المطار","scene":""},"4":{"h":"النص ٣: في المطار","scene":""}},"sent":[{"tokens":["两","趟","特快","什么","时候","发车"],"zh":"两趟特快什么时候发车？","py":"Liǎng tàng tèkuài shénme shíhou fāchē?","ar":"متى يقلع السريعان؟"},{"tokens":["您","要","单程票","还","是","往返票"],"zh":"您要单程票还是往返票？","py":"Nín yào dānchéngpiào hái shì wǎngfǎnpiào?","ar":"تريد تذكرة ذهاب أم ذهاب وعودة؟"},{"tokens":["单程票","最","好","是","上午","的","航班"],"zh":"单程票，最好是上午的航班。","py":"Dānchéngpiào, zuì hǎo shì shàngwǔ de hángbān.","ar":"ذهاب فقط، ويفضّل رحلة صباحية."},{"tokens":["这","两","趟","航班","什么","时候","起飞"],"zh":"这两趟航班什么时候起飞？","py":"Zhè liǎng tàng hángbān shénme shíhou qǐfēi?","ar":"متى تقلع هاتان الرحلتان؟"},{"tokens":["您","想","要","经济舱","还","是","头等舱"],"zh":"您想要经济舱还是头等舱？","py":"Nín xiǎng yào jīngjìcāng hái shì tóuděngcāng?","ar":"تريد الدرجة السياحية أم الأولى؟"},{"tokens":["我","该","上","飞机","了"],"zh":"我该上飞机了。","py":"Wǒ gāi shàng fēijī le.","ar":"حان وقت الصعود إلى الطائرة."},{"tokens":["祝","您","一路平安"],"zh":"祝您一路平安！","py":"Zhù nín yílùpíngān!","ar":"أتمنى لك سفراً آمناً!"}],"fill":[{"pre":"两","post":"特快什么时候发车？","ans":"趟","opts":["趟","手续费","公务舱"],"ar":"متى يقلع السريعان؟","py":"Liǎng tàng tèkuài shénme shíhou fāchē?"},{"pre":"您要","post":"还是往返票？","ans":"单程票","opts":["单程票","始发站","登机口"],"ar":"تريد تذكرة ذهاب أم ذهاب وعودة؟","py":"Nín yào dānchéngpiào hái shì wǎngfǎnpiào?"},{"pre":"单程票，最好是上午的","post":"。","ans":"航班","opts":["航班","行李","发车"],"ar":"ذهاب فقط، ويفضّل رحلة صباحية.","py":"Dānchéngpiào, zuì hǎo shì shàngwǔ de hángbān."},{"pre":"这两趟航班什么时候","post":"？","ans":"起飞","opts":["起飞","旅途","上铺"],"ar":"متى تقلع هاتان الرحلتان؟","py":"Zhè liǎng tàng hángbān shénme shíhou qǐfēi?"},{"pre":"您想要经济舱还是","post":"？","ans":"头等舱","opts":["头等舱","登机口","单程票"],"ar":"تريد الدرجة السياحية أم الأولى؟","py":"Nín xiǎng yào jīngjìcāng hái shì tóuděngcāng?"}],"chars":[{"c":"趟","py":"tàng","ar":"رحلة (وحدة عدّ)","w":"趟"},{"c":"待","py":"dài","ar":"يمكث","w":"待"},{"c":"售","py":"shòu","ar":"يبيع التذاكر","w":"售票"},{"c":"票","py":"piào","ar":"يبيع التذاكر","w":"售票"},{"c":"卧","py":"wò","ar":"سرير نوم (في القطار)","w":"卧铺"},{"c":"铺","py":"pù","ar":"سرير نوم (في القطار)","w":"卧铺"},{"c":"硬","py":"yìng","ar":"مقعد صلب","w":"硬座"},{"c":"座","py":"zuò","ar":"مقعد صلب","w":"硬座"}],"spk":{"N":{"n":"المشهد","a":"景"},"S":{"n":"الرجل","a":"男"},"X":{"n":"المرأة","a":"女"},"L":{"n":"المطار","a":"机"},"C":{"n":"سميث","a":"史"},"A":{"n":"لي جيان مينغ","a":"李"}},"pitch":{"S":1.0,"X":0.9,"L":1.1,"C":0.95,"A":1.05,"Y":0.9,"N":1.0},"acts":["match","listen","meaning","tone","order","fill","lesson","write"],"lq":[{"type":"mc","prompt":"<div class=\"ar-s\">买火车票的人买了哪趟车？<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">T145次<\/span> <span class=\"py ltr mut\">T145 cì<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">T1次<\/span> <span class=\"py ltr mut\">T1 cì<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">1581次<\/span> <span class=\"py ltr mut\">1581 cì<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">K99次<\/span> <span class=\"py ltr mut\">K99 cì<\/span>","ok":false}],"fb":"<div>«我就买T145次».<\/div>","wid":[]},{"type":"mc","prompt":"<div class=\"ar-s\">这趟火车票一共多少钱？<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">547元<\/span> <span class=\"py ltr mut\">547 yuán<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">346元<\/span> <span class=\"py ltr mut\">346 yuán<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">191元<\/span> <span class=\"py ltr mut\">191 yuán<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">10元<\/span> <span class=\"py ltr mut\">10 yuán<\/span>","ok":false}],"fb":"<div>346 + 191 + 10 = 547.<\/div>","wid":[]},{"type":"mc","prompt":"<div class=\"ar-s\">打电话订机票的人订了哪趟航班？<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">NH906次<\/span> <span class=\"py ltr mut\">NH906 cì<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">CA925次<\/span> <span class=\"py ltr mut\">CA925 cì<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">CA981次<\/span> <span class=\"py ltr mut\">CA981 cì<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">BA38次<\/span> <span class=\"py ltr mut\">BA38 cì<\/span>","ok":false}],"fb":"<div>«我坐11:00起飞的吧» = NH906.<\/div>","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">他订的是往返票。<\/div><div class=\"mut\">صح أم خطأ؟<\/div>","opts":[{"html":"صح","ok":false},{"html":"خطأ","ok":true}],"fix":1,"fb":"<div>«单程票».<\/div>","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">史密斯的行李差点儿超重。<\/div><div class=\"mut\">صح أم خطأ؟<\/div>","opts":[{"html":"صح","ok":true},{"html":"خطأ","ok":false}],"fix":1,"fb":"<div>«行李差点儿超重».<\/div>","wid":[]},{"type":"match","words":[{"zh":"单程票","py":"dān chéng piào","ar":"ذهاب فقط"},{"zh":"往返票","py":"wǎng fǎn piào","ar":"ذهاب وعودة"},{"zh":"经济舱","py":"jīng jì cāng","ar":"سياحية"},{"zh":"登机牌","py":"dēng jī pái","ar":"بطاقة الصعود"},{"zh":"托运","py":"tuō yùn","ar":"شحن الأمتعة"},{"zh":"护照","py":"hù zhào","ar":"جواز السفر"}],"wid":[]},{"type":"order","s":{"tokens":["我","想","订","一张","7月14号","到","东京","的","飞机票","。"],"zh":"我想订一张7月14号到东京的飞机票。","py":"Wǒ xiǎng dìng yì Zhāng 7 yuè 14 hào dào dōng jīng de fēijī piào.","ar":"رتّب الجملة"},"wid":[]},{"type":"order","s":{"tokens":["时间","过得","真快","，","一眨眼","您","就要","回国","了","。"],"zh":"时间过得真快，一眨眼您就要回国了。","py":"Shíjiān guò dé zhēn kuài, yì zhǎyǎn nín jiù yào huí guó le.","ar":"رتّب الجملة"},"wid":[]},{"type":"fill","f":{"pre":"您要","post":"票还是往返票？","ans":"单程","opts":["单程","往返","登机","托运"],"ar":"","py":"Nín yào dānchéngpiào hái shì wǎngfǎnpiào?"},"wid":[]},{"type":"fill","f":{"pre":"您要单程票还是","post":"票？","ans":"往返","opts":["往返","单程","登机","托运"],"ar":"","py":"Nín yào dānchéngpiào hái shì wǎngfǎnpiào?"},"wid":[]},{"type":"fill","f":{"pre":"","post":"在北京只待了一个星期，但北京给我留下了深刻的印象。","ans":"虽然","opts":["虽然","但","因为","所以"],"ar":"","py":"Suī rán zài Běijīng zhǐ dài le yí gè xīngqī, dàn Běijīng gěi wǒ liúxià le shēnkè de yìn xiàng."},"wid":[]},{"type":"fill","f":{"pre":"虽然在北京只待了一个星期，","post":"北京给我留下了深刻的印象。","ans":"但","opts":["但","虽然","因为","所以"],"ar":"","py":"Suī rán zài Běijīng zhǐ dài le yí gè xīngqī, dàn Běijīng gěi wǒ liúxià le shēnkè de yìn xiàng."},"wid":[]},{"type":"mc","prompt":"<div class=\"ar-s\">“祝您一路平安！”是什么时候说的？<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">送别的时候<\/span> <span class=\"py ltr mut\">Sòng bié de shíhou<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">见面的时候<\/span> <span class=\"py ltr mut\">Jiànmiàn de shíhou<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">吃饭的时候<\/span> <span class=\"py ltr mut\">Chī fàn de shíhou<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">买票的时候<\/span> <span class=\"py ltr mut\">Mǎi piào de shíhou<\/span>","ok":false}],"fb":"<div>عبارة وداع للمسافر.<\/div>","wid":[]},{"type":"mc","prompt":"<div class=\"ar-s\">“起飞时间推迟到13点30分”是什么意思？<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">飞机会晚一点起飞<\/span> <span class=\"py ltr mut\">Fēijī huì wǎn yì diǎn qǐfēi<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">飞机取消了<\/span> <span class=\"py ltr mut\">Fēijī qǔxiāo le<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">飞机已经到了<\/span> <span class=\"py ltr mut\">Fēijī yǐ jīng dào le<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">飞机提前起飞<\/span> <span class=\"py ltr mut\">Fēijī tí qián qǐfēi<\/span>","ok":false}],"fb":"<div>推迟 = تأجيل.<\/div>","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">买一张T145次硬座。<\/div><div class=\"mut\">ما نوع هذه الجملة؟<\/div>","opts":[{"html":"القطار","ok":true},{"html":"الطائرة","ok":false}],"fix":1,"fb":"","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">想要上铺、中铺还是下铺？<\/div><div class=\"mut\">ما نوع هذه الجملة؟<\/div>","opts":[{"html":"القطار","ok":true},{"html":"الطائرة","ok":false}],"fix":1,"fb":"","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">您想要经济舱还是头等舱？<\/div><div class=\"mut\">ما نوع هذه الجملة؟<\/div>","opts":[{"html":"القطار","ok":false},{"html":"الطائرة","ok":true}],"fix":1,"fb":"","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">NH906次航班11:00起飞。<\/div><div class=\"mut\">ما نوع هذه الجملة؟<\/div>","opts":[{"html":"القطار","ok":false},{"html":"الطائرة","ok":true}],"fix":1,"fb":"","wid":[]},{"type":"mc","prompt":"<div class=\"han ltr\" style=\"font-size:26px\">请出示登机牌。<\/div><div class=\"mut\">ما نوع هذه الجملة؟<\/div>","opts":[{"html":"القطار","ok":false},{"html":"الطائرة","ok":true}],"fix":1,"fb":"","wid":[]},{"type":"mc","sp":"您要单程票还是往返票？","prompt":"@@SPK@@<div class=\"mut\">استمع ثم اختر الجملة التي سمعتها<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">您要单程票还是往返票？<\/span> <span class=\"py ltr mut\">Nín yào dānchéngpiào hái shì wǎngfǎnpiào?<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">您要经济舱还是头等舱？<\/span> <span class=\"py ltr mut\">Nín yào jīngjìcāng hái shì tóuděngcāng?<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">您要硬座还是卧铺？<\/span> <span class=\"py ltr mut\">Nín yào yìngzuò hái shì wòpù?<\/span>","ok":false}],"fb":"<div class=\"fw\"><span class=\"han ltr\" style=\"font-size:20px\">您要单程票还是往返票？<\/span><\/div>","wid":[]},{"type":"mc","sp":"您想要经济舱还是头等舱？","prompt":"@@SPK@@<div class=\"mut\">استمع ثم اختر الجواب المناسب<\/div>","opts":[{"html":"<span class=\"han ltr\" style=\"font-size:19px\">经济舱。<\/span> <span class=\"py ltr mut\">Jīngjìcāng.<\/span>","ok":true},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">单程票。<\/span> <span class=\"py ltr mut\">Dānchéngpiào.<\/span>","ok":false},{"html":"<span class=\"han ltr\" style=\"font-size:19px\">中铺。<\/span> <span class=\"py ltr mut\">Zhōng pù.<\/span>","ok":false}],"fb":"<div class=\"fw\"><span class=\"han ltr\" style=\"font-size:20px\">您想要经济舱还是头等舱？<\/span><\/div><div>السؤال عن الدرجة.<\/div>","wid":[]}],"gram":"<div class=\"sec-h\"><h2>الأصوات والجمل<\/h2><p>استمع وكرّر. اضغط أي كلمة لترى معناها.<\/p><\/div><h3 class=\"sub-h\">القواعد والتعبيرات · <span class=\"han\" dir=\"ltr\">二、语法与表达<\/span><\/h3><div class=\"card\"><p style=\"margin:10px 0 4px\">① 趟<\/p><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"到\" data-p=\"dào\" data-a=\"يصل\"><span class=\"py\"><span class=\"t4\">dào<\/span><\/span><span class=\"zh\"><span class=\"t4\">到<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"长\" data-p=\"cháng\" data-a=\"\"><span class=\"py\"><span class=\"t2\">cháng<\/span><\/span><span class=\"zh\"><span class=\"t2\">长<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"沙\" data-p=\"shā\" data-a=\"\"><span class=\"py\"><span class=\"t1\">shā<\/span><\/span><span class=\"zh\"><span class=\"t1\">沙<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"有\" data-p=\"yǒu\" data-a=\"يملك / يوجد\"><span class=\"py\"><span class=\"t3\">yǒu<\/span><\/span><span class=\"zh\"><span class=\"t3\">有<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"三\" data-p=\"sān\" data-a=\"ثلاثة\"><span class=\"py\"><span class=\"t1\">sān<\/span><\/span><span class=\"zh\"><span class=\"t1\">三<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"趟\" data-p=\"tàng\" data-a=\"\"><span class=\"py\"><span class=\"t4\">tàng<\/span><\/span><span class=\"zh\"><span class=\"t4\">趟<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"车\" data-p=\"chē\" data-a=\"\"><span class=\"py\"><span class=\"t1\">chē<\/span><\/span><span class=\"zh\"><span class=\"t1\">车<\/span><\/span><\/button><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"两\" data-p=\"liǎng\" data-a=\"اثنان (مع كلمة عدّ)\"><span class=\"py\"><span class=\"t3\">liǎng<\/span><\/span><span class=\"zh\"><span class=\"t3\">两<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"趟\" data-p=\"tàng\" data-a=\"\"><span class=\"py\"><span class=\"t4\">tàng<\/span><\/span><span class=\"zh\"><span class=\"t4\">趟<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"特快\" data-p=\"tè kuài\" data-a=\"\"><span class=\"py\"><span class=\"t4\">tè<\/span><span class=\"t4\">kuài<\/span><\/span><span class=\"zh\"><span class=\"t4\">特<\/span><span class=\"t4\">快<\/span><\/span><\/button><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yí\" data-a=\"واحد\"><span class=\"py\"><span class=\"t2\">yí<\/span><\/span><span class=\"zh\"><span class=\"t2\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"趟\" data-p=\"tàng\" data-a=\"\"><span class=\"py\"><span class=\"t4\">tàng<\/span><\/span><span class=\"zh\"><span class=\"t4\">趟<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"普快\" data-p=\"pǔ kuài\" data-a=\"\"><span class=\"py\"><span class=\"t3\">pǔ<\/span><span class=\"t4\">kuài<\/span><\/span><span class=\"zh\"><span class=\"t3\">普<\/span><span class=\"t4\">快<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>إلى تشانغشا ثلاثة قطارات: اثنان سريعان وواحد عادي.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"到长沙有三趟车，两趟特快，一趟普快。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><p style=\"margin:10px 0 4px\">② أنواع القطارات<\/p><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"买\" data-p=\"mǎi\" data-a=\"يشتري\"><span class=\"py\"><span class=\"t3\">mǎi<\/span><\/span><span class=\"zh\"><span class=\"t3\">买<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yì\" data-a=\"واحد\"><span class=\"py\"><span class=\"t4\">yì<\/span><\/span><span class=\"zh\"><span class=\"t4\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"张\" data-p=\"zhāng\" data-a=\"كلمة عدّ للأشياء المسطحة\"><span class=\"py\"><span class=\"t1\">zhāng<\/span><\/span><span class=\"zh\"><span class=\"t1\">张<\/span><\/span><\/button><span class=\"punc\">14<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"号\" data-p=\"hào\" data-a=\"يوم من الشهر\"><span class=\"py\"><span class=\"t4\">hào<\/span><\/span><span class=\"zh\"><span class=\"t4\">号<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"去\" data-p=\"qù\" data-a=\"يذهب\"><span class=\"py\"><span class=\"t4\">qù<\/span><\/span><span class=\"zh\"><span class=\"t4\">去<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"长\" data-p=\"cháng\" data-a=\"\"><span class=\"py\"><span class=\"t2\">cháng<\/span><\/span><span class=\"zh\"><span class=\"t2\">长<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"沙\" data-p=\"shā\" data-a=\"\"><span class=\"py\"><span class=\"t1\">shā<\/span><\/span><span class=\"zh\"><span class=\"t1\">沙<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"的\" data-p=\"de\" data-a=\"أداة الإضافة\"><span class=\"py\"><span class=\"t5\">de<\/span><\/span><span class=\"zh\"><span class=\"t5\">的<\/span><\/span><\/button><span class=\"punc\">T145<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"次\" data-p=\"cì\" data-a=\"\"><span class=\"py\"><span class=\"t4\">cì<\/span><\/span><span class=\"zh\"><span class=\"t4\">次<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"硬座\" data-p=\"yìng zuò\" data-a=\"\"><span class=\"py\"><span class=\"t4\">yìng<\/span><span class=\"t4\">zuò<\/span><\/span><span class=\"zh\"><span class=\"t4\">硬<\/span><span class=\"t4\">座<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>أريد مقعداً صلباً في القطار T145 إلى تشانغشا بتاريخ ١٤.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"买一张14号去长沙的T145次硬座。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><p style=\"margin:10px 0 4px\">③ ترتيب جملة الشراء<\/p><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"买\" data-p=\"mǎi\" data-a=\"يشتري\"><span class=\"py\"><span class=\"t3\">mǎi<\/span><\/span><span class=\"zh\"><span class=\"t3\">买<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"两\" data-p=\"liǎng\" data-a=\"اثنان (مع كلمة عدّ)\"><span class=\"py\"><span class=\"t3\">liǎng<\/span><\/span><span class=\"zh\"><span class=\"t3\">两<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"张\" data-p=\"zhāng\" data-a=\"كلمة عدّ للأشياء المسطحة\"><span class=\"py\"><span class=\"t1\">zhāng<\/span><\/span><span class=\"zh\"><span class=\"t1\">张<\/span><\/span><\/button><span class=\"punc\">14<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"号\" data-p=\"hào\" data-a=\"يوم من الشهر\"><span class=\"py\"><span class=\"t4\">hào<\/span><\/span><span class=\"zh\"><span class=\"t4\">号<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"去\" data-p=\"qù\" data-a=\"يذهب\"><span class=\"py\"><span class=\"t4\">qù<\/span><\/span><span class=\"zh\"><span class=\"t4\">去<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"长\" data-p=\"cháng\" data-a=\"\"><span class=\"py\"><span class=\"t2\">cháng<\/span><\/span><span class=\"zh\"><span class=\"t2\">长<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"沙\" data-p=\"shā\" data-a=\"\"><span class=\"py\"><span class=\"t1\">shā<\/span><\/span><span class=\"zh\"><span class=\"t1\">沙<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"的\" data-p=\"de\" data-a=\"أداة الإضافة\"><span class=\"py\"><span class=\"t5\">de<\/span><\/span><span class=\"zh\"><span class=\"t5\">的<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"车\" data-p=\"chē\" data-a=\"\"><span class=\"py\"><span class=\"t1\">chē<\/span><\/span><span class=\"zh\"><span class=\"t1\">车<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"票\" data-p=\"piào\" data-a=\"\"><span class=\"py\"><span class=\"t4\">piào<\/span><\/span><span class=\"zh\"><span class=\"t4\">票<\/span><\/span><\/button><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yì\" data-a=\"واحد\"><span class=\"py\"><span class=\"t4\">yì<\/span><\/span><span class=\"zh\"><span class=\"t4\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"张\" data-p=\"zhāng\" data-a=\"كلمة عدّ للأشياء المسطحة\"><span class=\"py\"><span class=\"t1\">zhāng<\/span><\/span><span class=\"zh\"><span class=\"t1\">张<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"卧铺\" data-p=\"wò pù\" data-a=\"\"><span class=\"py\"><span class=\"t4\">wò<\/span><span class=\"t4\">pù<\/span><\/span><span class=\"zh\"><span class=\"t4\">卧<\/span><span class=\"t4\">铺<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"和\" data-p=\"hé\" data-a=\"و\"><span class=\"py\"><span class=\"t2\">hé<\/span><\/span><span class=\"zh\"><span class=\"t2\">和<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yì\" data-a=\"واحد\"><span class=\"py\"><span class=\"t4\">yì<\/span><\/span><span class=\"zh\"><span class=\"t4\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"张\" data-p=\"zhāng\" data-a=\"كلمة عدّ للأشياء المسطحة\"><span class=\"py\"><span class=\"t1\">zhāng<\/span><\/span><span class=\"zh\"><span class=\"t1\">张<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"硬座\" data-p=\"yìng zuò\" data-a=\"\"><span class=\"py\"><span class=\"t4\">yìng<\/span><span class=\"t4\">zuò<\/span><\/span><span class=\"zh\"><span class=\"t4\">硬<\/span><span class=\"t4\">座<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>أريد تذكرتين إلى تشانغشا بتاريخ ١٤: نوم ومقعد صلب.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"买两张14号去长沙的车票，一张卧铺和一张硬座。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><p style=\"margin:10px 0 4px\">④ حجز الطيران<\/p><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"我\" data-p=\"wǒ\" data-a=\"أنا\"><span class=\"py\"><span class=\"t3\">wǒ<\/span><\/span><span class=\"zh\"><span class=\"t3\">我<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"想\" data-p=\"xiǎng\" data-a=\"يريد / يفكر\"><span class=\"py\"><span class=\"t3\">xiǎng<\/span><\/span><span class=\"zh\"><span class=\"t3\">想<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"订\" data-p=\"dìng\" data-a=\"\"><span class=\"py\"><span class=\"t4\">dìng<\/span><\/span><span class=\"zh\"><span class=\"t4\">订<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yì\" data-a=\"واحد\"><span class=\"py\"><span class=\"t4\">yì<\/span><\/span><span class=\"zh\"><span class=\"t4\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"张\" data-p=\"zhāng\" data-a=\"كلمة عدّ للأشياء المسطحة\"><span class=\"py\"><span class=\"t1\">zhāng<\/span><\/span><span class=\"zh\"><span class=\"t1\">张<\/span><\/span><\/button><span class=\"punc\">7<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"月\" data-p=\"yuè\" data-a=\"شهر\"><span class=\"py\"><span class=\"t4\">yuè<\/span><\/span><span class=\"zh\"><span class=\"t4\">月<\/span><\/span><\/button><span class=\"punc\">14<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"号\" data-p=\"hào\" data-a=\"يوم من الشهر\"><span class=\"py\"><span class=\"t4\">hào<\/span><\/span><span class=\"zh\"><span class=\"t4\">号<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"从\" data-p=\"cóng\" data-a=\"\"><span class=\"py\"><span class=\"t2\">cóng<\/span><\/span><span class=\"zh\"><span class=\"t2\">从<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"北京\" data-p=\"Běi jīng\" data-a=\"بكين\"><span class=\"py\"><span class=\"t3\">Běi<\/span><span class=\"t1\">jīng<\/span><\/span><span class=\"zh\"><span class=\"t3\">北<\/span><span class=\"t1\">京<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"到\" data-p=\"dào\" data-a=\"يصل\"><span class=\"py\"><span class=\"t4\">dào<\/span><\/span><span class=\"zh\"><span class=\"t4\">到<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"东\" data-p=\"dōng\" data-a=\"\"><span class=\"py\"><span class=\"t1\">dōng<\/span><\/span><span class=\"zh\"><span class=\"t1\">东<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"京\" data-p=\"jīng\" data-a=\"\"><span class=\"py\"><span class=\"t1\">jīng<\/span><\/span><span class=\"zh\"><span class=\"t1\">京<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"的\" data-p=\"de\" data-a=\"أداة الإضافة\"><span class=\"py\"><span class=\"t5\">de<\/span><\/span><span class=\"zh\"><span class=\"t5\">的<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"飞机\" data-p=\"fēi jī\" data-a=\"\"><span class=\"py\"><span class=\"t1\">fēi<\/span><span class=\"t1\">jī<\/span><\/span><span class=\"zh\"><span class=\"t1\">飞<\/span><span class=\"t1\">机<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"票\" data-p=\"piào\" data-a=\"\"><span class=\"py\"><span class=\"t4\">piào<\/span><\/span><span class=\"zh\"><span class=\"t4\">票<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>أريد حجز تذكرة طيران بتاريخ ١٤ يوليو من بكين إلى طوكيو.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"我想订一张7月14号从北京到东京的飞机票。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><span class=\"punc\">⑤<\/span><span class=\"punc\"> <\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"航班\" data-p=\"háng bān\" data-a=\"\"><span class=\"py\"><span class=\"t2\">háng<\/span><span class=\"t1\">bān<\/span><\/span><span class=\"zh\"><span class=\"t2\">航<\/span><span class=\"t1\">班<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"时间\" data-p=\"shí jiān\" data-a=\"الوقت\"><span class=\"py\"><span class=\"t2\">shí<\/span><span class=\"t1\">jiān<\/span><\/span><span class=\"zh\"><span class=\"t2\">时<\/span><span class=\"t1\">间<\/span><\/span><\/button><\/span><\/div><div>起飞 يقلع، 到达 يصل، 飞行时间 مدة الطيران. وللساعة: 9:20 = 九点二十分، 11:00 = 十一点. و当地时间 التوقيت المحلي.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"航班时间\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><p>CA925次航班9:20起飞，NH906次的起飞时间是11:00。<\/p><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><span class=\"punc\">⑥<\/span><span class=\"punc\"> <\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yí\" data-a=\"واحد\"><span class=\"py\"><span class=\"t2\">yí<\/span><\/span><span class=\"zh\"><span class=\"t2\">一<\/span><\/span><\/button><span class=\"punc\">…<\/span><span class=\"punc\">…<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"就\" data-p=\"jiù\" data-a=\"بالضبط\"><span class=\"py\"><span class=\"t4\">jiù<\/span><\/span><span class=\"zh\"><span class=\"t4\">就<\/span><\/span><\/button><span class=\"punc\">…<\/span><span class=\"punc\">…<\/span><\/span><\/div><div>«ما إن … حتى …». 一眨眼您就要回国了 = في لمح البصر ستعود. وتُستعمل لإظهار سرعة مرور الوقت.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"一……就……\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"时间\" data-p=\"shí jiān\" data-a=\"الوقت\"><span class=\"py\"><span class=\"t2\">shí<\/span><span class=\"t1\">jiān<\/span><\/span><span class=\"zh\"><span class=\"t2\">时<\/span><span class=\"t1\">间<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"过\" data-p=\"guò\" data-a=\"\"><span class=\"py\"><span class=\"t4\">guò<\/span><\/span><span class=\"zh\"><span class=\"t4\">过<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"得\" data-p=\"dé\" data-a=\"(أداة)\"><span class=\"py\"><span class=\"t2\">dé<\/span><\/span><span class=\"zh\"><span class=\"t2\">得<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"真\" data-p=\"zhēn\" data-a=\"حقاً\"><span class=\"py\"><span class=\"t1\">zhēn<\/span><\/span><span class=\"zh\"><span class=\"t1\">真<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"快\" data-p=\"kuài\" data-a=\"\"><span class=\"py\"><span class=\"t4\">kuài<\/span><\/span><span class=\"zh\"><span class=\"t4\">快<\/span><\/span><\/button><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yì\" data-a=\"واحد\"><span class=\"py\"><span class=\"t4\">yì<\/span><\/span><span class=\"zh\"><span class=\"t4\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"眨眼\" data-p=\"zhǎ yǎn\" data-a=\"\"><span class=\"py\"><span class=\"t3\">zhǎ<\/span><span class=\"t3\">yǎn<\/span><\/span><span class=\"zh\"><span class=\"t3\">眨<\/span><span class=\"t3\">眼<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"您\" data-p=\"nín\" data-a=\"حضرتك (مهذب)\"><span class=\"py\"><span class=\"t2\">nín<\/span><\/span><span class=\"zh\"><span class=\"t2\">您<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"就\" data-p=\"jiù\" data-a=\"بالضبط\"><span class=\"py\"><span class=\"t4\">jiù<\/span><\/span><span class=\"zh\"><span class=\"t4\">就<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"要\" data-p=\"yào\" data-a=\"يريد\"><span class=\"py\"><span class=\"t4\">yào<\/span><\/span><span class=\"zh\"><span class=\"t4\">要<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"回\" data-p=\"huí\" data-a=\"يعود\"><span class=\"py\"><span class=\"t2\">huí<\/span><\/span><span class=\"zh\"><span class=\"t2\">回<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"国\" data-p=\"guó\" data-a=\"\"><span class=\"py\"><span class=\"t2\">guó<\/span><\/span><span class=\"zh\"><span class=\"t2\">国<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"了\" data-p=\"le\" data-a=\"أداة نغمية / ماضٍ\"><span class=\"py\"><span class=\"t5\">le<\/span><\/span><span class=\"zh\"><span class=\"t5\">了<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>الوقت يمرّ سريعاً، وفي لمح البصر ستعود.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"时间过得真快，一眨眼您就要回国了。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><span class=\"punc\">⑦<\/span><span class=\"punc\"> <\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"虽\" data-p=\"suī\" data-a=\"\"><span class=\"py\"><span class=\"t1\">suī<\/span><\/span><span class=\"zh\"><span class=\"t1\">虽<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"然\" data-p=\"rán\" data-a=\"\"><span class=\"py\"><span class=\"t2\">rán<\/span><\/span><span class=\"zh\"><span class=\"t2\">然<\/span><\/span><\/button><span class=\"punc\">…<\/span><span class=\"punc\">…<\/span><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"但\" data-p=\"dàn\" data-a=\"لكن\"><span class=\"py\"><span class=\"t4\">dàn<\/span><\/span><span class=\"zh\"><span class=\"t4\">但<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"是\" data-p=\"shì\" data-a=\"يكون\"><span class=\"py\"><span class=\"t4\">shì<\/span><\/span><span class=\"zh\"><span class=\"t4\">是<\/span><\/span><\/button><span class=\"punc\">…<\/span><span class=\"punc\">…<\/span><\/span><\/div><div>«مع أن … إلا أن …». ويمكن حذف 但是 عند وجود 但.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"虽然……，但是……\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"虽\" data-p=\"suī\" data-a=\"\"><span class=\"py\"><span class=\"t1\">suī<\/span><\/span><span class=\"zh\"><span class=\"t1\">虽<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"然\" data-p=\"rán\" data-a=\"\"><span class=\"py\"><span class=\"t2\">rán<\/span><\/span><span class=\"zh\"><span class=\"t2\">然<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"在\" data-p=\"zài\" data-a=\"في / عند\"><span class=\"py\"><span class=\"t4\">zài<\/span><\/span><span class=\"zh\"><span class=\"t4\">在<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"北京\" data-p=\"Běi jīng\" data-a=\"بكين\"><span class=\"py\"><span class=\"t3\">Běi<\/span><span class=\"t1\">jīng<\/span><\/span><span class=\"zh\"><span class=\"t3\">北<\/span><span class=\"t1\">京<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"只\" data-p=\"zhǐ\" data-a=\"\"><span class=\"py\"><span class=\"t3\">zhǐ<\/span><\/span><span class=\"zh\"><span class=\"t3\">只<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"待\" data-p=\"dài\" data-a=\"\"><span class=\"py\"><span class=\"t4\">dài<\/span><\/span><span class=\"zh\"><span class=\"t4\">待<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"了\" data-p=\"le\" data-a=\"أداة نغمية / ماضٍ\"><span class=\"py\"><span class=\"t5\">le<\/span><\/span><span class=\"zh\"><span class=\"t5\">了<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"一\" data-p=\"yí\" data-a=\"واحد\"><span class=\"py\"><span class=\"t2\">yí<\/span><\/span><span class=\"zh\"><span class=\"t2\">一<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"个\" data-p=\"gè\" data-a=\"كلمة عدّ عامة\"><span class=\"py\"><span class=\"t4\">gè<\/span><\/span><span class=\"zh\"><span class=\"t4\">个<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"星期\" data-p=\"xīng qī\" data-a=\"أسبوع / يوم الأسبوع\"><span class=\"py\"><span class=\"t1\">xīng<\/span><span class=\"t1\">qī<\/span><\/span><span class=\"zh\"><span class=\"t1\">星<\/span><span class=\"t1\">期<\/span><\/span><\/button><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"但\" data-p=\"dàn\" data-a=\"لكن\"><span class=\"py\"><span class=\"t4\">dàn<\/span><\/span><span class=\"zh\"><span class=\"t4\">但<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"北京\" data-p=\"Běi jīng\" data-a=\"بكين\"><span class=\"py\"><span class=\"t3\">Běi<\/span><span class=\"t1\">jīng<\/span><\/span><span class=\"zh\"><span class=\"t3\">北<\/span><span class=\"t1\">京<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"给\" data-p=\"gěi\" data-a=\"يعطي\"><span class=\"py\"><span class=\"t3\">gěi<\/span><\/span><span class=\"zh\"><span class=\"t3\">给<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"我\" data-p=\"wǒ\" data-a=\"أنا\"><span class=\"py\"><span class=\"t3\">wǒ<\/span><\/span><span class=\"zh\"><span class=\"t3\">我<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"留下\" data-p=\"liú xià\" data-a=\"\"><span class=\"py\"><span class=\"t2\">liú<\/span><span class=\"t4\">xià<\/span><\/span><span class=\"zh\"><span class=\"t2\">留<\/span><span class=\"t4\">下<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"了\" data-p=\"le\" data-a=\"أداة نغمية / ماضٍ\"><span class=\"py\"><span class=\"t5\">le<\/span><\/span><span class=\"zh\"><span class=\"t5\">了<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"深刻\" data-p=\"shēn kè\" data-a=\"\"><span class=\"py\"><span class=\"t1\">shēn<\/span><span class=\"t4\">kè<\/span><\/span><span class=\"zh\"><span class=\"t1\">深<\/span><span class=\"t4\">刻<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"的\" data-p=\"de\" data-a=\"أداة الإضافة\"><span class=\"py\"><span class=\"t5\">de<\/span><\/span><span class=\"zh\"><span class=\"t5\">的<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"印\" data-p=\"yìn\" data-a=\"\"><span class=\"py\"><span class=\"t4\">yìn<\/span><\/span><span class=\"zh\"><span class=\"t4\">印<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"象\" data-p=\"xiàng\" data-a=\"\"><span class=\"py\"><span class=\"t4\">xiàng<\/span><\/span><span class=\"zh\"><span class=\"t4\">象<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>مع أنني مكثت أسبوعاً واحداً في بكين فقد تركت فيّ انطباعاً عميقاً.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"虽然在北京只待了一个星期，但北京给我留下了深刻的印象。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><span class=\"punc\">⑧<\/span><span class=\"punc\"> <\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"差\" data-p=\"chà\" data-a=\"ناقص / إلا\"><span class=\"py\"><span class=\"t4\">chà<\/span><\/span><span class=\"zh\"><span class=\"t4\">差<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"点\" data-p=\"diǎn\" data-a=\"ساعة (الوقت)\"><span class=\"py\"><span class=\"t3\">diǎn<\/span><\/span><span class=\"zh\"><span class=\"t3\">点<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"儿\" data-p=\"ér\" data-a=\"\"><span class=\"py\"><span class=\"t2\">ér<\/span><\/span><span class=\"zh\"><span class=\"t2\">儿<\/span><\/span><\/button><\/span><\/div><div>«كاد». 差点儿超重 = كادت تزيد عن الوزن (ولم تزد). وتُستعمل مع ما لا نرغب حدوثه بمعنى «كاد يحدث ولم يحدث».<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"差点儿\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"我\" data-p=\"wǒ\" data-a=\"أنا\"><span class=\"py\"><span class=\"t3\">wǒ<\/span><\/span><span class=\"zh\"><span class=\"t3\">我<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"买\" data-p=\"mǎi\" data-a=\"يشتري\"><span class=\"py\"><span class=\"t3\">mǎi<\/span><\/span><span class=\"zh\"><span class=\"t3\">买<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"了\" data-p=\"le\" data-a=\"أداة نغمية / ماضٍ\"><span class=\"py\"><span class=\"t5\">le<\/span><\/span><span class=\"zh\"><span class=\"t5\">了<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"很\" data-p=\"hěn\" data-a=\"جداً\"><span class=\"py\"><span class=\"t3\">hěn<\/span><\/span><span class=\"zh\"><span class=\"t3\">很<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"多\" data-p=\"duō\" data-a=\"كثير\"><span class=\"py\"><span class=\"t1\">duō<\/span><\/span><span class=\"zh\"><span class=\"t1\">多<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"纪念品\" data-p=\"jì niàn pǐn\" data-a=\"\"><span class=\"py\"><span class=\"t4\">jì<\/span><span class=\"t4\">niàn<\/span><span class=\"t3\">pǐn<\/span><\/span><span class=\"zh\"><span class=\"t4\">纪<\/span><span class=\"t4\">念<\/span><span class=\"t3\">品<\/span><\/span><\/button><span class=\"punc\">，<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"行李\" data-p=\"xíng lǐ\" data-a=\"\"><span class=\"py\"><span class=\"t2\">xíng<\/span><span class=\"t3\">lǐ<\/span><\/span><span class=\"zh\"><span class=\"t2\">行<\/span><span class=\"t3\">李<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"差\" data-p=\"chà\" data-a=\"ناقص / إلا\"><span class=\"py\"><span class=\"t4\">chà<\/span><\/span><span class=\"zh\"><span class=\"t4\">差<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"点\" data-p=\"diǎn\" data-a=\"ساعة (الوقت)\"><span class=\"py\"><span class=\"t3\">diǎn<\/span><\/span><span class=\"zh\"><span class=\"t3\">点<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"儿\" data-p=\"ér\" data-a=\"\"><span class=\"py\"><span class=\"t2\">ér<\/span><\/span><span class=\"zh\"><span class=\"t2\">儿<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"超重\" data-p=\"chāo zhòng\" data-a=\"\"><span class=\"py\"><span class=\"t1\">chāo<\/span><span class=\"t4\">zhòng<\/span><\/span><span class=\"zh\"><span class=\"t1\">超<\/span><span class=\"t4\">重<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>اشتريت تذكارات كثيرة فكادت الأمتعة تتجاوز الوزن.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"我买了很多纪念品，行李差点儿超重。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><span class=\"punc\">⑨<\/span><span class=\"punc\"> <\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"托运\" data-p=\"tuō yùn\" data-a=\"\"><span class=\"py\"><span class=\"t1\">tuō<\/span><span class=\"t4\">yùn<\/span><\/span><span class=\"zh\"><span class=\"t1\">托<\/span><span class=\"t4\">运<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"行李\" data-p=\"xíng lǐ\" data-a=\"\"><span class=\"py\"><span class=\"t2\">xíng<\/span><span class=\"t3\">lǐ<\/span><\/span><span class=\"zh\"><span class=\"t2\">行<\/span><span class=\"t3\">李<\/span><\/span><\/button><\/span><\/div><div>您有几件行李要托运؟ — 这个大箱子要托运，小的我带上飞机. وللزيادة: 您的行李超重了，超重5公斤.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"托运行李\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><div class=\"card\" style=\"background:var(--accent-soft);border-color:transparent;margin-top:12px\"><div class=\"formula\"><span class=\"fm k\">重点<\/span><b>نقطة مهمة<\/b><\/div><div class=\"sentbox\"><div class=\"zhline\"><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"每\" data-p=\"měi\" data-a=\"\"><span class=\"py\"><span class=\"t3\">měi<\/span><\/span><span class=\"zh\"><span class=\"t3\">每<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"位\" data-p=\"wèi\" data-a=\"\"><span class=\"py\"><span class=\"t4\">wèi<\/span><\/span><span class=\"zh\"><span class=\"t4\">位<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"乘客\" data-p=\"chéng kè\" data-a=\"\"><span class=\"py\"><span class=\"t2\">chéng<\/span><span class=\"t4\">kè<\/span><\/span><span class=\"zh\"><span class=\"t2\">乘<\/span><span class=\"t4\">客<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"免\" data-p=\"miǎn\" data-a=\"\"><span class=\"py\"><span class=\"t3\">miǎn<\/span><\/span><span class=\"zh\"><span class=\"t3\">免<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"费\" data-p=\"fèi\" data-a=\"\"><span class=\"py\"><span class=\"t4\">fèi<\/span><\/span><span class=\"zh\"><span class=\"t4\">费<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"托运\" data-p=\"tuō yùn\" data-a=\"\"><span class=\"py\"><span class=\"t1\">tuō<\/span><span class=\"t4\">yùn<\/span><\/span><span class=\"zh\"><span class=\"t1\">托<\/span><span class=\"t4\">运<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"的\" data-p=\"de\" data-a=\"أداة الإضافة\"><span class=\"py\"><span class=\"t5\">de<\/span><\/span><span class=\"zh\"><span class=\"t5\">的<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"行李\" data-p=\"xíng lǐ\" data-a=\"\"><span class=\"py\"><span class=\"t2\">xíng<\/span><span class=\"t3\">lǐ<\/span><\/span><span class=\"zh\"><span class=\"t2\">行<\/span><span class=\"t3\">李<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"不\" data-p=\"bù\" data-a=\"لا\"><span class=\"py\"><span class=\"t4\">bù<\/span><\/span><span class=\"zh\"><span class=\"t4\">不<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"能\" data-p=\"néng\" data-a=\"يستطيع\"><span class=\"py\"><span class=\"t2\">néng<\/span><\/span><span class=\"zh\"><span class=\"t2\">能<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"超\" data-p=\"chāo\" data-a=\"\"><span class=\"py\"><span class=\"t1\">chāo<\/span><\/span><span class=\"zh\"><span class=\"t1\">超<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"过\" data-p=\"guò\" data-a=\"\"><span class=\"py\"><span class=\"t4\">guò<\/span><\/span><span class=\"zh\"><span class=\"t4\">过<\/span><\/span><\/button><span class=\"punc\">20<\/span><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"公\" data-p=\"gōng\" data-a=\"\"><span class=\"py\"><span class=\"t1\">gōng<\/span><\/span><span class=\"zh\"><span class=\"t1\">公<\/span><\/span><\/button><\/span><span class=\"tg\"><button class=\"tok\" data-act=\"gtok\" data-z=\"斤\" data-p=\"jīn\" data-a=\"جين (نصف كيلو)\"><span class=\"py\"><span class=\"t1\">jīn<\/span><\/span><span class=\"zh\"><span class=\"t1\">斤<\/span><\/span><\/button><span class=\"punc\">。<\/span><\/span><\/div><div>لا يجوز أن تتجاوز الأمتعة المشحونة مجاناً لكل راكب ٢٠ كغ.<\/div><div class=\"tools\" style=\"margin:6px 0 0\"><button class=\"spk sm\" data-act=\"say\" data-t=\"每位乘客免费托运的行李不能超过20公斤。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><\/div><\/div><\/div><p style=\"margin:10px 0 4px\">⑩ عبارات الوداع<\/p><p style=\"margin:10px 0 4px\">⑪ إعلانات المطار<\/p><div class=\"tw\"><table><thead><tr><th><div class=\"han\" dir=\"ltr\">类型<\/div><div class=\"mut\">النوع<\/div><\/th><th><div class=\"han\" dir=\"ltr\">格式<\/div><div class=\"mut\">الصيغة<\/div><\/th><\/tr><\/thead><tbody><tr><td><div class=\"han\" dir=\"ltr\">登机<\/div><div class=\"mut\">الصعود<\/div><\/td><td><div class=\"han\" dir=\"ltr\">前往东京的乘客请注意：您乘坐的NH906次航班现在开始登机。请带好您的随身物品，出示登机牌，由12号登机口上飞机。祝您旅途愉快。<\/div><div class=\"mut\">أيها المسافرون إلى طوكيو: رحلتكم NH906 بدأ الصعود إليها الآن. خذوا أمتعتكم وأبرزوا بطاقة الصعود واصعدوا من بوابة ١٢.<\/div><\/td><\/tr><tr><td><div class=\"han\" dir=\"ltr\">延迟<\/div><div class=\"mut\">التأخير<\/div><\/td><td><div class=\"han\" dir=\"ltr\">我们很抱歉地通知您，NH906次航班由于机械故障不能按时起飞，起飞时间推迟到13点30分。<\/div><div class=\"mut\">نأسف لإبلاغكم أن الرحلة NH906 لا تستطيع الإقلاع في موعدها بسبب عطل ميكانيكي، وتأجّل الإقلاع إلى ١٣:٣٠.<\/div><\/td><\/tr><tr><td><div class=\"han\" dir=\"ltr\">取消<\/div><div class=\"mut\">الإلغاء<\/div><\/td><td><div class=\"han\" dir=\"ltr\">NH906次航班由于天气原因决定取消今日飞行，请您改乘明日NH906次航班，起飞时间为11点。<\/div><div class=\"mut\">قررت الرحلة NH906 إلغاء رحلة اليوم بسبب الطقس، رجاءً استقلّوا رحلة الغد NH906 وموعد إقلاعها ١١:٠٠.<\/div><\/td><\/tr><\/tbody><\/table><\/div><\/div><h3 class=\"sub-h\">الجمل المفتاحية · <span class=\"han\" dir=\"ltr\">三、关键句<\/span><\/h3><div class=\"card\"><div class=\"qa\"><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"买两张14号去长沙的车票，一张卧铺和一张硬座。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">买两张14号去长沙的车票，一张卧铺和一张硬座。<\/span><span class=\"mut py\" dir=\"ltr\">Mǎi liǎng Zhāng 14 hào qù cháng shā de chē piào, yí Zhāng wòpù hé yí Zhāng yìngzuò.<\/span><span>أريد تذكرتين إلى تشانغشا بتاريخ ١٤: نوم ومقعد صلب.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"这几趟车到长沙要多长时间？\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">这几趟车到长沙要多长时间？<\/span><span class=\"mut py\" dir=\"ltr\">Zhè jǐ tàng chē dào cháng shā yào duō cháng shíjiān?<\/span><span>كم تستغرق هذه القطارات إلى تشانغشا؟<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"我想订一张7月14号从北京到东京的飞机票。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">我想订一张7月14号从北京到东京的飞机票。<\/span><span class=\"mut py\" dir=\"ltr\">Wǒ xiǎng dìng yì Zhāng 7 yuè 14 hào cóng Běijīng dào dōng jīng de fēijī piào.<\/span><span>أريد حجز تذكرة طيران من بكين إلى طوكيو بتاريخ ١٤ يوليو.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"您要单程票还是往返票？\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">您要单程票还是往返票？<\/span><span class=\"mut py\" dir=\"ltr\">Nín yào dānchéngpiào hái shì wǎngfǎnpiào?<\/span><span>تريد ذهاباً فقط أم ذهاباً وعودة؟<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"您想要经济舱还是头等舱？\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">您想要经济舱还是头等舱？<\/span><span class=\"mut py\" dir=\"ltr\">Nín xiǎng yào jīngjìcāng hái shì tóuděngcāng?<\/span><span>تريد السياحية أم الأولى؟<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"NH906次航班什么时候起飞？\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">NH906次航班什么时候起飞？<\/span><span class=\"mut py\" dir=\"ltr\">NH906 cì hángbān shénme shíhou qǐfēi?<\/span><span>متى تقلع الرحلة NH906؟<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"请您留下姓名、护照号码和联系方式。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">请您留下姓名、护照号码和联系方式。<\/span><span class=\"mut py\" dir=\"ltr\">Qǐng nín liúxià xìng míng, hùzhào hào mǎ hé liánxìfāngshì.<\/span><span>اترك اسمك ورقم جواز سفرك ووسيلة تواصل.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"时间过得真快，一眨眼您就要回国了。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">时间过得真快，一眨眼您就要回国了。<\/span><span class=\"mut py\" dir=\"ltr\">Shíjiān guò dé zhēn kuài, yì zhǎyǎn nín jiù yào huí guó le.<\/span><span>الوقت يمرّ سريعاً، وفي لمح البصر ستعود.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"这个小箱子我带上飞机。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">这个小箱子我带上飞机。<\/span><span class=\"mut py\" dir=\"ltr\">Zhè gè xiǎo xiāng zi wǒ dài shàng fēijī.<\/span><span>هذه الحقيبة الصغيرة آخذها معي إلى الطائرة.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"祝您一路平安！\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">祝您一路平安！<\/span><span class=\"mut py\" dir=\"ltr\">Zhù nín yílùpíngān!<\/span><span>أتمنى لك سفراً آمناً!<\/span><\/div><\/div><\/div><\/div><h3 class=\"sub-h\">كرّر بعدي<\/h3><div class=\"card\"><p class=\"mut\">استمع لكل جملة ثم كرّرها بصوت عالٍ.<\/p><div class=\"qa\"><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"我想订一张7月14号从北京到东京的飞机票。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">我想订一张7月14号从北京到东京的飞机票。<\/span><span class=\"mut py\" dir=\"ltr\">Wǒ xiǎng dìng yì Zhāng 7 yuè 14 hào cóng Běijīng dào dōng jīng de fēijī piào.<\/span><span>أريد حجز تذكرة طيران من بكين إلى طوكيو بتاريخ ١٤ يوليو.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"时间过得真快，一眨眼您就要回国了。\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">时间过得真快，一眨眼您就要回国了。<\/span><span class=\"mut py\" dir=\"ltr\">Shíjiān guò dé zhēn kuài, yì zhǎyǎn nín jiù yào huí guó le.<\/span><span>الوقت يمرّ سريعاً وفي لمح البصر ستعود.<\/span><\/div><\/div><div class=\"m\"><button class=\"spk sm\" data-act=\"say\" data-t=\"祝您一路平安！\" aria-label=\"استمع\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg><\/button><div class=\"t\"><span class=\"z\" dir=\"ltr\">祝您一路平安！<\/span><span class=\"mut py\" dir=\"ltr\">Zhù nín yílùpíngān!<\/span><span>أتمنى لك سفراً آمناً!<\/span><\/div><\/div><\/div><\/div>","disc":[{"q":"你到中国出差，现在要回国了，中国公司的朋友来机场送你。请你对他说几句话：感谢、印象、希望。","ar":"زرت الصين في رحلة عمل وستعود الآن، وصديق من الشركة جاء لتوديعك في المطار. قل له بضع جمل: شكر وانطباع وأمل.","frames":["非常感谢您来机场送我，……","虽然在……只待了……，但……","希望以后……"],"use":["感谢","深刻","虽然","但是","希望"],"model":"非常感谢您来机场送我。时间过得真快，一眨眼就要回国了。虽然在这儿只待了一个星期，但是这里给我留下了深刻的印象，同时非常感谢您的帮助。希望以后我们能经常见面。｜شكراً جزيلاً على مجيئك لتوديعي. الوقت يمرّ سريعاً وفي لمح البصر سأعود. مع أنني مكثت أسبوعاً واحداً فقد تركت المدينة فيّ انطباعاً عميقاً، وأشكرك على مساعدتك. أتمنى أن نلتقي كثيراً."},{"q":"打电话给票务中心订一张去首尔的机票，说明日期、航班、单程还是往返、舱位。","ar":"اتصل بمركز التذاكر لحجز تذكرة إلى سول، وبيّن التاريخ والرحلة وذهاب أم ذهاب وعودة والدرجة.","frames":["我想订一张……号到……的机票。","我想坐……的航班。","单程票还是往返票？","经济舱、公务舱还是头等舱？"],"use":["航班","起飞","单程票","经济舱","出票"],"model":"你好！我想订一张12月10号从北京到首尔的机票。我想坐上午的航班，CA123次，8点55分起飞。我要单程票，经济舱，现在出票。｜مرحباً! أريد حجز تذكرة من بكين إلى سول بتاريخ ١٠ ديسمبر. أريد رحلة صباحية CA123 التي تقلع ٨:٥٥، تذكرة ذهاب فقط، سياحية، وأصدرها الآن."}],"minc":20,"lv":{"tf":[{"zh":"售票","py":"shòu piào","ar":"يبيع التذاكر","a":1,"w":0},{"zh":"卧铺","py":"wò pù","ar":"مدة الطيران","a":0,"w":1},{"zh":"特快","py":"tè kuài","ar":"قطار سريع (تِه كواي)","a":1,"w":4},{"zh":"普快","py":"pǔ kuài","ar":"يصعد إلى الطائرة","a":0,"w":5},{"zh":"出票","py":"chū piào","ar":"يصدر التذكرة","a":1,"w":8},{"zh":"始发站","py":"shǐ fā zhàn","ar":"يزيد عن الوزن","a":0,"w":9},{"zh":"单程票","py":"dān chéng piào","ar":"تذكرة ذهاب فقط","a":1,"w":12},{"zh":"往返票","py":"wǎng fǎn piào","ar":"بوابة الصعود","a":0,"w":13},{"zh":"经济舱","py":"jīng jì cāng","ar":"الدرجة السياحية","a":1,"w":16},{"zh":"头等舱","py":"tóu děng cāng","ar":"يلغي","a":0,"w":17},{"zh":"护照","py":"hù zhào","ar":"جواز سفر","a":1,"w":20},{"zh":"飞行时间","py":"fēi xíng shí jiān","ar":"سرير نوم (في القطار)","a":0,"w":21},{"zh":"深刻","py":"shēn kè","ar":"عميق","a":1,"w":24},{"zh":"登机","py":"dēng jī","ar":"قطار عادي (بو كواي)","a":0,"w":25},{"zh":"纪念品","py":"jì niàn pǐn","ar":"تذكار","a":1,"w":28},{"zh":"超重","py":"chāo zhòng","ar":"محطة الانطلاق","a":0,"w":29},{"zh":"登机牌","py":"dēng jī pái","ar":"بطاقة الصعود","a":1,"w":32},{"zh":"登机口","py":"dēng jī kǒu","ar":"تذكرة ذهاب وعودة","a":0,"w":33},{"zh":"推迟","py":"tuī chí","ar":"يؤجّل / يتأخر","a":1,"w":36},{"zh":"取消","py":"qǔ xiāo","ar":"الدرجة الأولى","a":0,"w":37}],"py":[{"zh":"售票","py":"shòu piào","ar":"يبيع التذاكر","w":0},{"zh":"硬座","py":"yìng zuò","ar":"مقعد صلب","w":2},{"zh":"特快","py":"tè kuài","ar":"قطار سريع (تِه كواي)","w":4},{"zh":"发车","py":"fā chē","ar":"ينطلق (قطار/حافلة)","w":6},{"zh":"出票","py":"chū piào","ar":"يصدر التذكرة","w":8},{"zh":"终点站","py":"zhōng diǎn zhàn","ar":"المحطة النهائية","w":10},{"zh":"单程票","py":"dān chéng piào","ar":"تذكرة ذهاب فقط","w":12},{"zh":"航班","py":"háng bān","ar":"رحلة جوية","w":14},{"zh":"经济舱","py":"jīng jì cāng","ar":"الدرجة السياحية","w":16},{"zh":"公务舱","py":"gōng wù cāng","ar":"درجة رجال الأعمال","w":18},{"zh":"护照","py":"hù zhào","ar":"جواز سفر","w":20},{"zh":"眨眼","py":"zhǎ yǎn","ar":"يرمش / لمح البصر","w":22},{"zh":"深刻","py":"shēn kè","ar":"عميق","w":24},{"zh":"托运","py":"tuō yùn","ar":"يشحن (الأمتعة)","w":26},{"zh":"纪念品","py":"jì niàn pǐn","ar":"تذكار","w":28},{"zh":"乘客","py":"chéng kè","ar":"راكب","w":30},{"zh":"登机牌","py":"dēng jī pái","ar":"بطاقة الصعود","w":32},{"zh":"旅途","py":"lǚ tú","ar":"رحلة / طريق السفر","w":34},{"zh":"推迟","py":"tuī chí","ar":"يؤجّل / يتأخر","w":36},{"zh":"故障","py":"gù zhàng","ar":"عطل","w":38}],"zh":[{"py":"shòu piào","ar":"يبيع التذاكر","ans":"售票","w":0},{"py":"wò pù","ar":"سرير نوم (في القطار)","ans":"卧铺","w":1},{"py":"tàng","ar":"رحلة (وحدة عدّ)","ans":"趟","w":3},{"py":"pǔ kuài","ar":"قطار عادي (بو كواي)","ans":"普快","w":5},{"py":"shàng pù","ar":"سرير علوي","ans":"上铺","w":7},{"py":"shǐ fā zhàn","ar":"محطة الانطلاق","ans":"始发站","w":9},{"py":"shǒu xù fèi","ar":"رسوم الخدمة","ans":"手续费","w":11},{"py":"dān chéng piào","ar":"تذكرة ذهاب فقط","ans":"单程票","w":12},{"py":"háng bān","ar":"رحلة جوية","ans":"航班","w":14},{"py":"jīng jì cāng","ar":"الدرجة السياحية","ans":"经济舱","w":16},{"py":"gōng wù cāng","ar":"درجة رجال الأعمال","ans":"公务舱","w":18},{"py":"hù zhào","ar":"جواز سفر","ans":"护照","w":20},{"py":"dài","ar":"يمكث","ans":"待","w":23},{"py":"dēng jī","ar":"يصعد إلى الطائرة","ans":"登机","w":25},{"py":"tuō yùn","ar":"يشحن (الأمتعة)","ans":"托运","w":26},{"py":"jì niàn pǐn","ar":"تذكار","ans":"纪念品","w":28},{"py":"chéng kè","ar":"راكب","ans":"乘客","w":30},{"py":"dēng jī kǒu","ar":"بوابة الصعود","ans":"登机口","w":33},{"py":"tuī chí","ar":"يؤجّل / يتأخر","ans":"推迟","w":36},{"py":"gù zhàng","ar":"عطل","ans":"故障","w":38}],"sent":[{"ans":"售票窗口在那边。","py":"Shòupiào chuāng kǒu zài nà biān.","ar":"شباك التذاكر هناك.","w":0},{"ans":"我买了一张硬座。","py":"Wǒ mǎi le yí Zhāng yìngzuò.","ar":"اشتريت مقعداً صلباً.","w":2},{"ans":"特快要15个小时。","py":"Tèkuài yào 15 gè xiǎo shí.","ar":"السريع يستغرق ١٥ ساعة.","w":4},{"ans":"T145次15点发车。","py":"T145 cì 15 diǎn fāchē.","ar":"القطار T145 ينطلق الساعة ١٥.","w":6},{"ans":"没问题就出票了。","py":"Méi wèntí jiù chūpiào le.","ar":"إن لم توجد مشكلة أصدر التذكرة.","w":8},{"ans":"终点站是长沙。","py":"Zhōngdiǎnzhàn shì cháng shā.","ar":"المحطة النهائية تشانغشا.","w":10},{"ans":"我要一张单程票。","py":"Wǒ yào yì Zhāng dānchéngpiào.","ar":"أريد تذكرة ذهاب فقط.","w":12},{"ans":"上午有两趟航班。","py":"Shàngwǔ yǒu liǎng tàng hángbān.","ar":"في الصباح رحلتان.","w":14},{"ans":"我要经济舱。","py":"Wǒ yào jīngjìcāng.","ar":"أريد الدرجة السياحية.","w":16},{"ans":"您想要公务舱吗？","py":"Nín xiǎng yào gōngwùcāng ma?","ar":"هل تريد درجة رجال الأعمال؟","w":18},{"ans":"请出示护照。","py":"Qǐng chū shì hùzhào.","ar":"أبرز جواز السفر من فضلك.","w":20},{"ans":"一眨眼您就要回国了。","py":"Yì zhǎyǎn nín jiù yào huí guó le.","ar":"في لمح البصر ستعود.","w":22},{"ans":"北京给我留下了深刻的印象。","py":"Běijīng gěi wǒ liúxià le shēnkè de yìn xiàng.","ar":"تركت بكين فيّ انطباعاً عميقاً.","w":24},{"ans":"我托运了两件行李。","py":"Wǒ tuōyùn le liǎng jiàn xínglǐ.","ar":"شحنت حقيبتين.","w":26},{"ans":"我买了很多纪念品。","py":"Wǒ mǎi le hěn duō jìniànpǐn.","ar":"اشتريت تذكارات كثيرة.","w":28},{"ans":"前往纽约的乘客请注意。","py":"Qián wǎng niǔ yuē de chéngkè qǐng zhù yì.","ar":"أيها المسافرون إلى نيويورك، انتبهوا.","w":30},{"ans":"请出示登机牌。","py":"Qǐng chū shì dēngjīpái.","ar":"أبرز بطاقة الصعود.","w":32},{"ans":"祝您旅途愉快。","py":"Zhù nín lǚtú yú kuài.","ar":"رحلة سعيدة.","w":34},{"ans":"起飞时间推迟到13点30分。","py":"Qǐfēi shíjiān tuīchí dào 13 diǎn 30 fēn.","ar":"تأجّل الإقلاع إلى ١٣:٣٠.","w":36},{"ans":"飞机出现机械故障。","py":"Fēijī chū xiàn jī xiè gùzhàng.","ar":"حدث عطل ميكانيكي في الطائرة.","w":38}],"cloze":[{"pre":"两","post":"特快什么时候发车？","ans":"趟","ar":"متى يقلع السريعان؟","py":"Liǎng tàng tèkuài shénme shíhou fāchē?"},{"pre":"您要","post":"还是往返票？","ans":"单程票","ar":"تريد تذكرة ذهاب أم ذهاب وعودة؟","py":"Nín yào dānchéngpiào hái shì wǎngfǎnpiào?"},{"pre":"单程票，最好是上午的","post":"。","ans":"航班","ar":"ذهاب فقط، ويفضّل رحلة صباحية.","py":"Dānchéngpiào, zuì hǎo shì shàngwǔ de hángbān."},{"pre":"这两趟航班什么时候","post":"？","ans":"起飞","ar":"متى تقلع هاتان الرحلتان؟","py":"Zhè liǎng tàng hángbān shénme shíhou qǐfēi?"},{"pre":"您想要经济舱还是","post":"？","ans":"头等舱","ar":"تريد الدرجة السياحية أم الأولى؟","py":"Nín xiǎng yào jīngjìcāng hái shì tóuděngcāng?"}],"pass":0.75},"hw":1};
+var VOCAB=D.vocab,TOKPY=D.tokpy,DLG=D.dlg,TXT=D.txt,CQ={},SENT=D.sent,FILL=D.fill,CHARS=D.chars,SPK=D.spk,PITCH=D.pitch,ACTS=D.acts;
+function pitchOf(w){return PITCH[w]||1}
+function vid(zh){for(var i=0;i<VOCAB.length;i++){if(VOCAB[i].zh===zh)return i}return -1}
+function picHtml(){return ''}
+var CLASSX=[];
+var X={};/* extras for hand-built lessons: X.build, X.info (see tools/README.md); empty for generated lessons */
+var BADGES={
+ first:{g:'初',n:'أول اختبار'},perfect:{g:'满',n:'علامة كاملة'},listener:{g:'听',n:'المستمع'},scholar:{g:'词',n:'حافظ المفردات'},master:{g:'优',n:'اختبار شامل'}
+};
+
+/* ---------- progress / badges ---------- */
+var NEWB=[],LASTMISS=[];
+function award(id){if(!S.badges[id]){S.badges[id]=1;save();NEWB.push(id);if(window.zhUI&&zhUI.stamp)zhUI.stamp(BADGES[id].g,BADGES[id].n);else toast('وسام جديد: '+BADGES[id].n)}}
+function badgeList(isNew){return Object.keys(BADGES).map(function(k){return {g:BADGES[k].g,n:BADGES[k].n,on:!!S.badges[k],isNew:!!(isNew&&isNew.indexOf(k)>=0)}})}
+function knownCount(){return VOCAB.filter(function(_,i){return S.known[i]}).length}
+function progress(){
+  var k=knownCount()/VOCAB.length,h=Object.keys(S.heard).length/DLG.length,a=ACTS.filter(function(x){return S.best[x]}).length/ACTS.length;
+  return Math.round((k+h+a)/3*100);
+}
+function updateProg(){$('#gprog').style.width=progress()+'%'}
+
+/* ---------- tabs ---------- */
+var TABS=['vocab','dialogue','grammar','writing','practice'];
+var tab='vocab';
+var RENDER={vocab:renderVocab,dialogue:renderDialogue,grammar:renderGrammar,writing:renderWriting,practice:renderPractice};
+function setTab(name,fromHash){
+  if(TABS.indexOf(name)<0)name='vocab';
+  tab=name;
+  stopSpeech();stopAll();closeSheet();
+  $$('.tab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===name))});
+  TABS.forEach(function(t){$('#p-'+t).hidden=(t!==name)});
+  RENDER[name]();
+  if(!fromHash){try{history.replaceState(null,'','#'+name)}catch(e){location.hash=name}}
+  window.scrollTo(0,0);
+  var sel=$('.tab[aria-selected="true"]');if(sel&&sel.scrollIntoView){try{sel.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+}
+
+/* ---------- vocab ---------- */
+function fcCls(){return (window.zhUI&&zhUI.can3d&&zhUI.can3d())?' f3d'+(S.flip?' flipped':''):''}
+var flipT=null;
+function frontInner(w){return spkBtn(w.zh)+'<div class="bigzh" dir="ltr" style="--n:'+Math.max(2,Array.from(w.zh).length)+'">'+han(w.zh,w.py)+'</div><div class="hint">اضغط لإظهار المعنى</div>'}
+function sndBtn(){var on=!!(window.zhUI&&zhUI.soundOn&&zhUI.soundOn());return '<button class="fcsnd" data-act="fcsound" aria-pressed="'+(on?'true':'false')+'" aria-label="صوت تقليب البطاقة" title="صوت تقليب البطاقة">'+ic(on?'snd':'mute',20)+'</button>'}
+function renderVocab(){
+  var w=VOCAB[S.card];
+  var rows=VOCAB.map(function(v,i){
+    return '<div class="row'+(i===S.card?' cur':'')+'" data-act="jump" data-i="'+i+'">'+
+      '<div class="rp">'+picHtml(v.zh,'pt')+'</div><div class="rz" dir="ltr">'+han(v.zh,v.py)+'</div>'+
+      '<div><div class="rpy'+(S.py?'':' off')+'" dir="ltr">'+pyhtml(v.py)+'</div><div class="rar'+(S.ar?'':' off')+'">'+v.ar+(v.sup?'<span class="tag">تكميلية</span>':'')+'</div></div>'+
+      '<span class="kn'+(S.known[i]?' on':'')+'" aria-label="'+(S.known[i]?'محفوظة':'غير محفوظة')+'">'+ic('check',14)+'</span>'+
+      spkBtn(v.zh,'sm')+'</div>';
+  }).join('');
+  $('#p-vocab').innerHTML=
+    '<div class="sec-h"><h2>بطاقات المفردات</h2><p>'+VOCAB.length+' كلمة · اضغط البطاقة لقلبها · عرفتَ <b>'+knownCount()+'</b> منها</p></div>'+
+    '<div class="fc'+fcCls()+'" id="fc" role="button" tabindex="0" data-act="flip" aria-label="اقلب البطاقة"><div class="fcu" aria-hidden="true"></div><div class="fcp"><div class="fci">'+
+      '<div class="face front"'+(S.flip?' hidden':'')+'>'+frontInner(w)+'</div>'+
+      '<div class="face back"'+(S.flip?'':' hidden')+'>'+spkBtn(w.zh)+
+        picHtml(w.zh,'pb')+'<div class="pyl" dir="ltr">'+pyhtml(w.py)+'</div>'+
+        '<div class="meaning">'+w.ar+'</div>'+(w.note?'<div class="note">'+w.note+'</div>':'')+
+        '<div class="ex" dir="ltr"><div class="exzh">'+w.ex[0]+'</div><div class="expy">'+w.ex[1]+'</div><div class="exar" dir="rtl">'+w.ex[2]+'</div></div>'+
+      '</div>'+
+    '</div><div class="fcpb" aria-hidden="true"></div></div><div class="fcs" aria-hidden="true"></div>'+sndBtn()+'</div>'+
+    '<div class="navrow"><button class="btn ghost navb" data-act="prev">'+ic('chr',20)+' السابقة</button><span class="cnt">'+(S.card+1)+' / '+VOCAB.length+'</span><button class="btn ghost navb" data-act="next">التالية '+ic('chl',20)+'</button></div>'+
+    '<div class="actrow"><button class="btn ghost" data-act="again">'+ic('redo',18)+' أراجعها لاحقاً</button><button class="btn primary" data-act="know">'+ic('check',18)+' أعرفها</button></div>'+
+    '<h3 class="sub-h">قائمة الكلمات</h3>'+
+    '<div class="kleg"><span class="kn on">'+ic('check',12)+'</span> عرفتها <span class="kn"></span> لم تُحفظ بعد</div>'+
+    '<div class="tools"><button class="chip tgl'+(S.py?' on':'')+'" data-act="tpy">拼音 البينيين</button><button class="chip tgl'+(S.ar?' on':'')+'" data-act="tar">الترجمة</button></div>'+
+    '<div>'+rows+'</div>';
+}
+
+/* ---------- dialogue ---------- */
+var playing=false;
+var F={i:0,rev:{}};
+function P(k,d){return window.zhUI&&zhUI.pref?zhUI.pref(k,d):((P.m||{})[k]!==undefined?P.m[k]:d)}
+function setP(k,v){if(window.zhUI&&zhUI.setPref)zhUI.setPref(k,v);else(P.m=P.m||{})[k]=v}
+function renderFocus(){
+  var L=DLG[F.i],sp=SPK[L.who],pyOn=P('dlgPy',0)||F.rev.py===F.i,arOn=P('dlgAr',0)||F.rev.ar===F.i,tn=P('dlgTone',0);
+  var toks=L.tok.map(function(t,j){return t.length===1?'<span class="punc">'+t[0]+'</span>':'<button class="tok" data-act="tok" data-l="'+F.i+'" data-k="'+j+'"><span class="py">'+pyhtml(t[1])+'</span><span class="zh">'+han(t[0],t[1])+'</span></button>'}).join('');
+  var chips=[['py','dlgPy','拼音'],['tone','dlgTone','النغمات'],['ar','dlgAr','الترجمة']].map(function(c){return '<button class="chip tgl'+(P(c[1],0)?' on':'')+'" data-act="fxt" data-t="'+c[0]+'" aria-pressed="'+(P(c[1],0)?'true':'false')+'">'+c[2]+'</button>'}).join('');
+  $('#p-dialogue').innerHTML=
+    '<div class="sec-h"><h2>نصوص الدرس</h2><p>سطر واحد في كل مرة. اضغط السماعة للاستماع، وأظهر البينيين أو الترجمة عند الحاجة.</p></div>'+
+    '<div class="tools"><button class="chip tgl on" data-act="focus" aria-pressed="true">تركيز</button>'+chips+'</div>'+
+    '<div class="fx"><div class="fxtop"><span class="av'+(L.who==='S'?' S':'')+'" lang="zh">'+sp.a+'</span><b>'+sp.n+'</b><span class="cnt"><bdi class="ltr" dir="ltr">'+(F.i+1)+' / '+DLG.length+'</bdi></span></div>'+
+    '<div class="fxcard '+L.who+(pyOn?'':' nopy')+(tn?'':' notone')+'" id="fxcard"><div class="zhline">'+toks+'</div>'+
+      (pyOn?'':'<button class="fxrev" data-act="fxrev" data-w="py">إظهار البينيين</button>')+
+      (arOn?'<div class="arline">'+L.ar+'</div>':'<button class="fxrev" data-act="fxrev" data-w="ar">إظهار الترجمة</button>')+'</div>'+
+    '<div class="fxnav"><button class="btn ghost" data-act="fxprev" aria-label="السطر السابق"'+(F.i?'':' disabled')+'>'+ic('chr',24)+'</button>'+
+      '<button class="btn primary fxplay" data-act="sayline" data-l="'+F.i+'" aria-label="استمع إلى السطر">'+ic('spk',24)+'</button>'+
+      '<button class="btn ghost" data-act="fxnext" aria-label="السطر التالي"'+(F.i<DLG.length-1?'':' disabled')+'>'+ic('chl',24)+'</button></div></div>';
+}
+function cqHtml(t){var out='';if(!window.__cqs){window.__cqs=1;[1,2,3].forEach(function(k){(CQ[k]||[]).forEach(function(c){var ans=c.o[c.a];c.o=shuffle(c.o);c.a=c.o.indexOf(ans)})})}(CQ[t]||[]).forEach(function(c,i){out+='<div class="cq" id="cq'+t+'_'+i+'"><b><span class="han ltr" style="font-size:19px">'+(i+1)+'. '+c.q.zh+'</span><span class="py mut ltr">'+c.q.py+'</span></b><div class="o">'+c.o.map(function(o,j){return '<button class="chip cqo" data-act="cq" data-q="'+t+'" data-i="'+i+'" data-o="'+j+'"><span class="han" style="font-size:18px">'+o.zh+'</span><span class="py mut">'+o.py+'</span></button>'}).join('')+'</div></div>'});return out?'<h3 class="sub-h">问题 · أسئلة</h3>'+out:''}
+function renderDialogue(){
+  if(P('dlgFocus',0)){renderFocus();return}
+  var out='',lastText=0;
+  DLG.forEach(function(L,i){
+    if(L.text!==lastText){if(lastText)out+=cqHtml(lastText);lastText=L.text;out+='<h3 class="sub-h" style="margin-bottom:0">'+TXT[L.text].h+'</h3>'+TXT[L.text].scene}
+    var groups=[];
+    L.tok.forEach(function(t,j){
+      if(t.length===1){if(groups.length)groups[groups.length-1]+='<span class="punc">'+t[0]+'</span>';else groups.push('<span class="punc">'+t[0]+'</span>')}
+      else groups.push('<button class="tok" data-act="tok" data-l="'+i+'" data-k="'+j+'"><span class="py">'+pyhtml(t[1])+'</span><span class="zh">'+han(t[0],t[1])+'</span></button>');
+    });
+    var toks=groups.map(function(g){return '<span class="tg">'+g+'</span>'}).join('');
+    var sp=SPK[L.who];
+    out+='<div class="line '+L.who+'" id="ln'+i+'"><div class="who"><span class="av" lang="zh">'+sp.a+'</span>'+sp.n+spkBtn(L.zh,'sm').replace('data-act="say"','data-act="sayline" data-l="'+i+'"')+'</div>'+
+      '<div class="zhline">'+toks+'</div><div class="arline">'+L.ar+'</div></div>';
+  });
+  out+=cqHtml(lastText);
+  var cx=CLASSX.map(function(c){
+    return '<div class="m">'+spkBtn(c.zh,'sm')+'<div class="t"><span class="z" dir="ltr">'+c.zh+'</span><span class="mut py" dir="ltr">'+c.py+'</span><span>'+c.ar+'</span></div></div>';
+  }).join('');
+  $('#p-dialogue').innerHTML=
+    '<div class="sec-h"><h2>نصوص الدرس</h2><p>اضغط أي كلمة لترى معناها، واضغط السماعة لتسمع الجملة. سمعتَ '+Object.keys(S.heard).length+' من '+DLG.length+' جملة.</p></div>'+
+    '<div class="tools"><button class="btn primary sm" id="playall" data-act="playall">'+ic('play',16)+' تشغيل النصوص كاملة</button>'+
+    '<button class="chip tgl" data-act="focus" aria-pressed="false">تركيز</button><button class="chip tgl'+(S.py?' on':'')+'" data-act="tpy2">拼音</button><button class="chip tgl'+(S.ar?' on':'')+'" data-act="tar2">الترجمة</button></div>'+
+    '<div class="lines'+(S.py?'':' nopy')+(S.ar?'':' noar')+'" id="lines">'+out+'</div>'+
+    
+    (cx?'<h3 class="sub-h">عبارات الصف</h3><div class="qa" style="margin-top:0">'+cx+'</div>':'');
+  syncLines();
+}
+function syncLines(){var l=$('#lines');if(!l)return;l.classList.toggle('nopy',!S.py);l.classList.toggle('noar',!S.ar)}
+function openSheet(tk){
+  $('#sheet').innerHTML='<div class="sheet-in">'+spkBtn(tk[0])+'<div class="sh-main"><div class="sh-zh" dir="ltr">'+han(tk[0],tk[1])+'</div><div class="sh-py" dir="ltr">'+pyhtml(tk[1])+'</div></div><div class="sh-ar">'+tk[2]+'</div><button class="ibtn" data-act="closesheet" aria-label="إغلاق">'+ic('x',16)+'</button></div>';
+  $('#sheet').hidden=false;
+  speak(tk[0]);
+}
+function closeSheet(){var s=$('#sheet');if(s)s.hidden=true}
+function markLine(i){$$('.line').forEach(function(el,j){el.classList.toggle('playing',j===i)})}
+function setPlayBtn(){var b=$('#playall');if(b)b.innerHTML=playing?ic('stop',16)+' إيقاف':ic('play',16)+' تشغيل النصوص كاملة'}
+function stopAll(){playing=false;markLine(-1);setPlayBtn()}
+function playAll(){
+  if(playing){stopSpeech();stopAll();return}
+  if(!TTS.ok){toast('الصوت غير متاح في هذا المتصفح');return}
+  playing=true;setPlayBtn();
+  var i=0;
+  var next=function(){
+    if(!playing||i>=DLG.length){stopAll();checkListener();return}
+    var L=DLG[i];markLine(i);S.heard[i]=1;i++;save();updateProg();
+    speak(L.zh,function(){setTimeout(next,350)},pitchOf(L.who));
+  };
+  next();
+}
+function checkListener(){if(Object.keys(S.heard).length>=DLG.length)award('listener')}
+
+/* ---------- grammar ---------- */
+function renderGrammar(){$('#p-grammar').innerHTML=D.gram}
+
+/* ---------- writing ---------- */
+var W={i:0,strokes:[],cur:null,ghost:true};
+function renderWriting(){
+  var c=CHARS[W.i];
+  var chips=CHARS.map(function(x,i){var wd=D.hw&&S.hw&&S.hw.done&&S.hw.done[x.c];return '<button class="chip tgl'+(i===W.i?' on':'')+(wd?' wdone':'')+'"'+(wd?' aria-label="'+x.c+' (أنجزتَ كتابته)"':'')+' data-act="wch" data-i="'+i+'"><span class="han" style="font-size:24px;line-height:1.2">'+x.c+'</span></button>'}).join('');
+  $('#p-writing').innerHTML=
+    '<div class="sec-h"><h2>تدريب الكتابة</h2><p>اختر حرفاً، ثم اكتبه بإصبعك فوق النموذج الباهت.</p></div>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<div class="winfo"><span class="big han">'+c.c+'</span><div><div class="py" style="font-size:20px">'+c.py+'</div><div>'+c.ar+'</div><div class="mut">من كلمة: <span class="han" dir="ltr">'+esc(c.w)+'</span></div></div>'+spkBtn(c.c)+'</div>'+
+    '<div class="cvwrap"><canvas id="cv" width="640" height="640" aria-label="مساحة الكتابة"></canvas></div>'+
+    '<div class="tools" style="margin-top:14px;justify-content:center"><button class="btn ghost sm" data-act="wundo">تراجع</button><button class="btn ghost sm" data-act="wclear">'+ic('redo',16)+' مسح الكل</button><button class="btn ghost sm" data-act="wghost">'+(W.ghost?'إخفاء النموذج':'إظهار النموذج')+'</button></div>'+
+    '<p class="mut" style="margin-top:12px;text-align:center">قاعدة عامة في ترتيب الخطوط: من الأعلى إلى الأسفل، ومن اليسار إلى اليمين.</p>'+writingExtra();
+  var cv=$('#cv');
+  cv.addEventListener('pointerdown',function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}W.cur=[pt(e)];W.strokes.push(W.cur);drawCanvas()});
+  cv.addEventListener('pointermove',function(e){if(!W.cur)return;W.cur.push(pt(e));drawCanvas()});
+  var end=function(){W.cur=null};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  drawCanvas();
+  if(document.fonts&&document.fonts.load){document.fonts.load('500 64px "Noto Serif SC"',c.c).then(drawCanvas,function(){})}
+  if(D.hw)hwInit();
+}
+function pt(e){var cv=$('#cv'),r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+function drawCanvas(){
+  var cv=$('#cv');if(!cv)return;
+  var ctx=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),w=cv.width,h=cv.height;
+  var col=function(n){return cs.getPropertyValue(n).trim()};
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle=col('--surface');ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle=col('--line');ctx.lineWidth=3;ctx.setLineDash([14,12]);
+  ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.moveTo(0,0);ctx.lineTo(w,h);ctx.moveTo(w,0);ctx.lineTo(0,h);ctx.stroke();
+  ctx.setLineDash([]);
+  if(W.ghost){
+    ctx.globalAlpha=0.16;ctx.fillStyle=col('--fg');
+    ctx.font='500 '+Math.round(w*0.76)+'px "Noto Serif SC","Songti SC","STSong",serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(CHARS[W.i].c,w/2,h/2+h*0.03);
+    ctx.globalAlpha=1;
+  }
+  ctx.strokeStyle=col('--fg');ctx.lineWidth=18;ctx.lineCap='round';ctx.lineJoin='round';
+  W.strokes.forEach(function(s){
+    ctx.beginPath();ctx.moveTo(s[0].x,s[0].y);
+    if(s.length===1)ctx.lineTo(s[0].x+0.1,s[0].y+0.1);
+    for(var i=1;i<s.length;i++)ctx.lineTo(s[i].x,s[i].y);
+    ctx.stroke();
+  });
+}
+
+function writingExtra(){
+  var r=[['من الأعلى إلى الأسفل','上到下','مثل 三 و 二: الخط الأعلى أولاً.'],['من اليسار إلى اليمين','左到右','مثل 你 و 好: الجزء الأيسر أولاً.'],['الأفقي قبل العمودي','先横后竖','مثل 十 و 干: الخط الأفقي أولاً.'],['الوسط قبل الجانبين','先中间后两边','مثل 小 و 水: الخط الأوسط أولاً.'],['من الخارج إلى الداخل ثم الإغلاق','先外后内再封口','مثل 日 و 国: الإطار أولاً ثم الداخل ثم الإغلاق.']];
+  return '<div class="card" style="margin-top:18px"><h3 style="font-size:16px;margin-bottom:6px">قواعد ترتيب الخطوط</h3><div class="qa" style="margin-top:0">'+r.map(function(x){return '<div class="m"><div class="t"><span class="z" dir="ltr">'+x[1]+'</span><span>'+x[0]+'</span><span class="mut">'+x[2]+'</span></div></div>'}).join('')+'</div></div>';
+}
+
+
+/* ---------- practice / quiz ---------- */
+var Q=null;
+var OKM=['أحسنت!','ممتاز!','صحيح!','رائع!'];
+function stars(n,size){var o='';for(var i=1;i<=3;i++)o+='<span class="'+(i<=n?'on':'')+'">'+ic('star',size||16)+'</span>';return '<span class="stars">'+o+'</span>'}
+function renderPractice(){
+  if(Q){renderQ();return}
+  var lvl=Math.floor(S.xp/100)+1,pct=S.xp%100;
+  var bd=window.zhUI&&zhUI.badges?zhUI.badges(badgeList()):'<div class="badges">'+Object.keys(BADGES).map(function(k){return '<div class="badge'+(S.badges[k]?' on':'')+'"><span lang="zh">'+BADGES[k].g+'</span>'+BADGES[k].n+'</div>'}).join('')+'</div>';
+  var info={match:['مطابقة','اربط الكلمة بمعناها'],listen:['استماع','اسمع واختر المعنى'],meaning:['المعنى','اقرأ الكلمة واختر معناها'],tone:['النغمات','اختر النطق الصحيح'],order:['ترتيب الجمل','رتّب كلمات الجملة'],fill:['ملء الفراغ','أكمل الجملة بالكلمة الصحيحة'],lesson:['أسئلة الدرس','أسئلة متنوعة على نص الدرس'],write:['تحدّث واكتب','اكتب جملاً بالصينية بمساعدة نماذج']};
+  if(X.info)Object.keys(X.info).forEach(function(k){info[k]=X.info[k]});
+  var cards=ACTS.map(function(k){return '<button class="act" data-act="start" data-k="'+k+'"><strong>'+info[k][0]+'</strong><small>'+info[k][1]+'</small>'+stars(S.best[k]||0)+'</button>'}).join('');
+  var wn=Object.keys(S.wrong).length;
+  $('#p-practice').innerHTML=
+    '<div class="sec-h"><h2>تمارين الدرس</h2><p>كل إجابة صحيحة تمنحك 10 نقاط.</p></div>'+
+    '<div class="card stats"><div class="xprow"><strong>المستوى '+lvl+'</strong><div class="xpbar"><i style="width:'+pct+'%"></i></div><span class="cnt">'+S.xp+' XP</span></div>'+bd+'</div>'+
+    '<h3 class="sub-h">اختر نشاطاً</h3>'+
+    '<div class="acts">'+lvCard()+'<button class="act feat" data-act="start" data-k="all"><strong>الاختبار الشامل</strong><small>'+build('all').length+' سؤالاً من كل الأنواع</small>'+(S.best.all?stars(S.best.all,16):'')+'</button>'+cards+
+    (wn?'<button class="act" data-act="start" data-k="review"><strong>مراجعة أخطائي</strong><small>'+wn+' كلمة تحتاج مراجعة</small></button>':'')+'</div>';
+}
+function fbWord(w){return '<div class="fw"><span class="han ltr" style="font-size:24px">'+han(w.zh,w.py)+'</span><span class="py ltr">'+pyhtml(w.py)+'</span><span>= '+w.ar+'</span>'+spkBtn(w.zh,'sm')+'</div>'}
+function fbSent(s){return '<div class="fw"><span class="han ltr" style="font-size:24px">'+esc(s.zh)+'</span>'+spkBtn(s.zh,'sm')+'</div><div class="py mut ltr">'+s.py+'</div><div>'+s.ar+'</div>'}
+function qMeaning(w){
+  var o=shuffle([w].concat(pick(VOCAB.filter(function(v){return v!==w}),3)));
+  return {type:'mc',wid:[VOCAB.indexOf(w)],prompt:'<div class="bigzh" dir="ltr">'+han(w.zh,w.py)+'</div><div class="mut">ما معنى هذه الكلمة؟</div>',
+    opts:o.map(function(x){return {html:x.ar,ok:x===w}}),fb:fbWord(w)};
+}
+function qListen(w){
+  var o=shuffle([w].concat(pick(VOCAB.filter(function(v){return v!==w}),3)));
+  return {type:'mc',wid:[VOCAB.indexOf(w)],audio:w.zh,prompt:spkBtn(w.zh,'big')+'<div class="mut">استمع ثم اختر المعنى</div>',
+    opts:o.map(function(x){return {html:x.ar,ok:x===w}}),fb:fbWord(w)};
+}
+function qTone(w){
+  var o=shuffle(toneVariants(w.py));
+  return {type:'mc',wid:[VOCAB.indexOf(w)],prompt:'<div class="bigzh" dir="ltr">'+esc(w.zh)+'</div><div class="mut">اختر النطق الصحيح بالنغمات</div>',
+    opts:o.map(function(v){return {html:'<span class="pyopt ltr">'+v.replace(/ /g,'')+'</span>',ok:v===w.py}}),fb:fbWord(w)};
+}
+function qOrder(s){return {type:'order',s:s,wid:s.tokens.map(vid).filter(function(i){return i>=0})}}
+function qFill(f){return {type:'fill',f:f,wid:[vid(f.ans)].filter(function(i){return i>=0})}}
+function qMatch(n){return {type:'match',words:pick(VOCAB,n||5)}}
+function rnd(n){return Math.floor(Math.random()*n)}
+function qRead(kind){
+  var arr=kind==='num'?NUMS:AMTS;
+  var f=arr[rnd(arr.length)];
+  var wrong=shuffle(arr.filter(function(o){return o!==f})).slice(0,3);
+  var opts=shuffle([f].concat(wrong));
+  return {type:'mc',wid:[],
+    prompt:'<div class="han ltr" style="font-size:34px;font-weight:700">'+f[0]+'</div><div class="mut">'+(kind==='num'?'كيف يُقرأ هذا الرقم بالصينية؟':'كيف يُقرأ هذا المبلغ بالصينية؟')+'</div>',
+    opts:opts.map(function(o){return {html:'<span class="han ltr" style="font-size:19px">'+o[1]+'</span> <span class="py ltr mut">'+o[2]+'</span>',ok:o===f}}),
+    fb:'<div class="fw"><span class="han ltr" style="font-size:22px">'+f[0]+' = '+f[1]+'</span>'+spkBtn(f[1],'sm')+'</div><div class="py mut ltr">'+f[2]+'</div>'};
+}
+function qNum(){return qRead('num')}
+function qMoney(){return qRead('money')}
+function qPic(w){
+  var pool=PICQ.map(function(z){return VOCAB[vid(z)]}).filter(function(v){return v!==w});
+  var o=shuffle([w].concat(pick(pool,3)));
+  return {type:'mc',wid:[VOCAB.indexOf(w)],
+    prompt:'<div class="picbig">'+picHtml(w.zh)+'</div><div class="mut">ما الكلمة المناسبة للصورة؟</div>',
+    opts:o.map(function(x){return {html:'<span class="han ltr" style="font-size:24px">'+esc(x.zh)+'</span> <span class="py ltr mut">'+x.py.replace(/ /g,'')+'</span>',ok:x===w}}),
+    fb:fbWord(w)};
+}
+function picW(z){return qPic(VOCAB[vid(z)])}
+function cloneQ(q){return JSON.parse(JSON.stringify(q))}
+function fromSpec(sp){var q=cloneQ(sp);if(q.type==='mc'&&q.sp){q.audio=q.sp;q.prompt=q.prompt.replace('@@SPK@@',spkBtn(q.sp,'big'))}if(q.type==='mc'&&!q.fix)q.opts=shuffle(q.opts);return q}
+window.__q=function(){return Q};
+function build(kind){
+  var LQ=D.lq||[];
+  if(X.build){var xr=X.build(kind);if(xr)return xr}
+  switch(kind){
+    case 'match':return [qMatch(5),qMatch(5),qMatch(5)];
+    case 'listen':return pick(VOCAB,Math.min(5,VOCAB.length)).map(qListen);
+    case 'meaning':return pick(VOCAB,Math.min(5,VOCAB.length)).map(qMeaning);
+    case 'tone':return pick(VOCAB,Math.min(5,VOCAB.length)).map(qTone);
+    case 'order':return pick(SENT,Math.min(4,SENT.length)).map(qOrder);
+    case 'fill':return pick(FILL,Math.min(5,FILL.length)).map(qFill);
+    case 'lesson':return LQ.map(fromSpec);
+    case 'all':return [qMatch(5)].concat(pick(VOCAB,2).map(qListen),pick(VOCAB,2).map(qMeaning),pick(VOCAB,2).map(qTone),SENT.length?pick(SENT,Math.min(2,SENT.length)).map(qOrder):[],FILL.length?pick(FILL,Math.min(2,FILL.length)).map(qFill):[],pick(LQ,Math.min(3,LQ.length)).map(fromSpec));
+    case 'review':return pick(Object.keys(S.wrong).map(function(i){return VOCAB[+i]}).filter(Boolean),8).map(function(w,i){return i%2?qListen(w):qMeaning(w)});
+  }
+  return [];
+}
+
+/* ---------- write & speak ---------- */
+function ccount(v){return v.replace(/\s/g,'').length}
+function renderWrite(){
+  S.txt=S.txt||{};
+  $('#p-practice').innerHTML='<div class="qtop"><button class="btn ghost sm" data-act="qexit">رجوع</button><strong>تحدّث واكتب</strong></div>'+
+  D.disc.map(function(d,i){var ms=d.model.split('｜');
+    return '<section class="card wr" data-wd="'+i+'" style="margin-bottom:12px"><div class="qprompt" style="justify-items:start;text-align:start"><div class="han ltr" style="font-size:22px">'+(i+1)+'. '+esc(d.q)+'</div><div class="mut">'+esc(d.ar)+'</div></div>'+
+    '<div class="chips">'+d.frames.map(function(f,k){return '<button class="chip" data-act="wfr" data-d="'+i+'" data-k="'+k+'"><span class="han" style="font-size:17px">'+esc(f)+'</span></button>'}).join('')+'</div>'+
+    '<textarea data-wta="'+i+'" lang="zh" placeholder="اكتب إجابتك بالصينية…" aria-label="إجابتك"></textarea>'+
+    '<div class="mut" style="margin:6px 0"><span data-wcc="'+i+'">0</span> / '+D.minc+' حرفاً · الكلمات المقترحة:</div><div class="us">'+d.use.map(function(u){return '<span data-wu="'+esc(u)+'">'+esc(u)+'</span>'}).join('')+'</div>'+
+    '<details class="md"><summary>نموذج إجابة</summary><div class="han ltr" style="font-size:20px;margin-top:8px">'+esc(ms[0])+'</div><div class="mut">'+esc(ms[1]||'')+'</div><button class="btn ghost sm" data-act="wsay" data-d="'+i+'" style="margin-top:8px">'+ic('spk',16)+' استمع</button></details></section>'}).join('');
+  D.disc.forEach(function(d,i){var ta=$('[data-wta="'+i+'"]');ta.value=S.txt[i]||'';wchk(i)});
+}
+function wchk(i){var ta=$('[data-wta="'+i+'"]'),el=$('[data-wd="'+i+'"]');if(!ta)return;var v=ta.value,n=ccount(v);$('[data-wcc="'+i+'"]').textContent=n;
+  $$('[data-wu]',el).forEach(function(s){s.classList.toggle('on',v.indexOf(s.dataset.wu)>-1)});
+  S.wdone=S.wdone||{};
+  if(n>=D.minc&&!S.wdone[i]){S.wdone[i]=1;S.xp+=20;toast('أحسنت! +20 نقطة')}
+  var dn=Object.keys(S.wdone).length;S.best.write=dn>=D.disc.length?3:(dn?2:0);save();updateProg()}
+function startQuiz(kind){
+  if(kind==='write'){renderWrite();return}
+  var list=build(kind);
+  if(!list.length){toast('لا توجد أسئلة الآن');return}
+  Q={kind:kind,list:list,i:0,score:0,gain:0,fin:false};
+  renderQ();
+}
+function qShell(){
+  $('#p-practice').innerHTML=
+    '<div class="qtop"><button class="btn ghost sm" data-act="qexit">خروج</button><div class="qbar"><i id="qprog"></i></div><span class="cnt" id="qcount"></span></div>'+
+    '<div id="lvbar"></div><div id="qbody"></div><div id="qfb"></div><button class="btn primary wide" id="qnext" data-act="qnext" hidden>التالي</button>';
+}
+function renderQ(){
+  if(!$('#qbody'))qShell();
+  var q=Q.list[Q.i];
+  Q.fin=false;
+  $('#qprog').style.width=(Q.i/Q.list.length*100)+'%';
+  $('#qcount').textContent=(Q.i+1)+' / '+Q.list.length;
+  $('#lvbar').innerHTML=Q.lv?lvBarHtml():'';
+  $('#qfb').innerHTML='';$('#qnext').hidden=true;
+  R[q.type](q,$('#qbody'));
+}
+var R={};
+R.mc=function(q,b){
+  b.innerHTML='<div class="qprompt">'+q.prompt+'</div><div class="opts">'+q.opts.map(function(o,i){return '<button class="opt" data-act="opt" data-i="'+i+'">'+o.html+'</button>'}).join('')+'</div>';
+  if(q.audio)setTimeout(function(){speak(q.audio)},200);
+};
+R.order=function(q,b){q.picked=[];q.pool=shuffle(q.s.tokens.map(function(t,i){return {t:t,i:i}}));q.done=false;drawOrder(q,b)};
+function chipHtml(p,act){var py=TOKPY[p.t]||'';return '<button class="chip'+(act==='unpick'?' pick':'')+'" data-act="'+act+'" data-i="'+p.i+'">'+(S.py&&py?'<span class="py">'+py.replace(/ /g,'')+'</span>':'')+'<span class="zh">'+p.t+'</span></button>'}
+function drawOrder(q,b){
+  var left=q.pool.filter(function(p){return q.picked.indexOf(p)<0});
+  b.innerHTML='<div class="qprompt"><span class="mut">رتّب الجملة الصينية</span><div class="ar-s">'+q.s.ar+'</div></div>'+
+    '<div class="slot">'+(q.picked.length?q.picked.map(function(p){return chipHtml(p,'unpick')}).join(''):'<span class="ph">اضغط الكلمات بالترتيب الصحيح</span>')+'</div>'+
+    '<div class="pool">'+left.map(function(p){return chipHtml(p,'pick')}).join('')+'</div>'+
+    '<div class="tools" style="margin:8px 0;justify-content:center"><button class="btn ghost sm" data-act="unpicklast"'+(q.picked.length?'':' disabled')+'>تراجع</button><button class="btn ghost sm" data-act="unpickall"'+(q.picked.length?'':' disabled')+'>مسح الكل</button></div>'+
+    '<button class="btn primary wide" data-act="checkorder"'+(left.length?' disabled':'')+'>تحقّق</button>';
+}
+R.fill=function(q,b){
+  var opts=shuffle(q.f.opts);
+  b.innerHTML='<div class="qprompt"><span class="mut">أكمل الجملة</span><div class="ar-s">'+q.f.ar+'</div><div class="fillsent">'+esc(q.f.pre)+'<span class="blank" id="blank">&nbsp;</span>'+esc(q.f.post)+'</div></div>'+
+    '<div class="pool">'+opts.map(function(o){return '<button class="chip" data-act="fill" data-o="'+esc(o)+'"><span class="zh">'+o+'</span></button>'}).join('')+'</div>';
+};
+R.match=function(q,b){
+  q.sel=null;q.done={};q.err=0;q.errIds={};
+  q.left=shuffle(q.words);q.right=shuffle(q.words);
+  b.innerHTML='<div class="qprompt"><span class="mut">اربط كل كلمة صينية بمعناها العربي</span></div><div class="mrow">'+
+    '<div class="mcol" dir="ltr">'+q.left.map(function(w){return '<button class="mi" data-act="ml" data-i="'+q.words.indexOf(w)+'"><span class="zh">'+esc(w.zh)+'</span><span class="py">'+(S.py?w.py.replace(/ /g,''):'')+'</span></button>'}).join('')+'</div>'+
+    '<div class="mcol">'+q.right.map(function(w){return '<button class="mi" data-act="mr" data-i="'+q.words.indexOf(w)+'">'+w.ar+'</button>'}).join('')+'</div></div>';
+};
+function finishQ(ok,wids,extra,part){
+  /* part (optional): partial credit for typed answers, e.g. {score:.5,xp:5,cls:'close',msg:'...'}; with ok===true it only lowers the points (hint used) */
+  if(Q.fin)return;Q.fin=true;
+  if(!ok)(wids||[]).forEach(function(i){(Q.miss=Q.miss||{})[i]=1});
+  var sc=ok?1:(part?part.score:0),xp=ok?(part&&part.xp!=null?part.xp:10):(part?part.xp:0);
+  if(sc>0){Q.score+=sc;S.xp+=xp;Q.gain+=xp}
+  if(ok){(wids||[]).forEach(function(i){if(S.wrong[i]){S.wrong[i]--;if(S.wrong[i]<=0)delete S.wrong[i]}})}
+  else if(!part){(wids||[]).forEach(function(i){S.wrong[i]=(S.wrong[i]||0)+1})}
+  if(Q.lv&&Q.lv!=='r'&&sc<1&&LV){var mq=Q.list[Q.i];if(mq&&mq.src)LV.miss[Q.lv].push(mq.src)}
+  save();
+  if(window.zhUI&&zhUI.play)zhUI.play(ok||(part&&part.score>=.5)?'ok':'no');
+  $('#qfb').innerHTML='<div class="fb '+(ok?'good':(part&&part.cls)||'bad')+'"><strong>'+(ok?OKM[Math.floor(Math.random()*OKM.length)]:(part&&part.msg)||'ليست الإجابة الصحيحة')+'</strong>'+(extra||'')+'</div>';
+  var nb=$('#qnext');nb.textContent=(Q.i===Q.list.length-1)?'عرض النتيجة':'التالي';nb.hidden=false;
+  try{nb.scrollIntoView({block:'nearest'})}catch(e){}
+}
+function endQuiz(){
+  if(Q&&Q.lv){lvDone();return}
+  var n=Q.list.length,pct=Math.round(Q.score/n*100),st=pct>=90?3:(pct>=60?2:1),kind=Q.kind;
+  var before=Math.floor((S.xp-Q.gain)/100)+1,after=Math.floor(S.xp/100)+1;
+  if(kind!=='review')S.best[kind]=Math.max(S.best[kind]||0,st);
+  award('first');
+  if(pct===100)award('perfect');
+  if(kind==='all'&&pct>=80)award('master');
+  save();updateProg();
+  var msg=pct>=90?'ممتاز! أتقنتَ هذا الجزء':(pct>=60?'جيد، راجع الأخطاء وأعد المحاولة':'تحتاج إلى مراجعة، ارجع إلى البطاقات والحوار');
+  var starsHtml='<div class="stars">'+[1,2,3].map(function(i){return '<span class="'+(i<=st?'on':'')+'">'+ic('star',44)+'</span>'}).join('')+'</div>';
+  var missed=Object.keys(Q.miss||{}).map(Number).filter(function(i){return VOCAB[i]}),nbs=NEWB.splice(0);LASTMISS=missed;
+  if(window.zhUI&&zhUI.play&&!nbs.length&&st>=2)zhUI.play('done');   /* a new badge plays its own flourish (zhUI.stamp) */
+  if(window.zhUI&&zhUI.summary){
+    var nx=document.querySelector('.zh-lnav .zh-next'),nxb=nx&&nx.querySelector('b');
+    $('#p-practice').innerHTML=zhUI.summary({starsHtml:starsHtml,msg:msg,score:Q.score,n:n,pct:pct,gain:Q.gain,level:after>before?after:0,
+      newBadges:nbs.map(function(k){return BADGES[k]}),missedHtml:missed.map(function(i){return fbWord(VOCAB[i])}).join(''),badgesHtml:zhUI.badges(badgeList(nbs)),retryKind:kind,
+      next:nx?{href:nx.getAttribute('href'),label:(nxb?nxb.textContent:'الدرس التالي')}:null});
+  }else{
+    $('#p-practice').innerHTML='<div class="res"><div class="stars">'+[1,2,3].map(function(i){return '<span class="'+(i<=st?'on':'')+'">'+ic('star',44)+'</span>'}).join('')+'</div>'+
+      '<h3>'+msg+'</h3><div class="sc">'+Q.score+' / '+n+'</div><p class="mut">كسبتَ '+Q.gain+' نقطة'+(after>before?' · وصلتَ إلى المستوى '+after:'')+'</p>'+
+      '<div class="tools" style="justify-content:center"><button class="btn primary" data-act="start" data-k="'+kind+'">'+ic('redo',18)+' أعد المحاولة</button><button class="btn ghost" data-act="qexit">كل التمارين</button></div></div>';
+}
+  Q=null;
+  if(after>before)toast('مستوى جديد: '+after);
+}
+
+/* ---------- levels challenge: 3 levels x 8 questions, typed answers on the hard level ----------
+   Needs D.lv (banks from build3.lv_banks) and window.zhUI (zh-ui.js) for tolerant pinyin grading; without them the
+   practice tab shows no levels card and everything else works as before. */
+if(!S.lv)S.lv={passed:{},best:{}};
+var LV=null,LVLEN=8;
+var LVN={1:['سهل','اختيار من متعدد · مطابقة · صح أم خطأ'],2:['متوسط','ترتيب الجمل · إكمال الجملة · استماع'],3:['صعب','كتابة البينيين · الحروف الصينية · الجمل']};
+function lvOk(){return !!(D.lv&&window.zhUI)}
+function lvNeed(){return Math.ceil(LVLEN*((D.lv&&D.lv.pass)||0.75))}
+function lvCard(){
+  if(!lvOk())return '';
+  var p=[1,2,3].filter(function(n){return S.lv.passed[n]}).length;
+  return '<button class="act feat lvfeat" data-act="lvhub"><strong>التحدي بالمستويات</strong><small>'+(LVLEN*3)+' سؤالاً في ثلاثة مستويات: سهل، متوسط، صعب (مع الكتابة)</small>'+(p?stars(p,16):'')+'</button>';
+}
+function qTF(t){
+  var w=t.w==null?null:VOCAB[t.w];
+  return {type:'mc',fix:1,wid:t.w==null?[]:[t.w],
+    prompt:'<div class="bigzh" dir="ltr">'+han(t.zh,t.py)+'</div><div class="mut">هل معنى هذه الكلمة «'+esc(t.ar)+'»؟</div>',
+    opts:[{html:'صح',ok:!!t.a},{html:'خطأ',ok:!t.a}],fb:fbWord(w||{zh:t.zh,py:t.py,ar:t.ar})};
+}
+function qTyPy(t){return {type:'type',mode:'py',wid:[t.w],ans:t.py,say:t.zh,
+  prompt:'<div class="bigzh" dir="ltr">'+esc(t.zh)+'</div><div class="ar-s">'+esc(t.ar)+'</div>',lab:'اكتب البينيين مع النغمات (مثل ni3 hao3 أو nǐ hǎo)',
+  fbh:fbWord({zh:t.zh,py:t.py,ar:t.ar})}}
+function qTyZh(t){return {type:'type',mode:'zh',wid:[t.w],ans:t.ans,py:t.py,say:t.ans,
+  prompt:'<div class="py ltr tyl">'+esc(t.py)+'</div><div class="ar-s">'+esc(t.ar)+'</div>',lab:'اكتب الكلمة بالحروف الصينية',
+  fbh:fbWord({zh:t.ans,py:t.py,ar:t.ar})}}
+function qTySent(t){return {type:'type',mode:'sent',wid:t.w==null?[]:[t.w],ans:t.ans,py:t.py||'',say:t.ans,
+  prompt:'<div class="ar-s">'+esc(t.ar)+'</div>',lab:'اكتب الجملة بالصينية',fbh:fbSent({zh:t.ans,py:t.py||'',ar:t.ar})}}
+function qTyCloze(t){var full=t.pre+t.ans+t.post;return {type:'type',mode:'cloze',wid:[vid(t.ans)].filter(function(i){return i>=0}),ans:t.ans,py:TOKPY[t.ans]||'',say:full,
+  prompt:'<div class="ar-s">'+esc(t.ar)+'</div><div class="fillsent">'+esc(t.pre)+'<span class="blank">&nbsp;</span>'+esc(t.post)+'</div>',lab:'اكتب الكلمة الناقصة بالحروف الصينية',
+  fbh:fbSent({zh:full,py:t.py||'',ar:t.ar})}}
+function levelQs(n){
+  var B=D.lv,lq=(D.lq||[]).filter(function(x){return x.type==='mc'&&!x.sp});
+  if(n===1){var lqn=Math.min(2,lq.length);   /* hand-built lessons have no lesson questions: top up with true/false so a level always has 8 */
+    return shuffle([qMatch(5)].concat(pick(VOCAB,3).map(qMeaning),pick(B.tf,2+2-lqn).map(qTF),pick(lq,lqn).map(fromSpec)))}
+  if(n===2)return shuffle(pick(SENT,3).map(qOrder).concat(pick(FILL,3).map(qFill),pick(VOCAB,2).map(qListen)));
+  return pick(B.py,2).map(qTyPy).concat(pick(B.zh,2).map(qTyZh),pick(B.cloze,2).map(qTyCloze),pick(B.sent,2).map(qTySent));
+}
+function beginLevel(n){
+  if(!LV)LV={miss:{}};
+  LV.n=n;
+  var list=levelQs(n);list.forEach(function(q){q.src=Object.assign({},q);q.src.src=null});
+  LV.miss[n]=[];
+  Q={kind:'lv',lv:n,list:list,i:0,score:0,gain:0,fin:false};renderQ();
+}
+function lvMissed(){var o=[];if(LV)Object.keys(LV.miss).forEach(function(k){o=o.concat(LV.miss[k])});return o}
+function lvBarHtml(){
+  var cur=Q&&Q.lv;
+  var segs=[1,2,3].map(function(n){return '<span class="'+(cur===n?'cur':(S.lv.passed[n]?'done':''))+'">'+n+' · '+LVN[n][0]+'</span>'}).join('');
+  if(cur==='r')segs+='<span class="cur">مراجعة الأخطاء</span>';
+  return '<div class="lvbar" role="group" aria-label="مستويات التحدي">'+segs+'</div>';
+}
+function lvRec(){for(var n=1;n<=3;n++)if(!S.lv.passed[n])return n;return 0}   /* the recommended next level: the first one not passed yet (0 = all passed) */
+function renderLevels(){
+  /* No locking, ever: every level is open from the start. Reaching the pass rate only marks the level and recommends the next one. */
+  var rec=lvRec();
+  var cards=[1,2,3].map(function(n){
+    var pass=!!S.lv.passed[n],best=S.lv.best[n],isRec=n===rec;
+    var badge=pass?'<span class="tag">'+ic('check',14)+' اجتزته</span>':(isRec?'<span class="tag">المقترح التالي</span>':'');
+    return '<section class="card lvc'+(isRec?' rec':'')+'"><div class="lvh"><strong>المستوى '+n+' · '+LVN[n][0]+'</strong>'+badge+'</div>'+
+      '<p class="mut">'+LVN[n][1]+'</p><div class="mut">'+LVLEN+' أسئلة · علامة «اجتزته» عند '+lvNeed()+' أو أكثر'+(best!=null?' · أفضل نتيجة: '+(Math.round(best*2)/2)+' / '+LVLEN:'')+'</div>'+
+      '<button class="btn '+(isRec?'primary':'ghost')+' sm" data-act="lvstart" data-n="'+n+'" style="margin-top:8px">'+(pass?'أعد المستوى':'ابدأ')+'</button></section>';
+  }).join('');
+  $('#p-practice').innerHTML='<div class="qtop"><button class="btn ghost sm" data-act="qexit">رجوع</button><strong>التحدي بالمستويات</strong></div>'+
+    '<p class="mut" style="margin-bottom:6px">'+(LVLEN*3)+' سؤالاً في ثلاثة مستويات، وكلها مفتوحة دائماً: ابدأ من أي مستوى. عندما تحصل على '+lvNeed()+' من '+LVLEN+' أو أكثر تظهر علامة «اجتزته» ويُقترح عليك المستوى التالي، لكن لا شيء يُغلق. الأسئلة التي أخطأتَ فيها تُعاد في جولة مراجعة. في المستوى الصعب تكتب إجاباتك بنفسك، والتلميح يخصم نقاطاً.</p>'+cards;
+}
+function lvRes(pct,msg,body,btns){
+  var st=pct>=90?3:(pct>=60?2:1);
+  return '<div class="res"><div class="stars">'+[1,2,3].map(function(i){return '<span class="'+(i<=st?'on':'')+'">'+ic('star',44)+'</span>'}).join('')+'</div><h3>'+msg+'</h3>'+body+
+    '<div class="tools" style="justify-content:center;flex-wrap:wrap">'+btns.map(function(b){return '<button class="btn '+(b[2]?'primary':'ghost')+'" data-act="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div></div>';
+}
+function lvDone(){
+  var n=Q.lv,sc=Q.score,len=Q.list.length,gain=Q.gain,pct=Math.round(sc/len*100),half=function(x){return Math.round(x*2)/2},html;
+  if(n==='r'){
+    html=lvRes(pct,'انتهت جولة المراجعة','<div class="sc">'+half(sc)+' / '+len+'</div><p class="mut">كسبتَ '+gain+' نقطة</p>',[['lvhub','كل المستويات',1],['qexit','كل التمارين',0]]);
+  }else{
+    var need=lvNeed(),pass=sc>=need;
+    S.lv.best[n]=Math.max(S.lv.best[n]||0,sc);if(pass){S.lv.passed[n]=true;if(window.zhUI&&zhUI.play)zhUI.play('done')}
+    award('first');save();updateProg();
+    var miss=lvMissed().length,btns=[];
+    if(!pass)btns.push(['lvretry','أعد المستوى '+n,1]);
+    if(n<3)btns.push(['lvnext','المستوى '+(n+1),pass?1:0]);          /* never blocked: recommended (red) when passed, still available when not */
+    if(miss)btns.push(['lvreview','راجع أخطاءك ('+miss+')',pass&&n===3?1:0]);
+    btns.push(['lvhub','كل المستويات',0]);
+    html=lvRes(pct,pass?(n<3?'اجتزتَ المستوى '+n+'!':'أتممتَ التحدي كله!'):'لم تصل إلى '+need+' من '+len+' بعد',
+      '<div class="sc">'+half(sc)+' / '+len+'</div><p class="mut">'+(pass?'':'علامة «اجتزته» عند '+need+' من '+len+'. أعد المستوى متى شئت، أو انتقل إلى أي مستوى · ')+'كسبتَ '+gain+' نقطة</p>',btns);
+  }
+  $('#p-practice').innerHTML=html;Q=null;
+}
+/* typed answers: pinyin accepts nǐ hǎo = ni3hao3 (window.zhUI.normPinyin); characters ignore spaces and punctuation */
+function zhOnly(x){return (String(x).match(/[㐀-鿿豈-﫿]/g)||[]).join('')}
+function lcsLen(a,b){var p=[],i,j,prev,tmp;for(j=0;j<=b.length;j++)p[j]=0;for(i=1;i<=a.length;i++){prev=0;for(j=1;j<=b.length;j++){tmp=p[j];p[j]=a.charAt(i-1)===b.charAt(j-1)?prev+1:Math.max(p[j],p[j-1]);prev=tmp}}return p[b.length]}
+function gradeTyped(q,val){
+  var Z=window.zhUI;
+  if(q.mode==='py'){
+    var a=Z.normPinyin(val),b=Z.normPinyin(q.ans);
+    if(a===b)return {res:'ok'};
+    var la=a.replace(/[1-4]/g,''),lb=b.replace(/[1-4]/g,'');
+    if(la&&la===lb)return {res:'close',msg:/[1-4āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/i.test(val)?'الأصوات صحيحة، لكن إحدى النغمات غير صحيحة.':'الأصوات صحيحة، لكن أضف النغمات (مثل ni3 أو nǐ).'};
+    return {res:'bad'};
+  }
+  var t=zhOnly(val),ans=zhOnly(q.ans);
+  if(t&&t===ans)return {res:'ok'};
+  if(!t){
+    if(q.py&&Z.normPinyin(val)===Z.normPinyin(q.py))return {res:'close',msg:'البينيين صحيح، لكن المطلوب الحروف الصينية. فعّل لوحة المفاتيح الصينية في جهازك.'};
+    return {res:'bad'};
+  }
+  if(q.mode==='sent'&&lcsLen(t,ans)/Math.max(t.length,ans.length)>=0.8)return {res:'close',msg:'قريب جداً من الجملة الصحيحة.'};
+  return {res:'bad'};
+}
+R.type=function(q,b){
+  b.innerHTML='<div class="qprompt">'+q.prompt+'<div class="mut">'+q.lab+'</div></div>'+
+    '<input class="tin" data-tin type="text" dir="ltr" lang="'+(q.mode==='py'?'en':'zh-CN')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="إجابتك">'+
+    '<div id="thint" class="mut thint" aria-live="polite"></div>'+
+    '<div class="tools" style="margin-top:12px;justify-content:center"><button class="btn ghost sm" data-act="thint">تلميح (−5)</button><button class="btn primary" data-act="tcheck">تحقّق</button></div>';
+  setTimeout(function(){var i=$('[data-tin]');if(i)i.focus()},60);
+};
+
+/* ---------- stroke order with Hanzi Writer (D.hw = the lesson opts in) ----------
+   Library and stroke data are vendored in vendor/hanzi-writer/ (no external request) and loaded only when the Writing tab opens.
+   If the library or the data of this character fails to load, nothing changes: the free-drawing canvas stays as before. */
+var HW={state:0,cbs:[],w:null,mode:'hw',m:'model',anim:false,complete:false,next:0,miss:0,cache:{}};   /* mode = stroke order / free drawing; m = model / watch / write */
+var HWDIR='vendor/hanzi-writer/';
+function hwHex(c){return c.codePointAt(0).toString(16)}
+function hwAlpha(col,a){var m=/^#([0-9a-f]{6})$/i.exec(col);if(!m)return col;var n=parseInt(m[1],16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function hwLib(cb){
+  if(HW.state===2){cb(true);return}
+  if(HW.state===-1){cb(false);return}
+  HW.cbs.push(cb);if(HW.state===1)return;HW.state=1;
+  var el=document.createElement('script');el.src=HWDIR+'hanzi-writer.min.js';
+  var done=function(ok){HW.state=ok&&window.HanziWriter?2:-1;HW.cbs.splice(0).forEach(function(f){f(HW.state===2)})};
+  el.onload=function(){done(true)};el.onerror=function(){done(false)};
+  document.head.appendChild(el);
+}
+function hwLoader(ch,onLoad,onError){
+  if(HW.cache[ch]){onLoad(HW.cache[ch]);return}
+  if(!window.fetch){onError();return}
+  fetch(HWDIR+'data/'+hwHex(ch)+'.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){HW.cache[ch]=d;onLoad(d)},function(e){onError(e)});
+}
+function hwMsg(t){var e=$('#hwmsg');if(e)e.textContent=t}
+function hwStop(){try{if(HW.w)HW.w.cancelQuiz()}catch(e){}HW.w=null}
+function hwShow(m){
+  var hb=$('#hwbox'),fb=$('#freebox');if(!hb||!fb)return;
+  hb.hidden=(m!=='hw');fb.hidden=(m==='hw');
+  $$('#hwswitch [data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});
+  if(m==='free')drawCanvas();
+}
+function hwWrap(){   /* wrap the existing canvas + its buttons (unchanged) and add the switch and the stroke-order box next to them */
+  var cw=$('#p-writing .cvwrap');if(!cw||$('#freebox'))return;
+  var tl=cw.nextElementSibling,fb=document.createElement('div');fb.id='freebox';
+  cw.parentNode.insertBefore(fb,cw);fb.appendChild(cw);if(tl&&tl.classList.contains('tools'))fb.appendChild(tl);
+  var sw=document.createElement('div');sw.id='hwswitch';sw.className='hwseg';sw.hidden=true;
+  sw.innerHTML='<button class="chip tgl" data-act="hwmode" data-m="hw">ترتيب الخطوط</button><button class="chip tgl" data-act="hwmode" data-m="free">رسم حر</button>';
+  var bx=document.createElement('div');bx.id='hwbox';bx.className='hwbox';bx.hidden=true;
+  bx.innerHTML='<div id="hwt" dir="ltr"></div><div id="hwmsg" class="mut hwmsg" role="status" aria-live="polite"></div>'+
+    '<div class="tools hwmodes" role="group" aria-label="وضع التدريب" style="justify-content:center"><button class="btn ghost sm" data-act="hwanim" aria-pressed="false">شاهد الكتابة</button><button class="btn ghost sm" data-act="hwquiz" aria-pressed="false">اكتب بنفسك</button><button class="btn primary sm" data-act="hwmodel" aria-pressed="true">إظهار النموذج</button></div>'+
+    '<div class="tools" style="justify-content:center"><button class="btn ghost sm" data-act="hwhint">تلميح</button><button class="btn ghost sm" data-act="hwreset">من جديد</button><button class="btn ghost sm" data-act="hwoutline" aria-pressed="true">الإطار الباهت</button></div>';
+  fb.parentNode.insertBefore(sw,fb);fb.parentNode.insertBefore(bx,fb);
+}
+function hwMount(c){
+  var host=$('#hwt');if(!host||!HW.cache[c])return;
+  host.innerHTML='';
+  var cs=getComputedStyle(document.documentElement),fg=cs.getPropertyValue('--fg').trim(),ac=cs.getPropertyValue('--accent').trim();
+  var size=Math.max(200,Math.min(340,host.clientWidth||300));
+  try{
+    HW.w=HanziWriter.create(host,c,{width:size,height:size,padding:14,strokeColor:fg,outlineColor:hwAlpha(fg,0.18),highlightColor:ac,drawingColor:fg,
+      drawingWidth:Math.round(size/14),showOutline:!!W.ghost,showCharacter:true,strokeAnimationSpeed:1.1,delayBetweenStrokes:250,charDataLoader:hwLoader});
+  }catch(e){HW.w=null;var sw=$('#hwswitch');if(sw)sw.hidden=true;hwShow('free');return}
+  HW.next=0;HW.miss=0;HW.m='model';HW.anim=false;HW.complete=false;hwUi();
+  hwMsg('عدد خطوط هذا الحرف: '+HW.cache[c].strokes.length+'. اضغط «شاهد الكتابة» ثم «اكتب بنفسك».');
+}
+function hwInit(){
+  if(!D.hw||location.protocol==='file:')return;   /* stroke data is loaded with fetch(): impossible from file://, so do not try (the canvas stays, nothing is logged) */
+  hwStop();hwWrap();
+  var c=CHARS[W.i].c;
+  hwLib(function(ok){
+    if(!ok||!$('#hwbox'))return;                        /* library missing: the canvas stays */
+    hwLoader(c,function(){
+      if(!$('#hwbox')||CHARS[W.i].c!==c)return;
+      $('#hwswitch').hidden=false;
+      if(HW.mode==='free'){hwShow('free');return}
+      hwShow('hw');hwMount(c);
+    },function(){});                                     /* no data for this character: the canvas stays */
+  });
+}
+/* keeps the buttons in sync: exactly one mode button is red (aria-pressed) = the current mode; the hint is secondary and disabled only
+   when it cannot help (no writer, the animation is playing, or the character is already complete) */
+function hwUi(){
+  var ids={watch:'hwanim',write:'hwquiz',model:'hwmodel'};
+  Object.keys(ids).forEach(function(m){
+    var b=$('[data-act='+ids[m]+']');if(!b)return;var on=HW.m===m;
+    b.setAttribute('aria-pressed',String(on));b.classList.toggle('primary',on);b.classList.toggle('ghost',!on);
+  });
+  var h=$('[data-act=hwhint]');if(h)h.disabled=!HW.w||HW.anim||HW.complete;
+  var o=$('[data-act=hwoutline]');if(o)o.setAttribute('aria-pressed',String(!!W.ghost));
+}
+
+/* ---------- events ---------- */
+var A={};
+
+A.lvhub=function(){Q=null;renderLevels()};
+A.lvstart=function(t){LV={miss:{}};beginLevel(+t.dataset.n)};
+A.lvnext=function(){beginLevel(LV.n+1)};
+A.lvretry=function(){beginLevel(LV.n)};
+A.lvreview=function(){
+  var m=lvMissed().slice(0,12).map(function(src){var q=Object.assign({},src);delete q.hint;return q});
+  if(!m.length){renderLevels();return}
+  Q={kind:'lv',lv:'r',list:shuffle(m),i:0,score:0,gain:0,fin:false};renderQ();
+};
+A.tcheck=function(){
+  if(!Q||Q.fin)return;
+  var q=Q.list[Q.i],inp=$('[data-tin]');if(!inp)return;
+  var val=inp.value;if(!val.replace(/\s/g,'')){toast('اكتب إجابتك أولاً');return}
+  var g=gradeTyped(q,val),hint=!!q.hint;
+  inp.disabled=true;inp.classList.add(g.res==='ok'?'good':(g.res==='close'?'close':'bad'));
+  $$('[data-act=thint],[data-act=tcheck]').forEach(function(b){b.disabled=true});
+  if(g.res==='ok'){finishQ(true,q.wid,q.fbh,hint?{xp:5}:null);speak(q.say)}
+  else if(g.res==='close')finishQ(false,q.wid,'<div>'+g.msg+'</div>'+q.fbh,{score:.5,xp:hint?0:5,cls:'close',msg:'قريب! تحصل على نصف النقاط'});
+  else finishQ(false,q.wid,q.fbh);
+};
+A.hwmode=function(t){
+  HW.mode=t.dataset.m;
+  if(HW.mode==='free'){hwStop();hwShow('free')}else{hwShow('hw');hwMount(CHARS[W.i].c)}
+};
+A.hwmodel=function(){   /* "إظهار النموذج": the whole character with its outline, no exercise running */
+  if(!HW.w)return;
+  HW.w.cancelQuiz();W.ghost=true;HW.w.showOutline();HW.w.showCharacter();
+  HW.m='model';HW.anim=false;HW.complete=false;HW.next=0;HW.miss=0;hwUi();
+  hwMsg('عدد خطوط هذا الحرف: '+HW.cache[CHARS[W.i].c].strokes.length+'. اضغط «شاهد الكتابة» ثم «اكتب بنفسك».');
+};
+A.hwanim=function(){
+  if(!HW.w)return;
+  HW.w.cancelQuiz();HW.m='watch';HW.anim=true;HW.complete=false;hwUi();hwMsg('شاهد ترتيب الخطوط…');
+  HW.w.animateCharacter({onComplete:function(r){
+    if(r&&r.canceled)return;                         /* another mode took over */
+    HW.anim=false;hwUi();hwMsg('الآن جرّب بنفسك: اضغط «اكتب بنفسك».');
+  }});
+};
+A.hwquiz=function(){
+  if(!HW.w)return;
+  var c=CHARS[W.i].c,n=HW.cache[c].strokes.length;
+  HW.m='write';HW.anim=false;HW.complete=false;HW.next=0;HW.miss=0;hwUi();hwMsg('اكتب الخط الأول (1 من '+n+')');
+  HW.w.quiz({showHintAfterMisses:2,leniency:1.1,
+    onCorrectStroke:function(d){HW.next=d.strokeNum+1;hwMsg(d.strokesRemaining?'صحيح! الخط التالي ('+(HW.next+1)+' من '+n+')':'صحيح!')},
+    onMistake:function(){HW.miss++;hwMsg('ليس هذا هو الخط، حاول مرة أخرى (أخطاء: '+HW.miss+')')},
+    onComplete:function(d){
+      HW.complete=true;hwUi();
+      S.hw=S.hw||{done:{}};S.hw.done=S.hw.done||{};S.hw.done[c]={miss:d.totalMistakes};save();
+      var chip=$('#p-writing [data-act=wch][data-i="'+W.i+'"]');if(chip)chip.classList.add('wdone');
+      hwMsg(d.totalMistakes?'أتممتَ الحرف! عدد الأخطاء: '+d.totalMistakes:'ممتاز! كتبتَ الحرف بلا أخطاء.');
+    }});
+};
+A.hwhint=function(){if(HW.w&&!HW.anim&&!HW.complete)HW.w.highlightStroke(HW.next)};
+A.hwreset=function(){A.hwmodel()};
+A.hwoutline=function(){   /* the faint outline under the writing: visible or hidden (a harder exercise); shared with the free-drawing model */
+  W.ghost=!W.ghost;
+  if(HW.w){if(W.ghost)HW.w.showOutline();else HW.w.hideOutline()}
+  hwUi();
+};
+A.thint=function(){
+  if(!Q||Q.fin)return;
+  var q=Q.list[Q.i];if(q.hint)return;q.hint=true;
+  var h;
+  if(q.mode==='py'){var sy=window.zhUI.syllables(q.ans);h=sy[0]+'…'+(sy.length>1?' (عدد المقاطع: '+sy.length+')':'')}
+  else h=zhOnly(q.ans).slice(0,q.mode==='sent'?2:1)+'…';
+  $('#thint').innerHTML='تلميح: يبدأ بـ <span class="'+(q.mode==='py'?'py':'han')+' ltr" style="font-size:20px">'+esc(h)+'</span>';
+  var hb=$('[data-act=thint]');if(hb){hb.disabled=true;hb.textContent='استُخدم التلميح (−5)'}
+  var inp=$('[data-tin]');if(inp)inp.focus();
+};
+
+A.tab=function(t){setTab(t.dataset.tab)};
+A.slow=function(){S.slow=!S.slow;save();syncSlow();toast(S.slow?'صوت بطيء: مفعّل':'صوت بطيء: متوقف')};
+A.theme=function(){
+  var d=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  var n=d==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem(KEY+'-theme',n)}catch(e){}
+  if(tab==='writing'){drawCanvas();if(D.hw)hwInit()}
+};
+A.say=function(t){speak(t.dataset.t)};
+A.sayline=function(t){var L=DLG[+t.dataset.l];if(speak(L.zh,null,pitchOf(L.who))){S.heard[+t.dataset.l]=1;save();updateProg();checkListener();var s=$('#p-dialogue .sec-h p');if(s)s.textContent='اضغط أي كلمة لترى معناها، واضغط السماعة لتسمع الجملة. سمعتَ '+Object.keys(S.heard).length+' من '+DLG.length+' جمل.'}};
+A.tok=function(t){openSheet(DLG[+t.dataset.l].tok[+t.dataset.k])};
+A.closesheet=closeSheet;
+A.playall=playAll;
+A.tpy=function(){S.py=!S.py;save();renderVocab()};
+A.tar=function(){S.ar=!S.ar;save();renderVocab()};
+A.focus=function(){setP('dlgFocus',P('dlgFocus',0)?0:1);F.rev={};renderDialogue()};
+A.fxt=function(t){var k={py:'dlgPy',tone:'dlgTone',ar:'dlgAr'}[t.dataset.t];setP(k,P(k,0)?0:1);renderDialogue()};
+A.fxrev=function(t){F.rev[t.dataset.w]=F.i;renderDialogue()};
+A.fxnext=function(){if(F.i<DLG.length-1){F.i++;F.rev={};renderDialogue()}};
+A.fxprev=function(){if(F.i>0){F.i--;F.rev={};renderDialogue()}};
+A.tpy2=function(){S.py=!S.py;save();renderDialogue()};
+A.tar2=function(){S.ar=!S.ar;save();renderDialogue()};
+A.flip=function(){
+  S.flip=!S.flip;
+  var fc=$('#fc'),f=$('#fc .front'),b=$('#fc .back');if(!f||!b)return;
+  if(fc.classList.contains('f3d')){f.hidden=false;b.hidden=false;fc.classList.add('turning');fc.classList.toggle('flipped',S.flip);clearTimeout(flipT);flipT=setTimeout(function(){f.hidden=S.flip;b.hidden=!S.flip;fc.classList.remove('turning')},700)}
+  else{f.hidden=S.flip;b.hidden=!S.flip}
+  if(window.zhUI&&zhUI.play)zhUI.play('swish');
+};
+A.fcsound=function(t){if(!window.zhUI||!zhUI.setSound)return;zhUI.setSound(!zhUI.soundOn());var on=zhUI.soundOn();t.setAttribute('aria-pressed',String(on));t.innerHTML=ic(on?'snd':'mute',20);if(on)zhUI.play('swish')};
+A.next=function(){S.card=(S.card+1)%VOCAB.length;S.flip=false;save();renderVocab();var sk=CSND;CSND='swish';if(window.zhUI&&zhUI.play)zhUI.play(sk)};
+A.prev=function(){S.card=(S.card-1+VOCAB.length)%VOCAB.length;S.flip=false;save();renderVocab();if(window.zhUI&&zhUI.swish)zhUI.swish()};
+function hubRev(zh,on){try{var h=JSON.parse(localStorage.getItem(HUBK)||'{}')||{};h.dues=h.dues||{};CRS.split(',').forEach(function(c){h.dues[c]=h.dues[c]||{};if(on){if(!h.dues[c][zh])h.dues[c][zh]={i:0,t:Date.now()}}});localStorage.setItem(HUBK,JSON.stringify(h))}catch(e){}}
+var CSND='swish';
+A.know=function(){CSND='ok';S.known[S.card]=true;if(S.wrong[S.card])delete S.wrong[S.card];if(knownCount()===VOCAB.length)award('scholar');save();updateProg();A.next()};
+A.addmiss=function(t){LASTMISS.forEach(function(i){hubRev(VOCAB[i].zh,true)});toast('أُضيفت '+LASTMISS.length+' كلمة إلى مراجعة المفردات في الصفحة الرئيسية');if(t){t.disabled=true}};
+A.again=function(){hubRev(VOCAB[S.card].zh,true);toast('أُضيفت إلى مراجعة المفردات في الصفحة الرئيسية');delete S.known[S.card];S.wrong[S.card]=(S.wrong[S.card]||0)+1;save();updateProg();A.next()};
+A.jump=function(t){S.card=+t.dataset.i;S.flip=false;save();renderVocab();window.scrollTo({top:0,behavior:'smooth'})};
+A.cq=function(t){
+  var q=+t.dataset.q,i=+t.dataset.i,o=+t.dataset.o,c=CQ[q][i];
+  $$('#cq'+q+'_'+i+' .chip').forEach(function(b,j){b.disabled=true;if(j===c.a)b.classList.add('good');else if(j===o)b.classList.add('bad')});
+  if(o===c.a){speak(c.o[c.a].zh)}
+};
+A.s=function(t){G.s=+t.dataset.i;renderGrammar()};
+A.adv=function(t){G.a=+t.dataset.i;renderGrammar()};
+A.pred=function(t){G.p=+t.dataset.i;renderGrammar()};
+A.num=function(t){G.num=+t.dataset.i;renderGrammar()};
+A.rmb=function(t){G.rmb=+t.dataset.i;renderGrammar()};
+A.it=function(t){G.it=+t.dataset.i;renderGrammar()};
+A.pat=function(t){G.pat=+t.dataset.i;renderGrammar()};
+A.mw=function(t){G.mw=+t.dataset.i;renderGrammar()};
+
+A.gtok=function(t){openSheet([t.dataset.z,t.dataset.p,t.dataset.a||''])};
+A.wfr=function(t){var i=+t.dataset.d,ta=$('[data-wta="'+i+'"]'),f=D.disc[i].frames[+t.dataset.k],p=ta.selectionStart==null?ta.value.length:ta.selectionStart;ta.value=ta.value.slice(0,p)+f+ta.value.slice(p);S.txt[i]=ta.value;ta.focus();wchk(i)};
+A.wsay=function(t){speak(D.disc[+t.dataset.d].model.split('｜')[0])};
+A.wch=function(t){W.i=+t.dataset.i;W.strokes=[];W.cur=null;renderWriting()};
+A.wclear=function(){W.strokes=[];W.cur=null;drawCanvas()};
+A.wundo=function(){if(!W.strokes.length)return;W.strokes.pop();W.cur=null;drawCanvas()};
+A.wghost=function(){W.ghost=!W.ghost;renderWriting()};
+A.start=function(t){startQuiz(t.dataset.k)};
+A.qexit=function(){Q=null;stopSpeech();renderPractice()};
+A.qnext=function(){Q.i++;if(Q.i>=Q.list.length)endQuiz();else{$('#qbody').innerHTML='';renderQ()}};
+A.opt=function(t){
+  if(!Q||Q.fin)return;
+  var q=Q.list[Q.i],i=+t.dataset.i,ok=q.opts[i].ok;
+  $$('#qbody .opt').forEach(function(el,j){el.disabled=true;if(q.opts[j].ok)el.classList.add('good');else if(j===i)el.classList.add('bad')});
+  finishQ(ok,q.wid,q.fb);
+};
+A.pick=function(t){
+  var q=Q.list[Q.i];if(q.done)return;
+  var p=q.pool.filter(function(x){return x.i===+t.dataset.i})[0];q.picked.push(p);drawOrder(q,$('#qbody'));
+};
+A.unpick=function(t){
+  var q=Q.list[Q.i];if(q.done)return;
+  q.picked=q.picked.filter(function(x){return x.i!==+t.dataset.i});drawOrder(q,$('#qbody'));
+};
+A.unpicklast=function(){var q=Q.list[Q.i];if(q.done||!q.picked.length)return;q.picked.pop();drawOrder(q,$('#qbody'))};
+A.unpickall=function(){var q=Q.list[Q.i];if(q.done)return;q.picked=[];drawOrder(q,$('#qbody'))};
+A.checkorder=function(){
+  var q=Q.list[Q.i];if(q.done)return;q.done=true;
+  var ok=q.picked.every(function(p,k){return p.i===k});
+  $$('#qbody .slot .chip').forEach(function(c){c.disabled=true;c.classList.add(ok?'good':'bad')});
+  $$('#qbody [data-act="checkorder"]').forEach(function(c){c.disabled=true});
+  finishQ(ok,q.wid,fbSent(q.s));
+  if(ok)speak(q.s.zh);
+};
+A.fill=function(t){
+  var q=Q.list[Q.i];if(Q.fin)return;
+  var o=t.dataset.o,ok=o===q.f.ans,bl=$('#blank');
+  bl.textContent=o;bl.classList.add(ok?'good':'bad');
+  $$('#qbody .pool .chip').forEach(function(c){c.disabled=true;if(c.dataset.o===q.f.ans)c.classList.add('good');else if(c===t)c.classList.add('bad')});
+  finishQ(ok,q.wid,fbSent({zh:q.f.pre+q.f.ans+q.f.post,py:q.f.py,ar:q.f.ar}));
+  if(ok)speak(q.f.pre+q.f.ans+q.f.post);
+};
+A.ml=function(t){
+  var q=Q.list[Q.i];if(Q.fin)return;
+  if(q.done[t.dataset.i])return;
+  $$('#qbody [data-act="ml"]').forEach(function(b){b.classList.remove('sel')});
+  t.classList.add('sel');q.sel=t.dataset.i;
+};
+A.mr=function(t){
+  var q=Q.list[Q.i];if(Q.fin||q.sel===null||q.done[t.dataset.i])return;
+  var i=t.dataset.i,L=$('#qbody [data-act="ml"][data-i="'+q.sel+'"]');
+  if(i===q.sel){
+    q.done[i]=1;t.classList.add('ok');L.classList.remove('sel');L.classList.add('ok');t.disabled=true;L.disabled=true;
+    speak(q.words[+i].zh);
+    if(Object.keys(q.done).length===q.words.length){
+      var errIds=Object.keys(q.errIds).map(Number);
+      errIds.forEach(function(k){var vi=VOCAB.indexOf(q.words[k]);if(vi>=0){S.wrong[vi]=(S.wrong[vi]||0)+1;(Q.miss=Q.miss||{})[vi]=1}});
+      finishQ(q.err<=1,[],'<div>عدد الأخطاء: '+q.err+'</div>');
+    }
+  }else{
+    q.err++;q.errIds[q.sel]=1;
+    t.classList.add('no');L.classList.add('no');
+    setTimeout(function(){t.classList.remove('no');L.classList.remove('no')},450);
+  }
+  q.sel=null;$$('#qbody [data-act="ml"]').forEach(function(b){b.classList.remove('sel')});
+};
+
+var app=$('#app');
+app.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');
+  if(!e.target.closest('#sheet')&&!e.target.closest('.tok')&&!$('#sheet').hidden)closeSheet();
+  if(!t||!app.contains(t))return;
+  var f=A[t.dataset.act];if(f)f(t,e);
+});
+app.addEventListener('input',function(e){var ta=e.target;if(ta.dataset&&ta.dataset.wta!=null){var i=+ta.dataset.wta;S.txt[i]=ta.value;wchk(i)}});
+app.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.id==='fc'){e.preventDefault();A.flip()}
+  if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-tin')){e.preventDefault();A.tcheck()}
+});
+window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(h&&h!==tab)setTab(h,true)});
+document.addEventListener('DOMContentLoaded',function(){
+  if(!window.zhUI||!zhUI.swipe)return;
+  /* 3D: the card follows the finger and turns like a page (zhUI.cardDrag); no 3D / reduced motion: a plain swipe changes the card */
+  if(zhUI.cardDrag)zhUI.cardDrag($('#app'),{sel:'#fc',enabled:function(){var c=$('#fc');return !!c&&c.classList.contains('f3d')},
+    under:function(d){var i=(S.card+(d==='next'?1:VOCAB.length-1))%VOCAB.length;return '<div class="face front">'+frontInner(VOCAB[i])+'</div>'},
+    commit:function(d){if(d==='next')A.next();else A.prev()}});
+  zhUI.swipe($('#app'),'#fc',function(d){var c=$('#fc');if(c&&c.classList.contains('f3d'))return;if(d==='left')A.next();else A.prev()});
+  zhUI.swipe($('#app'),'#fxcard',function(d){if(d==='left')A.fxnext();else A.fxprev()});
+  if(tab==='vocab'||tab==='dialogue')RENDER[tab]();
+});
+function syncSlow(){$('#slowbtn').setAttribute('aria-pressed',String(S.slow))}
+syncSlow();updateProg();
+setTab(location.hash.replace('#','')||'vocab',true);
+})();
+</script>
+</body></html>
