@@ -116,7 +116,8 @@ def render_blocks(blocks):
                     rows.append(rowm(z,a))
             flush()
         elif 'table' in b:
-            tb=b['table'];out+='<div class="tw"><table><thead><tr>'+''.join('<th>%s</th>'%cellhtml(c) for c in tb['head'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>%s</td>'%cellhtml(c) for c in r)+'</tr>' for r in tb['rows'])+'</tbody></table></div>'
+            tb=b['table'];cells=[c for r in tb['rows'] for c in r];nz=sum(1 for c in cells if c and '｜' not in c and iscjk(c));ltr=' ltr' if cells and nz>=0.6*len(cells) else ''  # sentence-pattern tables follow Chinese order (left to right)
+            out+='<div class="tw'+ltr+'"><table><thead><tr>'+''.join('<th>%s</th>'%cellhtml(c) for c in tb['head'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>%s</td>'%cellhtml(c) for c in r)+'</tr>' for r in tb['rows'])+'</tbody></table></div>'
         elif 'cards' in b:
             out+='<div class="tiles" style="margin-top:8px">'+''.join(tile(c[0],c[1]) for c in b['cards'])+'</div>'
         i+=1
